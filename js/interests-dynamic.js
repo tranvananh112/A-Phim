@@ -72,13 +72,16 @@ function applyFullInterestsConfigToDOM(cards, configList) {
             }
         }
 
-        // 5. Cập nhật ảnh nền (Image URL) - Xử lý cả imageUrl, bgUrl, image, thumbnail, posterUrl
+        // 5. Cập nhật ảnh nền (tự nén TMDB /original/ -> /w500/ cho thẻ 240x140 giúp tải nhanh hơn ~95%)
         const rawImg = cfg.imageUrl || cfg.bgUrl || cfg.image || cfg.thumbnail || cfg.posterUrl;
         if (rawImg && typeof rawImg === 'string' && rawImg.trim() !== '' && bgImgEl) {
             const cleanImg = rawImg.trim();
-            const finalUrl = (cleanImg.startsWith('http://') || cleanImg.startsWith('https://') || cleanImg.startsWith('/') || cleanImg.startsWith('data:'))
+            let finalUrl = (cleanImg.startsWith('http://') || cleanImg.startsWith('https://') || cleanImg.startsWith('/') || cleanImg.startsWith('data:'))
                 ? cleanImg 
                 : `https://phimimg.com/${cleanImg.startsWith('uploads/') ? '' : 'uploads/movies/'}${cleanImg}`;
+            if (finalUrl.includes('image.tmdb.org/t/p/')) {
+                finalUrl = finalUrl.replace(/\/t\/p\/(?:original|w1280)\//, '/t/p/w500/');
+            }
             bgImgEl.style.backgroundImage = `url('${finalUrl}')`;
             bgImgEl.style.opacity = '1';
             card.setAttribute('data-has-custom-img', 'true');

@@ -569,9 +569,14 @@ document.addEventListener('DOMContentLoaded', () => {
         // 1. Initial scan & replace
         scanAndReplace();
 
-        // 2. Set up MutationObserver to automatically handle dynamic updates (e.g. from user-ui.js)
+        // 2. Debounced MutationObserver to handle dynamic updates without per-node layout thrash
+        let _scanRaf = 0;
         const observer = new MutationObserver(() => {
-            scanAndReplace();
+            if (_scanRaf) return;
+            _scanRaf = requestAnimationFrame(() => {
+                _scanRaf = 0;
+                scanAndReplace();
+            });
         });
         observer.observe(document.body, {
             childList: true,

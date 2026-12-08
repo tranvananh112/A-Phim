@@ -94,17 +94,19 @@
     <link rel="dns-prefetch" href="https://www.highperformanceformat.com">
     <link rel="dns-prefetch" href="https://pl28791542.effectivegatecpm.com">
 
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet" />
+        rel="stylesheet" media="print" onload="this.media='all'" />
     <link rel="stylesheet" href="css/tailwind.min.css?v=13">
-    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest" defer></script>
 
     <link rel="stylesheet" href="css/watch-page.css?v=347">
     <link rel="stylesheet" href="css/light-mode.css?v=342">
     <link rel="stylesheet" href="css/chat-room.css?v=65">
     <link rel="stylesheet" href="css/chat-mobile-fixed.css?v=65">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined|Material+Icons+Round|Material+Icons">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined|Material+Icons+Round|Material+Icons"
-        rel="stylesheet">
+        rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/pwa-safe-area.css?v=3">
     <link rel="stylesheet" href="css/mobile-viewport-fix.css?v=36">
     <link rel="stylesheet" href="css/mobile-menu-modern.css?v=38">
@@ -689,8 +691,8 @@
 
     <link rel="stylesheet" href="css/nav-desktop-v2.css?v=7257">
     <link rel="stylesheet" href="css/design-tokens.css?v=13">
-    <script src="js/anti-devtools.js?v=10"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="js/anti-devtools.js?v=10" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
     <style>
         .footer-grid {
             display: grid;
@@ -1832,13 +1834,12 @@
     </script>
 
     <main class="flex-grow max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-8" id="watchMain">
-        <!-- Breadcrumbs -->
-        <div class="flex items-center gap-2 text-sm text-gray-400 mb-4 font-medium" id="watch-breadcrumb">
-            <a class="hover:text-white transition-colors" href="index.html">Trang chủ</a>
-            <span class="material-icons-round text-base">chevron_right</span>
-            <span id="breadcrumb-movie-name" class="font-bold"
-                style="background: linear-gradient(90deg, #FFF8E7 0%, #FCD576 40%, #FFDF80 75%, #D69F3D 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: #FCD576; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(252,213,118,0.25));">Đang
-                tải...</span>
+        <!-- Breadcrumbs (single-line truncate prevents mobile CLS when long movie title loads) -->
+        <div class="flex items-center gap-2 text-sm text-gray-400 mb-4 font-medium whitespace-nowrap overflow-hidden min-h-[24px]" id="watch-breadcrumb">
+            <a class="hover:text-white transition-colors flex-shrink-0" href="index.html">Trang chủ</a>
+            <span class="material-icons-round text-base flex-shrink-0">chevron_right</span>
+            <span id="breadcrumb-movie-name" class="font-bold truncate min-w-0"
+                style="background: linear-gradient(90deg, #FFF8E7 0%, #FCD576 40%, #FFDF80 75%, #D69F3D 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: #FCD576; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(252,213,118,0.25));">Đang tải...</span>
         </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start mb-24 pb-16">
@@ -2158,39 +2159,39 @@
                         <div class="watch-ad-responsive-container">
                             <div class="watch-ad-desktop-row">
                                 <a href="https://bit.ly/SC88sex104a" target="_blank" rel="noopener nofollow" class="watch-ad-col-item" aria-label="SC88 — Thể Thao & Casino Trực Tuyến">
-                                    <img src="/quangcao/sc88/728x90.gif" alt="SC88 Quảng Cáo" loading="eager">
+                                    <img src="/quangcao/sc88/728x90.webp" alt="SC88 Quảng Cáo" loading="lazy" decoding="async">
                                 </a>
                                 <a href="https://bit.ly/78win106" target="_blank" rel="noopener nofollow" class="watch-ad-col-item" aria-label="78w — Nhà Cái Uy Tín Châu Á">
-                                    <img src="/quangcao/78w/728x90.gif" alt="78w Quảng Cáo" loading="eager">
+                                    <img src="/quangcao/78w/728x90.webp" alt="78w Quảng Cáo" loading="lazy" decoding="async">
                                 </a>
                                 <a href="https://bit.ly/BOOKING1A119-aphim-taydau" target="_blank" rel="noopener nofollow" class="watch-ad-col-item" aria-label="F8 — Tặng Thưởng Nạp Đầu">
-                                    <img src="/quangcao/f8/728x90.gif" alt="F8 Quảng Cáo" loading="eager">
+                                    <img src="/quangcao/f8/728x90.webp" alt="F8 Quảng Cáo" loading="lazy" decoding="async">
                                 </a>
                             </div>
                             <div class="watch-ad-mobile-slider">
                                 <div class="watch-ad-mobile-slide active">
-                                    <a href="https://bit.ly/SC88sex104a" target="_blank" rel="noopener nofollow"><img src="/quangcao/sc88/728x90.gif" alt="SC88" loading="eager"></a>
+                                    <a href="https://bit.ly/SC88sex104a" target="_blank" rel="noopener nofollow"><img src="/quangcao/sc88/728x90.webp" alt="SC88" loading="lazy" decoding="async"></a>
                                 </div>
                                 <div class="watch-ad-mobile-slide">
-                                    <a href="https://bit.ly/78win106" target="_blank" rel="noopener nofollow"><img src="/quangcao/78w/728x90.gif" alt="78w" loading="eager"></a>
+                                    <a href="https://bit.ly/78win106" target="_blank" rel="noopener nofollow"><img src="/quangcao/78w/728x90.webp" alt="78w" loading="lazy" decoding="async"></a>
                                 </div>
                                 <div class="watch-ad-mobile-slide">
-                                    <a href="https://bit.ly/BOOKING1A119-aphim-taydau" target="_blank" rel="noopener nofollow"><img src="/quangcao/f8/728x90.gif" alt="F8" loading="eager"></a>
+                                    <a href="https://bit.ly/BOOKING1A119-aphim-taydau" target="_blank" rel="noopener nofollow"><img src="/quangcao/f8/728x90.webp" alt="F8" loading="lazy" decoding="async"></a>
                                 </div>
                             </div>
                             <div class="watch-ad-pair-row">
                                 <a href="https://shortlink.linkroyal.workers.dev/book1421" data-booking="book1421" target="_blank" rel="noopener nofollow" class="watch-ad-col-item watch-ad-partner-item" aria-label="HI88 — Nhà Cái Uy Tín Hàng Đầu">
-                                    <img src="/quangcao/hi88/R-Hi88-giff--SN-bk-728x90.webp" alt="HI88 Quảng Cáo" loading="eager" decoding="async">
+                                    <img src="/quangcao/hi88/R-Hi88-giff--SN-bk-728x90.webp" alt="HI88 Quảng Cáo" loading="lazy" decoding="async" decoding="async">
                                 </a>
                                 <a href="https://shortlink.linkroyal.workers.dev/booking473" data-booking="booking473" target="_blank" rel="noopener nofollow" class="watch-ad-col-item watch-ad-partner-item" aria-label="QQ88 — Giải Trí Đỉnh Cao">
-                                    <img src="/quangcao/q88/E-QQ88-728x90.webp" alt="QQ88 Quảng Cáo" loading="eager" decoding="async">
+                                    <img src="/quangcao/q88/E-QQ88-728x90.webp" alt="QQ88 Quảng Cáo" loading="lazy" decoding="async" decoding="async">
                                 </a>
                             </div>
                         </div>
                     </div>
 
                     <!-- 4. Khối "DANH SÁCH TẬP" (Giữ nguyên luồng Image 2, trang trí đẹp chuẩn Image 1) -->
-                    <div id="episodes-section" class="w-full space-y-5" style="margin-top: 24px;">
+                    <div id="episodes-section" class="w-full space-y-5" style="margin-top: 24px; min-height: 240px;">
                         <!-- Title Line: DANH SÁCH TẬP (1 TẬP) -->
                         <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 12px;"
                             class="flex items-center justify-between">
@@ -2691,8 +2692,7 @@
                     onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#aaa'">✕</button>
             </div>
             <div style="padding:14px;overflow-y:auto;max-height:78vh;">
-                <img src="/quangcao/HD_cai_app.png" alt="Huong dan cai dat"
-                    style="width:100%;height:auto;border-radius:8px;display:block;" />
+                <picture><source srcset="/quangcao/HD_cai_app.webp" type="image/webp" /><img src="/quangcao/HD_cai_app.png" alt="Huong dan cai dat" loading="lazy" decoding="async" style="width:100%;height:auto;border-radius:8px;display:block;" /></picture>
             </div>
         </div>
     </div>
@@ -2706,7 +2706,7 @@
     <script src="js/image-optimization.js?v=14"></script>
     <script src="js/config.js?v=15"></script>
     <script src="js/seo-optimizer.js?v=2"></script>
-    <script src="js/api.js?v=15"></script>
+    <script src="js/api.js?v=20261208"></script>
     <script src="js/auth.js?v=38"></script>
     <script src="js/premium-ad-blocker.js?v=1"></script>
     <script src="js/user.js?v=38"></script>
@@ -2715,8 +2715,8 @@
     <script src="js/playlist-service.js"></script>
     <script src="js/playlist-modal.js"></script>
     <script src="js/top-weekly-sidebar.js?v=100" defer></script>
-    <script src="js/tmdb-api.js?v=15"></script>
-    <script src="js/watch.js?v=353"></script>
+    <script src="js/tmdb-api.js?v=20261208"></script>
+    <script src="js/watch.js?v=20261208"></script>
     <script src="js/categories-dropdown.js?v=13"></script>
     <script src="js/countries-dropdown.js?v=13"></script>
 
@@ -2742,7 +2742,7 @@
     <script src="js/firebase-chat.js?v=42"></script>
     <script src="js/chat-room.js?v=65"></script>
     <script src="js/auth-modal.js?v=15"></script>
-    <script src="js/firebase-comments.js?v=19"></script>
+    <script src="js/firebase-comments.js?v=20261208"></script>
     <!-- Tawk.to DISABLED: đã tắt widget chat Tawk.to (gây ra popup "1 new message" làm phiền người dùng) -->
     <script src="js/nav-active-indicator.js?v=13"></script>
     <script src="js/realtime-sync.js"></script>
@@ -2750,7 +2750,7 @@
     <!-- ====== APhim Catfish Banner + Popup ====== -->
     <link rel="stylesheet" href="/css/catfish-banner.css?v=40">
     <link rel="stylesheet" href="/css/inline-ad.css?v=15">
-    <script src="/js/catfish-banner.js?v=40" defer></script>
+    <script src="/js/catfish-banner.js?v=41" defer></script>
     <!-- ====== End Catfish Banner ====== -->
 
     <!-- ====== Mobile Action Bar JS (standalone, no strict mode) ====== -->

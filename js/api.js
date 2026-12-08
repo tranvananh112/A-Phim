@@ -91,7 +91,7 @@ window.autoHealMovieImage = async function(imgEl, slug, movieTitle) {
 };
 
 window.getCleanMovieImageUrl = function(rawUrl) {
-    if (!rawUrl) return 'https://aphim.top/android-chrome-512x512.png';
+    if (!rawUrl) return '/android-chrome-192x192.png';
     let url = String(rawUrl).trim();
     if (url.startsWith('http://') || url.startsWith('https://')) {
         return url.replace(/img\.ophimimg\.com/g, 'phimimg.com').replace(/phimapi\.com\/uploads/g, 'phimimg.com/uploads');
@@ -1121,7 +1121,7 @@ if (typeof window !== 'undefined') {
                 } else if (img.src && img.src.includes('phimapi.com')) {
                     img.src = img.src.replace('phimapi.com', 'phimimg.com');
                 } else if (img.src && !img.src.includes('android-chrome')) {
-                    img.src = 'https://aphim.top/android-chrome-512x512.png';
+                    img.src = '/android-chrome-192x192.png';
                 }
             }
         }

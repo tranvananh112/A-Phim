@@ -15,13 +15,14 @@
     var HI88_URL = 'https://shortlink.linkroyal.workers.dev/book1421';
     var QQ88_URL = 'https://shortlink.linkroyal.workers.dev/booking473';
     var HI88_IMG_WIDE   = '/quangcao/hi88/R-Hi88-giff--SN-bk-728x90.webp';
-    var HI88_IMG_WIDE_2 = '/quangcao/hi88/B-gif-sn-3nd-hi88.gif';
+    var HI88_IMG_WIDE_2 = '/quangcao/hi88/B-gif-sn-3nd-hi88.webp';
+    var HI88_IMG_WIDE_2_FB = '/quangcao/hi88/B-gif-sn-3nd-hi88.gif';
     var HI88_IMG_SQ     = '/quangcao/hi88/R-Hi88-giff--SN-bk-500x500.webp';
     var QQ88_IMG_WIDE   = '/quangcao/q88/E-QQ88-728x90.webp';
     var QQ88_IMG_SQ     = '/quangcao/q88/E-QQ88-500x500.webp';
 
     /* ─────────────────────────────────────────────────────────
-       CONFIG
+       CONFIG (WebP động tối ưu kèm fallback GIF tự động)
     ───────────────────────────────────────────────────────── */
     var CONFIG = {
         // 1. CATFISH ĐÁY: 4 mới (2 HI88 + 2 QQ88) + 3 cũ (VSBet + ColaTV + ColaScore)
@@ -32,6 +33,7 @@
             extraBanners: [
                 {
                     img: HI88_IMG_WIDE_2,
+                    fallbackImg: HI88_IMG_WIDE_2_FB,
                     url: HI88_URL,
                     booking: 'book1421',
                     label: 'HI88 — Cược Một Nhận Hai #1'
@@ -57,17 +59,20 @@
             ],
             banners: [
                 {
-                    img: '/quangcao/catfish/vsbet.gif',
+                    img: '/quangcao/catfish/vsbet.webp',
+                    fallbackImg: '/quangcao/catfish/vsbet.gif',
                     url: 'http://178.128.49.112/vsthethao.html',
                     label: 'VSBet — Bảo Hiểm Đơn Thể Thao 100%'
                 },
                 {
-                    img: '/quangcao/catfish/colatv.gif',
+                    img: '/quangcao/catfish/colatv.webp',
+                    fallbackImg: '/quangcao/catfish/colatv.gif',
                     url: 'http://178.128.49.112/colatv.html',
                     label: 'ColaTV — Trực Tiếp Bóng Đá'
                 },
                 {
-                    img: '/quangcao/catfish/colascore.gif',
+                    img: '/quangcao/catfish/colascore.webp',
+                    fallbackImg: '/quangcao/catfish/colascore.gif',
                     url: 'http://178.128.49.112/colaball.html',
                     label: 'ColaScore — Xem TTBĐ Full HD'
                 }
@@ -82,17 +87,20 @@
             excludePaths: ['/admin'],
             banners: [
                 {
-                    img: '/quangcao/78w/banner_gif_78win_2307_B.gif',
+                    img: '/quangcao/78w/banner_gif_78win_2307_B.webp',
+                    fallbackImg: '/quangcao/78w/banner_gif_78win_2307_B.gif',
                     url: 'https://bit.ly/78win106',
                     label: '78w — Nhà Cái Uy Tín Châu Á'
                 },
                 {
-                    img: '/quangcao/f8/300x300.gif?v=3',
+                    img: '/quangcao/f8/300x300.webp',
+                    fallbackImg: '/quangcao/f8/300x300.gif?v=3',
                     url: 'https://bit.ly/BOOKING1A119-aphim-taydau',
                     label: 'F8 — Hoàn Trả Không Giới Hạn'
                 },
                 {
-                    img: '/quangcao/sc88/400x400.gif',
+                    img: '/quangcao/sc88/400x400.webp',
+                    fallbackImg: '/quangcao/sc88/400x400.gif',
                     url: 'https://bit.ly/SC88sex104a',
                     label: 'SC88 — Tặng Thưởng Cực Khủng'
                 },
@@ -118,17 +126,20 @@
             excludePaths: ['/admin'],
             banners: [
                 {
-                    img: '/quangcao/sc88/728x90.gif',
+                    img: '/quangcao/sc88/728x90.webp',
+                    fallbackImg: '/quangcao/sc88/728x90.gif',
                     url: 'https://bit.ly/SC88sex104a',
                     label: 'SC88 — Cược Đỉnh Thắng Lớn'
                 },
                 {
-                    img: '/quangcao/78w/728x90.gif',
+                    img: '/quangcao/78w/728x90.webp',
+                    fallbackImg: '/quangcao/78w/728x90.gif',
                     url: 'https://bit.ly/78win106',
                     label: '78w — Nạp Rút Cực Nhanh'
                 },
                 {
-                    img: '/quangcao/f8/728x90.gif',
+                    img: '/quangcao/f8/728x90.webp',
+                    fallbackImg: '/quangcao/f8/728x90.gif',
                     url: 'https://bit.ly/BOOKING1A119-aphim-taydau',
                     label: 'F8 — Tặng 100% Nạp Đầu'
                 }
@@ -142,6 +153,7 @@
                 },
                 {
                     img: HI88_IMG_WIDE_2,
+                    fallbackImg: HI88_IMG_WIDE_2_FB,
                     url: HI88_URL,
                     booking: 'book1421',
                     label: 'HI88 — Cược Một Nhận Hai #2'
@@ -167,17 +179,20 @@
             intervalMs: 1400, // Chuyển banner cũ mỗi 1.4s trên mobile
             banners: [
                 {
-                    img: '/quangcao/sc88/728x90.gif',
+                    img: '/quangcao/sc88/728x90.webp',
+                    fallbackImg: '/quangcao/sc88/728x90.gif',
                     url: 'https://bit.ly/SC88sex104a',
                     label: 'SC88 — Thể Thao & Casino'
                 },
                 {
-                    img: '/quangcao/78w/728x90.gif',
+                    img: '/quangcao/78w/728x90.webp',
+                    fallbackImg: '/quangcao/78w/728x90.gif',
                     url: 'https://bit.ly/78win106',
                     label: '78w — Uy Tín Hàng Đầu'
                 },
                 {
-                    img: '/quangcao/f8/728x90.gif',
+                    img: '/quangcao/f8/728x90.webp',
+                    fallbackImg: '/quangcao/f8/728x90.gif',
                     url: 'https://bit.ly/BOOKING1A119-aphim-taydau',
                     label: 'F8 — Khuyến Mãi Siêu Khủng'
                 }
@@ -221,7 +236,8 @@
         if (item.isVideo || (item.img && item.img.toLowerCase().indexOf('.mp4') !== -1)) {
             return '<video src="' + item.img + '" autoplay loop muted playsinline disablePictureInPicture' + cls + ' style="width:100%; height:100%; object-fit:fill; display:block; pointer-events:none;"></video>';
         }
-        return '<img src="' + item.img + '" alt="' + (item.label || '') + '"' + cls + ' loading="eager" decoding="async">';
+        var fbAttr = item.fallbackImg ? ' data-fb="' + item.fallbackImg + '" onerror="if(this.dataset.fb&&!this.dataset.fbd){this.dataset.fbd=\'1\';this.src=this.dataset.fb;}"' : '';
+        return '<img src="' + item.img + '" alt="' + (item.label || '') + '"' + cls + fbAttr + ' loading="lazy" decoding="async" fetchpriority="low">';
     }
 
     function bookingAttr(item) {
@@ -638,7 +654,7 @@
                 var currentMobIdx = 0;
                 var mobSlides = mobileSliderEl.querySelectorAll('.watch-ad-mobile-slide');
                 setInterval(function () {
-                    if (!mobSlides || mobSlides.length <= 1) return;
+                    if (document.hidden || !mobSlides || mobSlides.length <= 1) return;
                     mobSlides[currentMobIdx].classList.remove('active');
                     currentMobIdx = (currentMobIdx + 1) % mobSlides.length;
                     mobSlides[currentMobIdx].classList.add('active');

@@ -358,9 +358,18 @@ function getHeroImageUrl(movie) {
     return '';
 }
 
+function resizeTmdbUrl(url, width) {
+    if (!url || typeof url !== 'string' || !url.includes('image.tmdb.org/t/p/')) return url;
+    const size = width && width <= 340 ? 'w300'
+               : width && width <= 540 ? 'w500'
+               : width && width <= 820 ? 'w780'
+               : 'w1280';
+    return url.replace(/\/t\/p\/(?:original|w\d+)\//, `/t/p/${size}/`);
+}
+
 function buildImageUrl(rawUrl, width) {
     if (!rawUrl) return '';
-    if (rawUrl.includes('tmdb.org')) return rawUrl;
+    if (rawUrl.includes('tmdb.org')) return resizeTmdbUrl(rawUrl, width || 1280);
     if (typeof movieAPI !== 'undefined' && movieAPI.getImageURL) {
         return movieAPI.getImageURL(rawUrl, width, 90, true);
     }
@@ -467,19 +476,9 @@ async function loadHeroLogo(movie) {
 
     async function secureFetch(target) {
         try {
-            const r = await fetch(target, { signal: AbortSignal.timeout(3000) });
+            const r = await fetch(target, { signal: AbortSignal.timeout(3500) });
             if (r.ok) return r;
         } catch (e) {}
-        const proxies = [
-            `https://corsproxy.io/?${encodeURIComponent(target)}`,
-            `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`
-        ];
-        for (const p of proxies) {
-            try {
-                const r = await fetch(p, { signal: AbortSignal.timeout(3500) });
-                if (r.ok) return r;
-            } catch (e) {}
-        }
         return null;
     }
 
@@ -759,9 +758,11 @@ function renderThumbnails(movies) {
 
     container.innerHTML = movies.map((movie, i) => {
         const rawUrl = movie.thumb_url || movie.poster_url || '';
-        const imgSrc = (typeof imageOptimizer !== 'undefined')
-            ? imageOptimizer.optimizeImageUrl(rawUrl, 300, 75)
-            : (typeof buildImageUrl === 'function' ? buildImageUrl(rawUrl, 300) : rawUrl);
+        const imgSrc = rawUrl.includes('tmdb.org')
+            ? buildImageUrl(rawUrl, 300)
+            : ((typeof imageOptimizer !== 'undefined')
+                ? imageOptimizer.optimizeImageUrl(rawUrl, 300, 75)
+                : (typeof buildImageUrl === 'function' ? buildImageUrl(rawUrl, 300) : rawUrl));
 
         return `
         <div class="hero-thumb-item flex-shrink-0 snap-start ${i === currentSlideIndex ? 'active hero-thumb-active' : ''}"
@@ -774,6 +775,8 @@ function renderThumbnails(movies) {
                 <img
                     alt="${(movie.name || '').replace(/"/g, '&quot;')}"
                     class="w-full h-full object-cover object-center"
+                    loading="lazy"
+                    decoding="async"
                     src="${imgSrc || 'https://placehold.co/300x170?text=No+Image'}"
                     data-src="${imgSrc}"
                     data-tmdb-slug="${movie.slug}"
@@ -952,21 +955,22 @@ function attachSwipeHandler() {
     });
 }
 
-// -- Preload Images -----------------------------------------------
+// -- Preload Images (chỉ nạp trước slide kế tiếp lúc rảnh để không nghẽn băng thông LCP) --
 function preloadSlideImages(movies) {
-    if (!Array.isArray(movies)) return;
-    setTimeout(() => {
-        movies.forEach((movie) => {
-            const rawUrl = getHeroImageUrl(movie);
-            if (rawUrl) {
-                const url = buildImageUrl(rawUrl, 1400);
-                if (url) {
-                    const img = new Image();
-                    img.src = url;
-                }
+    if (!Array.isArray(movies) || movies.length < 2) return;
+    const schedule = window.requestIdleCallback || (fn => setTimeout(fn, 2500));
+    schedule(() => {
+        const nextMovie = movies[(currentSlideIndex + 1) % movies.length];
+        const rawUrl = getHeroImageUrl(nextMovie);
+        if (rawUrl) {
+            const url = buildImageUrl(rawUrl, 1280);
+            if (url) {
+                const img = new Image();
+                img.decoding = 'async';
+                img.src = url;
             }
-        });
-    }, 400);
+        }
+    });
 }
 
 // -- Initial Render -----------------------------------------------

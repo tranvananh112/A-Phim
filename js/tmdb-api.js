@@ -5,23 +5,18 @@ const TMDB_API_KEY = '5fb3c8d9ad2ca4cd2029836befcc3ab5'; // TMDB API Key (v3)
 const TMDB_BASE_URL = 'https://api.tmdb.org/3';
 const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p/w185';
 
-// Wrapper to bypass VN ISP blocking via multiple fallback proxies
+// Direct TMDB API v3 fetch (TMDB natively supports CORS; avoid dead/403 public proxies)
 async function fetchWithProxy(targetUrl) {
-    const proxies = [
-        `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
-        `https://api.codetabs.com/v1/proxy?quest=${targetUrl}`,
-        `https://thingproxy.freeboard.io/fetch/${targetUrl}`
-    ];
-    
-    for (const proxy of proxies) {
-        try {
-            const response = await fetch(proxy);
-            if (response.ok) return response;
-        } catch (err) {
-            // fail silently, try next proxy
-        }
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const tid = controller ? setTimeout(() => controller.abort(), 4500) : null;
+    try {
+        const response = await fetch(targetUrl, controller ? { signal: controller.signal } : undefined);
+        if (tid) clearTimeout(tid);
+        if (response.ok) return response;
+    } catch (err) {
+        if (tid) clearTimeout(tid);
     }
-    throw new Error('All CORS proxies failed');
+    throw new Error('TMDB fetch unavailable');
 }
 
 // Load actor images from TMDB based on movie data

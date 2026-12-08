@@ -800,7 +800,8 @@
     const uid = u._id || u.id || '';
     try {
       _isFetchingLb = true;
-      const res = await fetch(`/api/gamification/leaderboard?timeframe=${encodeURIComponent(timeframe)}&userId=${encodeURIComponent(uid)}`);
+      const apiBase = (typeof window.getBackendBaseURL === 'function') ? window.getBackendBaseURL() : '';
+      const res = await fetch(`${apiBase}/api/gamification/leaderboard?timeframe=${encodeURIComponent(timeframe)}&userId=${encodeURIComponent(uid)}`);
       if (res.ok) {
         const json = await res.json();
         if (json.success && json.data) {

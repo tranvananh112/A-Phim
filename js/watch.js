@@ -297,18 +297,21 @@ async function loadMovieAndPlay(slug, episodeSlug) {
 // 🔄 Helper fetch nguồn phụ thông minh: Thử proxy server-side trước, nếu fail thì gọi thẳng phimapi.com (có CORS)
 // 🔄 Fetch tất cả nguồn phụ đồng thời (VSMOV proxy, PhimAPI, NguonC)
 async function getSecondaryEpisodes(slug) {
-    const proxyUrl = `/api/vsmov/${encodeURIComponent(slug)}`;
+    const isLocalExpress = (window.location.port === '3000');
+    const proxyPromise = isLocalExpress
+        ? fetch(`/api/vsmov/${encodeURIComponent(slug)}`).then(async r => {
+            if (!r.ok) throw new Error('VSMOV HTTP error ' + r.status);
+            return r.json();
+        })
+        : Promise.reject(new Error('skip-static-proxy'));
 
     const directUrl = `https://phimapi.com/phim/${encodeURIComponent(slug)}`;
     const nguonCUrl = `https://phim.nguonc.com/api/film/${encodeURIComponent(slug)}`;
 
     try {
-        // Gọi cả 3 nguồn cùng lúc để tăng tốc độ
+        // Gọi nguồn phụ song song (bỏ qua /api/vsmov trên host tĩnh để tránh log 404)
         const [vsRes, phimApiRes, ncRes] = await Promise.allSettled([
-            fetch(proxyUrl).then(async r => {
-                if (!r.ok) throw new Error('VSMOV HTTP error ' + r.status);
-                return r.json();
-            }),
+            proxyPromise,
             fetch(directUrl).then(async r => {
                 if (!r.ok) throw new Error('PhimAPI HTTP error ' + r.status);
                 return r.json();
