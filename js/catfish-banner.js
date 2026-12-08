@@ -3,8 +3,8 @@
  * Version: 8.0 | 2026-12-08
  *
  * Đối tác HI88 (book1421) & QQ88 (booking473) gắn thêm cạnh đối tác hiện có:
- * 1. Top Bar: 3 cũ (SC88, 78w, F8) + 4 mới (2 HI88 + 2 QQ88)
- * 2. Catfish Bottom: 4 mới (2 HI88 + 2 QQ88) + 3 cũ (VSBet, ColaTV, ColaScore)
+ * 1. Top Bar: 1 hàng 5 banner ngang liền kề (SC88 | 78w | F8 | QQ88 | HI88)
+ * 2. Catfish Bottom: 1 hàng 5 banner ngang liền kề (VSBet | ColaTV | ColaScore | QQ88 | HI88)
  * 3. Popup: 3 cũ (78w, F8, SC88) + 2 mới (1 HI88 + 1 QQ88) — Desktop 5 ngang, Mobile 3 trên + 2 dưới bằng nhau bo sát
  * 4. Under Video (watch.html & movie-detail.html): 3 cũ (SC88, 78w, F8) + 2 mới (1 HI88 + 1 QQ88)
  */
@@ -25,38 +25,12 @@
        CONFIG (WebP động tối ưu kèm fallback GIF tự động)
     ───────────────────────────────────────────────────────── */
     var CONFIG = {
-        // 1. CATFISH ĐÁY: 4 mới (2 HI88 + 2 QQ88) + 3 cũ (VSBet + ColaTV + ColaScore)
+        // 1. CATFISH ĐÁY: 1 hàng 5 banner ngang liền kề (VSBet | ColaTV | ColaScore | QQ88 | HI88)
         catfish: {
             enabled: true,
-            sessionKey: 'aphim_catfish_closed_v9',
+            sessionKey: 'aphim_catfish_closed_v11',
             stake: null,
-            extraBanners: [
-                {
-                    img: HI88_IMG_WIDE_2,
-                    fallbackImg: HI88_IMG_WIDE_2_FB,
-                    url: HI88_URL,
-                    booking: 'book1421',
-                    label: 'HI88 — Cược Một Nhận Hai #1'
-                },
-                {
-                    img: HI88_IMG_WIDE,
-                    url: HI88_URL,
-                    booking: 'book1421',
-                    label: 'HI88 — Khuyến Mãi Cực Đỉnh #2'
-                },
-                {
-                    img: QQ88_IMG_WIDE,
-                    url: QQ88_URL,
-                    booking: 'booking473',
-                    label: 'QQ88 — Giải Trí Đỉnh Cao #1'
-                },
-                {
-                    img: QQ88_IMG_WIDE,
-                    url: QQ88_URL,
-                    booking: 'booking473',
-                    label: 'QQ88 — Thưởng Nạp Siêu Khủng #2'
-                }
-            ],
+            extraBanners: [],
             banners: [
                 {
                     img: '/quangcao/catfish/vsbet.webp',
@@ -75,6 +49,19 @@
                     fallbackImg: '/quangcao/catfish/colascore.gif',
                     url: 'http://178.128.49.112/colaball.html',
                     label: 'ColaScore — Xem TTBĐ Full HD'
+                },
+                {
+                    img: QQ88_IMG_WIDE,
+                    url: QQ88_URL,
+                    booking: 'booking473',
+                    label: 'QQ88 — Giải Trí Đỉnh Cao'
+                },
+                {
+                    img: HI88_IMG_WIDE_2,
+                    fallbackImg: HI88_IMG_WIDE_2_FB,
+                    url: HI88_URL,
+                    booking: 'book1421',
+                    label: 'HI88 — Cược Một Nhận Hai'
                 }
             ]
         },
@@ -119,10 +106,10 @@
             ]
         },
 
-        // 3. TOP BAR: 3 cũ (SC88, 78w, F8) + 4 mới (2 HI88 + 2 QQ88 liền kề)
+        // 3. TOP BAR: 1 hàng 5 banner ngang liền kề (SC88 | 78w | F8 | QQ88 | HI88)
         catfishTop: {
             enabled: true,
-            sessionKey: 'aphim_top_closed_v6',
+            sessionKey: 'aphim_top_closed_v8',
             excludePaths: ['/admin'],
             banners: [
                 {
@@ -142,35 +129,21 @@
                     fallbackImg: '/quangcao/f8/728x90.gif',
                     url: 'https://bit.ly/BOOKING1A119-aphim-taydau',
                     label: 'F8 — Tặng 100% Nạp Đầu'
-                }
-            ],
-            extraBanners: [
+                },
+                {
+                    img: QQ88_IMG_WIDE,
+                    url: QQ88_URL,
+                    booking: 'booking473',
+                    label: 'QQ88 — Giải Trí Đỉnh Cao'
+                },
                 {
                     img: HI88_IMG_WIDE,
                     url: HI88_URL,
                     booking: 'book1421',
-                    label: 'HI88 — Nhà Cái Uy Tín Hàng Đầu #1'
-                },
-                {
-                    img: HI88_IMG_WIDE_2,
-                    fallbackImg: HI88_IMG_WIDE_2_FB,
-                    url: HI88_URL,
-                    booking: 'book1421',
-                    label: 'HI88 — Cược Một Nhận Hai #2'
-                },
-                {
-                    img: QQ88_IMG_WIDE,
-                    url: QQ88_URL,
-                    booking: 'booking473',
-                    label: 'QQ88 — Giải Trí Đỉnh Cao #1'
-                },
-                {
-                    img: QQ88_IMG_WIDE,
-                    url: QQ88_URL,
-                    booking: 'booking473',
-                    label: 'QQ88 — Thưởng Nạp Siêu Khủng #2'
+                    label: 'HI88 — Nhà Cái Uy Tín Hàng Đầu'
                 }
-            ]
+            ],
+            extraBanners: []
         },
 
         // 4. UNDER VIDEO: 3 cũ (SC88, 78w, F8) + 2 mới (1 HI88 + 1 QQ88)
