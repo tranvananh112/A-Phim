@@ -235,18 +235,45 @@
         },
 
         autoSlideState: {
-            enabled: true,
-            interval: 6,
+            enabled: false,
+            interval: 10,
             pauseOnHover: true
         },
 
-        async loadData() {
+                async loadData() {
             try {
+                // Auto-clear stale cache from older versions
+                if (localStorage.getItem('aphim_admin_sync_version') !== 'v20261208_super_v2') {
+                    localStorage.removeItem('aphim_hero_desktop_config');
+                    localStorage.removeItem('aphim_interests_config');
+                    localStorage.removeItem('aphim_hero_autoslide_config');
+                    localStorage.setItem('aphim_admin_sync_version', 'v20261208_super_v2');
+                }
+
                 const apiUrl = (typeof window.getBackendBaseURL === 'function') ? window.getBackendBaseURL() : '';
+                async function fetchWithFallback(urlPath) {
+                    const endpoints = [];
+                    if (apiUrl) endpoints.push(`${apiUrl}${urlPath}`);
+                    if (!endpoints.includes(urlPath)) endpoints.push(urlPath);
+                    if (!endpoints.includes(`http://localhost:3000${urlPath}`)) endpoints.push(`http://localhost:3000${urlPath}`);
+
+                    for (const ep of endpoints) {
+                        try {
+                            const res = await fetch(ep + (ep.includes('?') ? '&' : '?') + 't=' + Date.now(), { signal: AbortSignal.timeout(2000) });
+                            if (res.ok) {
+                                const json = await res.json();
+                                if (json && json.success && Array.isArray(json.data) && json.data.length > 0) return json;
+                                if (json && json.success && json.data && !Array.isArray(json.data)) return json;
+                            }
+                        } catch(e) {}
+                    }
+                    return { success: false };
+                }
+
                 const [heroRes, intRes, autoRes] = await Promise.all([
-                    fetch(`${apiUrl}/api/settings/desktop-hero-showcase?t=` + Date.now()).then(r => r.json()).catch(() => ({ success: false })),
-                    fetch(`${apiUrl}/api/settings/desktop-interests?t=` + Date.now()).then(r => r.json()).catch(() => ({ success: false })),
-                    fetch(`${apiUrl}/api/settings/desktop-hero-autoslide?t=` + Date.now()).then(r => r.json()).catch(() => ({ success: false }))
+                    fetchWithFallback('/api/settings/desktop-hero-showcase'),
+                    fetchWithFallback('/api/settings/desktop-interests'),
+                    fetchWithFallback('/api/settings/desktop-hero-autoslide')
                 ]);
 
                 if (heroRes && heroRes.success && Array.isArray(heroRes.data) && heroRes.data.length > 0) {
@@ -257,113 +284,242 @@
                     if (localHero) {
                         heroSlides = JSON.parse(localHero);
                     } else {
-                        // Default curated 7 hero items
+                        // Default curated hero items (synced from APhim Super)
                         heroSlides = [
-                            {
-                                name: "Một Bộ Phim Minecraft",
-                                origin_name: "A Minecraft Movie",
-                                slug: "mot-bo-phim-minecraft",
-                                imageUrl: "https://image.tmdb.org/t/p/original/9nhjGaFLKtddDPtPaX5EmKqs9dH.jpg",
-                                thumb_url: "https://image.tmdb.org/t/p/original/9nhjGaFLKtddDPtPaX5EmKqs9dH.jpg",
-                                posterUrl: "https://phimimg.com/upload/vod/20250404-1/fc7d1887e221379baea9242d593f4124.jpg",
-                                poster_url: "https://phimimg.com/upload/vod/20250404-1/fc7d1887e221379baea9242d593f4124.jpg",
-                                logoUrl: "https://image.tmdb.org/t/p/w500/uyABqIMLGBYCrLkeIrt6k7WEaK2.png",
-                                quality: "FHD",
-                                year: "2025",
-                                lang: "Vietsub + Thuyết Minh",
-                                episode_current: "Full",
-                                imdb: { vote_average: "9.2" }
-                            },
-                            {
-                                name: "Hope: Vùng Đất Chết",
-                                origin_name: "Hope",
-                                slug: "hope-vung-dat-chet",
-                                imageUrl: "https://phimimg.com/upload/vod/20260312-1/59df9195b0606ec0da292eb5f4640bc5.jpg",
-                                thumb_url: "https://phimimg.com/upload/vod/20260312-1/59df9195b0606ec0da292eb5f4640bc5.jpg",
-                                posterUrl: "https://phimimg.com/upload/vod/20260312-1/04581f185c7a40c9db6ad5d82fe1a8a9.jpg",
-                                poster_url: "https://phimimg.com/upload/vod/20260312-1/04581f185c7a40c9db6ad5d82fe1a8a9.jpg",
-                                logoUrl: "",
-                                quality: "FHD",
-                                year: "2026",
-                                lang: "Vietsub Full",
-                                episode_current: "Full",
-                                imdb: { vote_average: "9.0" }
-                            },
-                            {
-                                name: "Đế Chế Đại Hàn",
-                                origin_name: "Made In Korea",
-                                slug: "de-che-dai-han",
-                                imageUrl: "https://phimimg.com/upload/vod/20260215-1/1ad33e53ae298b3f1c90ad730e7ae696.jpg",
-                                thumb_url: "https://phimimg.com/upload/vod/20260215-1/1ad33e53ae298b3f1c90ad730e7ae696.jpg",
-                                posterUrl: "https://phimimg.com/upload/vod/20260215-1/97d264562095f9c41d11f26a7985aa08.jpg",
-                                poster_url: "https://phimimg.com/upload/vod/20260215-1/97d264562095f9c41d11f26a7985aa08.jpg",
-                                logoUrl: "",
-                                quality: "FHD",
-                                year: "2026",
-                                lang: "Vietsub Full",
-                                episode_current: "Tập 6",
-                                imdb: { vote_average: "9.4" }
-                            },
-                            {
-                                name: "Đấu Xuân Tương Kiến",
-                                origin_name: "Spring Of The Blade",
-                                slug: "dau-xuan-tuong-kien",
-                                imageUrl: "https://phimimg.com/upload/vod/20260220-1/cf794273570624f6fcf85bfa1006fc4b.jpg",
-                                thumb_url: "https://phimimg.com/upload/vod/20260220-1/cf794273570624f6fcf85bfa1006fc4b.jpg",
-                                posterUrl: "https://phimimg.com/upload/vod/20260220-1/a242c161a00a294b0d0c3eb146743ab9.jpg",
-                                poster_url: "https://phimimg.com/upload/vod/20260220-1/a242c161a00a294b0d0c3eb146743ab9.jpg",
-                                logoUrl: "",
-                                quality: "FHD",
-                                year: "2026",
-                                lang: "Vietsub Full",
-                                episode_current: "Tập 24",
-                                imdb: { vote_average: "9.3" }
-                            },
-                            {
-                                name: "Bạn Gái Thiên Tài Của Tôi",
-                                origin_name: "My Brilliant Friend",
-                                slug: "ban-gai-thien-tai-cua-toi",
-                                imageUrl: "https://phimimg.com/upload/vod/20260110-1/19fa51829e05cfc4a6b221aa90ff1e38.jpg",
-                                thumb_url: "https://phimimg.com/upload/vod/20260110-1/19fa51829e05cfc4a6b221aa90ff1e38.jpg",
-                                posterUrl: "https://phimimg.com/upload/vod/20260110-1/ffc1724a7364ca9ca223405e6ae22ea7.jpg",
-                                poster_url: "https://phimimg.com/upload/vod/20260110-1/ffc1724a7364ca9ca223405e6ae22ea7.jpg",
-                                logoUrl: "",
-                                quality: "FHD",
-                                year: "2026",
-                                lang: "Vietsub Full",
-                                episode_current: "Tập 18",
-                                imdb: { vote_average: "9.1" }
-                            },
-                            {
-                                name: "Kẹo Ngọt Tình Yêu",
-                                origin_name: "Sweet Candy Love",
-                                slug: "keo-ngot-tinh-yeu",
-                                imageUrl: "https://phimimg.com/upload/vod/20260105-1/7835150937a858597f8aa49ef8487900.jpg",
-                                thumb_url: "https://phimimg.com/upload/vod/20260105-1/7835150937a858597f8aa49ef8487900.jpg",
-                                posterUrl: "https://phimimg.com/upload/vod/20260105-1/6ee9ee1fbe4fe57bcf6bf2a64c51e360.jpg",
-                                poster_url: "https://phimimg.com/upload/vod/20260105-1/6ee9ee1fbe4fe57bcf6bf2a64c51e360.jpg",
-                                logoUrl: "",
-                                quality: "FHD",
-                                year: "2026",
-                                lang: "Vietsub Full",
-                                episode_current: "Tập 12",
-                                imdb: { vote_average: "9.0" }
-                            },
-                            {
-                                name: "Sếp Chính Là Bạn Trai Tôi",
-                                origin_name: "My Boss My Boyfriend",
-                                slug: "sep-chinh-la-ban-trai-toi",
-                                imageUrl: "https://phimimg.com/upload/vod/20260101-1/9735d4615ecdf908b9815e985b98fbc1.jpg",
-                                thumb_url: "https://phimimg.com/upload/vod/20260101-1/9735d4615ecdf908b9815e985b98fbc1.jpg",
-                                posterUrl: "https://phimimg.com/upload/vod/20260101-1/bdfb9aa9b48f9ae7c8d9fb8562d98aa8.jpg",
-                                poster_url: "https://phimimg.com/upload/vod/20260101-1/bdfb9aa9b48f9ae7c8d9fb8562d98aa8.jpg",
-                                logoUrl: "",
-                                quality: "FHD",
-                                year: "2026",
-                                lang: "Vietsub Full",
-                                episode_current: "Tập 10",
-                                imdb: { vote_average: "9.2" }
-                            }
+          {
+                    "imdb": {
+                              "vote_average": 7.9
+                    },
+                    "lang": "Vietsub + Thuyết Minh",
+                    "name": "Cộng Sự Hoàn Hảo (Phần 2)",
+                    "slug": "cong-su-hoan-hao-phan-2",
+                    "tmdb": {
+                              "vote_average": 7.9
+                    },
+                    "year": "2026",
+                    "content": "Bộ phim tiếp tục khai thác chủ đề pháp lý và các vụ án ly hôn trong hành trình mới của nữ luật sư tài ba Cha Eun Kyung. Sau khi rời công ty luật cũ và thành lập văn phòng riêng, Cha Eun Kyung hợp tác cùng cộng sự Kang Hye Sung, một luật sư trẻ đầy nhiệt huyết và quyết tâm. Dù khác biệt về tính cách và quan điểm nghề nghiệp, cả hai dần học cách phối hợp để giải quyết những vụ ly hôn phức tạp, đồng thời đối mặt với sự cạnh tranh gay gắt từ đối thủ.",
+                    "logoUrl": "https://image.tmdb.org/t/p/w500/zyBcGJ7izQcITAu57p6W031Jg1H.png",
+                    "quality": "FHD",
+                    "category": [],
+                    "imageUrl": "https://image.tmdb.org/t/p/original/vQiOE0Ig0sL1uvLiPLfo2aG6vRL.jpg",
+                    "thumbUrl": "https://image.tmdb.org/t/p/original/vQiOE0Ig0sL1uvLiPLfo2aG6vRL.jpg",
+                    "movieSlug": "cong-su-hoan-hao-phan-2",
+                    "posterUrl": "https://phimimg.com/uploads/movies/20261121/cong-su-hoan-hao-phan-2-poster.webp",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/vQiOE0Ig0sL1uvLiPLfo2aG6vRL.jpg",
+                    "originName": "Good Partner (Season 2)",
+                    "poster_url": "https://phimimg.com/uploads/movies/20261121/cong-su-hoan-hao-phan-2-poster.webp",
+                    "origin_name": "Good Partner (Season 2)",
+                    "episodeCurrent": "Tập 4",
+                    "episode_current": "Tập 4"
+          },
+          {
+                    "imdb": {
+                              "vote_average": 9.6
+                    },
+                    "lang": "Vietsub Full",
+                    "name": "Trại Giam Hạnh Phúc",
+                    "slug": "trai-giam-hanh-phuc",
+                    "tmdb": {
+                              "vote_average": 9.6
+                    },
+                    "year": "2026",
+                    "content": "Phúc (Tuấn Trần) vốn là một thầy giáo hiền lành, nhưng phải ngồi tù sau khi gây ra án mạng để bảo vệ em gái mình (Sally Hồng Anh). Trong trại giam, lòng tốt của Phúc dần cảm hóa các bạn tù và cả Tú (Ma Ran Đô), người quản giáo luôn làm đúng nguyên tắc. Trong khi em gái Phúc phải một mình đối mặt với khó khăn ở bên ngoài, Long (Lương Thế Thành), một phạm nhân sừng sỏ, vẫn nuôi ý định trả thù anh.",
+                    "logoUrl": "",
+                    "quality": "Chiếu Rạp",
+                    "category": [],
+                    "imageUrl": "https://image.tmdb.org/t/p/original/j9zPNBRahc9Iis73hyOuygg9U6v.jpg",
+                    "thumbUrl": "https://image.tmdb.org/t/p/original/j9zPNBRahc9Iis73hyOuygg9U6v.jpg",
+                    "movieSlug": "trai-giam-hanh-phuc",
+                    "posterUrl": "https://image-fworker.momocdn.net/momo-external/379a536eda2fe4619921b89cfe9dc1daa45d0cee66da4581c958592b58091f7b",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/j9zPNBRahc9Iis73hyOuygg9U6v.jpg",
+                    "originName": "Trại Giam Hạnh Phúc",
+                    "poster_url": "https://image-fworker.momocdn.net/momo-external/379a536eda2fe4619921b89cfe9dc1daa45d0cee66da4581c958592b58091f7b",
+                    "origin_name": "Trại Giam Hạnh Phúc",
+                    "episodeCurrent": "Chiếu Rạp",
+                    "episode_current": "Chiếu Rạp"
+          },
+          {
+                    "imdb": {
+                              "vote_average": 7.1
+                    },
+                    "lang": "Vietsub",
+                    "name": "NEW GROUP",
+                    "slug": "new-group",
+                    "tmdb": {
+                              "vote_average": 7.1
+                    },
+                    "year": "2026",
+                    "content": "Ai is a high school girl who feels suffocated by social pressure, but finds it hard to fight going with the flow. One day, the people in her school inexplicably start to form a human pyramid. The principal and other teachers start to act weird and encourage taking part in it, and the various gymnastic formations start to spread and take over the whole town. Eventually only Ai and Yuu, a transfer student who finds it hard to fit in, are left to rebel against the conformity madness.",
+                    "logoUrl": "https://image.tmdb.org/t/p/w500/AbvJvWHVAPI4wrC74s4Iu5sii8M.png",
+                    "quality": "FHD",
+                    "category": [],
+                    "imageUrl": "https://image.tmdb.org/t/p/original/MFtG8fq30J7rh1OXbdFOpD4ah9.jpg",
+                    "thumbUrl": "https://image.tmdb.org/t/p/original/MFtG8fq30J7rh1OXbdFOpD4ah9.jpg",
+                    "movieSlug": "new-group",
+                    "posterUrl": "https://phimimg.com/uploads/movies/20261205/new-group-poster-2.webp",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/MFtG8fq30J7rh1OXbdFOpD4ah9.jpg",
+                    "originName": "New Group",
+                    "poster_url": "https://phimimg.com/uploads/movies/20261205/new-group-poster-2.webp",
+                    "origin_name": "New Group",
+                    "episodeCurrent": "Hoàn Tất (1/1)",
+                    "episode_current": "Hoàn Tất (1/1)"
+          },
+          {
+                    "imdb": {
+                              "vote_average": 8
+                    },
+                    "lang": "Vietsub Full",
+                    "name": "Godzilla Trừ Không",
+                    "slug": "godzilla-tru-khong",
+                    "tmdb": {
+                              "vote_average": 8
+                    },
+                    "year": "2026",
+                    "content": "Chiến tranh đã đưa Nhật Bản về con số 0, Godzilla đã kéo con số ấy lao dốc xuống số âm. Đã hai năm kể từ cuộc chiến, đất nước đang đấu tranh để phục hồi và họ cuối cùng đã lấy lại được cuộc sống thường nhật. Ngay khi nhân loại cố bám giữ sự yên bình mong manh vừa giành lại được, thì một mối đe dọa mới xuất hiện, nghiền nát tất cả hy vọng. Không còn cơ hội nào nữa. Tất cả sẽ kết thúc tại đây.",
+                    "logoUrl": "https://image.tmdb.org/t/p/w500/9Y0clwfVxHg3Z96tK0xEY2e8uRz.png",
+                    "quality": "Chiếu Rạp",
+                    "category": [],
+                    "imageUrl": "https://image.tmdb.org/t/p/original/81Ic9ESXRrTsgIULWlu3tHWRPA4.jpg",
+                    "thumbUrl": "https://image.tmdb.org/t/p/original/81Ic9ESXRrTsgIULWlu3tHWRPA4.jpg",
+                    "movieSlug": "godzilla-tru-khong",
+                    "posterUrl": "https://cinema.momocdn.net/img/2404819473541948-godzzzzz.jpg",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/81Ic9ESXRrTsgIULWlu3tHWRPA4.jpg",
+                    "originName": "Godzilla Minus 0",
+                    "poster_url": "https://cinema.momocdn.net/img/2404819473541948-godzzzzz.jpg",
+                    "origin_name": "Godzilla Minus 0",
+                    "episodeCurrent": "Chiếu Rạp",
+                    "episode_current": "Chiếu Rạp"
+          },
+          {
+                    "imdb": {
+                              "vote_average": 8
+                    },
+                    "lang": "Vietsub",
+                    "name": "Yêu Một Kẻ Ngốc",
+                    "slug": "yeu-mot-ke-ngoc",
+                    "tmdb": {
+                              "vote_average": 8
+                    },
+                    "year": "2026",
+                    "content": "Ing — người thừa kế vô cùng tự tin của Tập đoàn Araya — tình cờ gặp gỡ Yok, người thừa kế của một gia đình quý tộc lâu đời, thông qua Itt (em cùng cha khác mẹ của Ing và cũng là bạn của Yok). Lấy cớ bàn chuyện công việc, Ing liên tục tìm mọi cách để bước vào cuộc sống của Yok. Thế rồi, trong một đêm hỗn loạn chìm đắm trong men rượu, cả hai vượt qua giới hạn và trở nên thân mật, khiến tình cảm mà Yok dành cho Ing dần dần thay đổi. Khi tình yêu bắt đầu chớm nở giữa họ, Ing hoàn toàn không hề hay biết rằng bản thân đã bước vào một cái bẫy do chính Yok giăng sẵn.",
+                    "logoUrl": "https://image.tmdb.org/t/p/w500/f9079w2qmvWTFgsQPfqmdrxpxSe.png",
+                    "quality": "FHD",
+                    "category": [],
+                    "imageUrl": "https://image.tmdb.org/t/p/original/og09XyCKi1XKPgcD9OfSrObIbxW.jpg",
+                    "thumbUrl": "https://image.tmdb.org/t/p/original/og09XyCKi1XKPgcD9OfSrObIbxW.jpg",
+                    "movieSlug": "yeu-mot-ke-ngoc",
+                    "posterUrl": "https://phimimg.com/uploads/movies/20261010/yeu-mot-ke-ngoc-poster.webp",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/og09XyCKi1XKPgcD9OfSrObIbxW.jpg",
+                    "originName": "Fool in Love",
+                    "poster_url": "https://phimimg.com/uploads/movies/20261010/yeu-mot-ke-ngoc-poster.webp",
+                    "origin_name": "Fool in Love",
+                    "episodeCurrent": "Tập 13",
+                    "episode_current": "Tập 13"
+          },
+          {
+                    "imdb": {
+                              "vote_average": 8.3
+                    },
+                    "lang": "Vietsub",
+                    "name": "Hoàng Hậu Tái Hôn",
+                    "slug": "hoang-hau-tai-hon",
+                    "tmdb": {
+                              "vote_average": 8.3
+                    },
+                    "year": "2026",
+                    "content": "Hoàng hậu Navier là người đứng đầu hoàn hảo của Đông Đế Quốc, cai trị đất nước cùng chồng là Hoàng đế Sovieshu. Tuy nhiên, cuộc sống và ngai vị của cô đảo lộn khi Sovieshu mang về cô hầu gái trốn chạy tên Rashta và sủng ái cô ta đến mức đòi ly hôn Navier. Thay vì gục ngã hay bi lụy, Navier đồng ý ly hôn với một điều kiện: cô được phép tái hôn với Hoàng tử Heinrey quyền lực của Tây Vương Quốc, từ đó bắt đầu hành động lật ngược thế cờ và làm chủ vận mệnh mới của mình.",
+                    "logoUrl": "https://image.tmdb.org/t/p/w500/3PuBFEJs2Tiepfw56SoA1lSPrDA.png",
+                    "quality": "FHD",
+                    "category": [],
+                    "imageUrl": "https://image.tmdb.org/t/p/original/fNcpHmuZLKoyhNMBEzdqzX8iIvg.jpg",
+                    "thumbUrl": "https://image.tmdb.org/t/p/original/fNcpHmuZLKoyhNMBEzdqzX8iIvg.jpg",
+                    "movieSlug": "hoang-hau-tai-hon",
+                    "posterUrl": "https://phimimg.com/uploads/movies/20261105/hoang-hau-tai-hon-poster.webp",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/fNcpHmuZLKoyhNMBEzdqzX8iIvg.jpg",
+                    "originName": "The Remarried Empress",
+                    "poster_url": "https://phimimg.com/uploads/movies/20261105/hoang-hau-tai-hon-poster.webp",
+                    "origin_name": "The Remarried Empress",
+                    "episodeCurrent": "Tập 4",
+                    "episode_current": "Tập 4"
+          },
+          {
+                    "imdb": {
+                              "vote_average": 1
+                    },
+                    "lang": "Vietsub",
+                    "name": "Tình Yêu Trong Vỏ Bọc / Tình Yêu Ngụy Trang",
+                    "slug": "tinh-yeu-trong-vo-boc-tinh-yeu-nguy-trang",
+                    "tmdb": {
+                              "vote_average": 1
+                    },
+                    "year": "2026",
+                    "content": "Tình Yêu Trong Vỏ Bọc (Love in Disguise) là một bộ phim truyền hình hài lãng mạn công sở của Hàn Quốc, với sự tham gia của các diễn viên Yim Si-wan, Seol In-ah, Kim Jung-hyun và Yeonwoo. Dựa trên tiểu thuyết mạng \"Tại Sao Bạn Không Biết Đó Là Con Gái?\"",
+                    "logoUrl": "https://image.tmdb.org/t/p/w500/e4PFz0r4GlFX4WOhFm0RpI9CgdM.png",
+                    "quality": "FHD",
+                    "category": [],
+                    "imageUrl": "https://image.tmdb.org/t/p/original/32g5MD6eHPAZ5NAgkNAURb4eupm.jpg",
+                    "thumbUrl": "https://image.tmdb.org/t/p/original/32g5MD6eHPAZ5NAgkNAURb4eupm.jpg",
+                    "movieSlug": "tinh-yeu-trong-vo-boc-tinh-yeu-nguy-trang",
+                    "posterUrl": "https://phimimg.com/uploads/movies/20261020/tinh-yeu-trong-vo-boc-tinh-yeu-nguy-trang-poster.webp",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/32g5MD6eHPAZ5NAgkNAURb4eupm.jpg",
+                    "originName": "Love in Disguise",
+                    "poster_url": "https://phimimg.com/uploads/movies/20261020/tinh-yeu-trong-vo-boc-tinh-yeu-nguy-trang-poster.webp",
+                    "origin_name": "Love in Disguise",
+                    "episodeCurrent": "Tập 7",
+                    "episode_current": "Tập 7"
+          },
+          {
+                    "imdb": {
+                              "vote_average": 9
+                    },
+                    "lang": "Vietsub",
+                    "name": "Bác Sĩ X",
+                    "slug": "bac-si-x",
+                    "tmdb": {
+                              "vote_average": 9
+                    },
+                    "year": "2026",
+                    "content": "Ở một bệnh viện nơi cái tôi và tham nhũng lộng hành, một bác sĩ phẫu thuật bí ẩn nhưng tài năng xuất hiện – nhận những ca tưởng chừng bất khả thi bất chấp sự phản đối quyết liệt.",
+                    "logoUrl": "https://image.tmdb.org/t/p/w500/x8Xw8Wa0HUlRySJjYn8udIy7Mun.png",
+                    "quality": "FHD",
+                    "category": [],
+                    "imageUrl": "https://image.tmdb.org/t/p/original/f0JkNBCO5WuCI63F0iM0Xs32k9C.jpg",
+                    "thumbUrl": "https://image.tmdb.org/t/p/original/f0JkNBCO5WuCI63F0iM0Xs32k9C.jpg",
+                    "movieSlug": "bac-si-x",
+                    "posterUrl": "https://phimimg.com/uploads/movies/20261010/bac-si-x-poster.webp",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/f0JkNBCO5WuCI63F0iM0Xs32k9C.jpg",
+                    "originName": "Doctor X: Mafia in White",
+                    "poster_url": "https://phimimg.com/uploads/movies/20261010/bac-si-x-poster.webp",
+                    "origin_name": "Doctor X: Mafia in White",
+                    "episodeCurrent": "Tập 1",
+                    "episode_current": "Tập 1"
+          },
+          {
+                    "imdb": {
+                              "vote_average": 9.5
+                    },
+                    "lang": "Vietsub",
+                    "name": "100 Ngày Lừa Dối",
+                    "slug": "100-ngay-lua-doi",
+                    "tmdb": {
+                              "vote_average": 9.5
+                    },
+                    "year": "2026",
+                    "content": "Khao khát tự do, cô nàng móc túi số một của Gyeongseong thâm nhập vào chính quyền thực dân Nhật để đánh cắp bí mật, nhưng lại phải lòng con trai của mục tiêu.",
+                    "logoUrl": "https://image.tmdb.org/t/p/w500/hP32NrFGeACEoXkZn1MzB13UHKG.png",
+                    "quality": "FHD",
+                    "category": [],
+                    "imageUrl": "https://image.tmdb.org/t/p/original/3SvKCITqMtjgPIhFBjRc4yTAc4H.jpg",
+                    "thumbUrl": "https://image.tmdb.org/t/p/original/3SvKCITqMtjgPIhFBjRc4yTAc4H.jpg",
+                    "movieSlug": "100-ngay-lua-doi",
+                    "posterUrl": "https://phimimg.com/uploads/movies/20261011/100-ngay-lua-doi-poster.webp",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/3SvKCITqMtjgPIhFBjRc4yTAc4H.jpg",
+                    "originName": "100 Days Of Deception",
+                    "poster_url": "https://phimimg.com/uploads/movies/20261011/100-ngay-lua-doi-poster.webp",
+                    "origin_name": "100 Days Of Deception",
+                    "episodeCurrent": "Tập 2",
+                    "episode_current": "Tập 2"
+          }
                         ];
                     }
                 }
@@ -378,12 +534,102 @@
                         interestsCards = JSON.parse(localInt);
                     } else {
                         interestsCards = [
-                            { title: "Phim Bộ", link: "danh-sach.html?list=phim-bo", imageUrl: "https://phimimg.com/upload/vod/20240310-1/759bbb161873247310b3ad71ac96d95b.jpg", color: "#8b5cf6", themeColor: "#8b5cf6", iconName: "tv" },
-                            { title: "Phim Mới", link: "danh-sach.html?list=phim-moi-cap-nhat", imageUrl: "https://phimimg.com/upload/vod/20250530-1/fdf11774cff47f0ffc9c2dbe2e02d0ca.jpg", color: "#ef4444", themeColor: "#ef4444", iconName: "flame" },
-                            { title: "Hành Động", link: "categories.html?category=hanh-dong", imageUrl: "https://phimimg.com/upload/vod/20250821-1/1ec414f82adc729512410edd1b083996.jpg", color: "#f97316", themeColor: "#f97316", iconName: "zap" },
-                            { title: "Tình Cảm", link: "categories.html?category=tinh-cam", imageUrl: "https://phimimg.com/upload/vod/20250901-1/377ca3402a12c55372f0145f49c0e4a5.jpg", color: "#ec4899", themeColor: "#ec4899", iconName: "heart" },
-                            { title: "Hài Hước", link: "categories.html?category=hai-huoc", imageUrl: "https://phimimg.com/upload/vod/20250422-1/597eeadfe3101683f2a7a40733a1f1a5.jpg", color: "#eab308", themeColor: "#eab308", iconName: "smile" },
-                            { title: "Hoạt Hình", link: "danh-sach.html?list=hoat-hinh", imageUrl: "https://phimimg.com/upload/vod/20241229-1/309e1f1623755fa993140a83167f577b.jpg", color: "#10b981", themeColor: "#10b981", iconName: "sparkles" }
+          {
+                    "id": "phim-bo",
+                    "link": "danh-sach.html?list=phim-bo",
+                    "title": "Phim Bộ",
+                    "color": "none",
+                    "gradient": "none",
+                    "imageUrl": "https://image.tmdb.org/t/p/original/tMQmL8rEZul6mfXrzcOYYflXWYX.jpg",
+                    "colorRgb": "0, 0, 0",
+                    "themeColor": "none",
+                    "noAura": true,
+                    "iconSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"></path></svg>",
+                    "iconName": "flame",
+                    "iconColor": "#ffffff",
+                    "textColor": "#ffffff",
+                    "actionText": "XEM NGAY"
+          },
+          {
+                    "id": "phim-moi",
+                    "link": "danh-sach.html?list=phim-moi-cap-nhat",
+                    "title": "Phim Mới",
+                    "color": "none",
+                    "gradient": "none",
+                    "imageUrl": "https://image.tmdb.org/t/p/original/ft4D3bgpJrJ4m4nhnwmKxr10FwY.jpg",
+                    "colorRgb": "0, 0, 0",
+                    "themeColor": "none",
+                    "noAura": true,
+                    "iconSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M8 14c1.5 2 6.5 2 8 0\"></path><line x1=\"9\" y1=\"9\" x2=\"9.01\" y2=\"9\"></line><line x1=\"15\" y1=\"9\" x2=\"15.01\" y2=\"9\"></line></svg>",
+                    "iconName": "smile",
+                    "iconColor": "#ffffff",
+                    "textColor": "#ffffff",
+                    "actionText": "XEM NGAY"
+          },
+          {
+                    "id": "hanh-dong",
+                    "link": "categories.html?category=hanh-dong",
+                    "title": "Hành Động",
+                    "color": "none",
+                    "gradient": "none",
+                    "imageUrl": "https://image.tmdb.org/t/p/original/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+                    "colorRgb": "0, 0, 0",
+                    "themeColor": "none",
+                    "noAura": true,
+                    "iconSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"></path></svg>",
+                    "iconName": "flame",
+                    "iconColor": "#ffffff",
+                    "textColor": "#ffffff",
+                    "actionText": "XEM NGAY"
+          },
+          {
+                    "id": "tinh-cam",
+                    "link": "categories.html?category=tinh-cam",
+                    "title": "Tình Cảm",
+                    "color": "none",
+                    "gradient": "none",
+                    "imageUrl": "https://image.tmdb.org/t/p/original/vbkpl0ps4s5tMTUnC7SFXNzWmVr.jpg",
+                    "colorRgb": "0, 0, 0",
+                    "themeColor": "none",
+                    "noAura": true,
+                    "iconSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"></path></svg>",
+                    "iconName": "heart",
+                    "iconColor": "#ffffff",
+                    "textColor": "#ffffff",
+                    "actionText": "XEM NGAY"
+          },
+          {
+                    "id": "hai-huoc",
+                    "link": "categories.html?category=hai-huoc",
+                    "title": "Hài Hước",
+                    "color": "none",
+                    "gradient": "none",
+                    "imageUrl": "https://image.tmdb.org/t/p/original/ykYenWf8y5YqyZFkDdmVeKczTMl.jpg",
+                    "colorRgb": "0, 0, 0",
+                    "themeColor": "none",
+                    "noAura": true,
+                    "iconSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M8 14c1.5 2 6.5 2 8 0\"></path><line x1=\"9\" y1=\"9\" x2=\"9.01\" y2=\"9\"></line><line x1=\"15\" y1=\"9\" x2=\"15.01\" y2=\"9\"></line></svg>",
+                    "iconName": "smile",
+                    "iconColor": "#ffffff",
+                    "textColor": "#ffffff",
+                    "actionText": "XEM NGAY"
+          },
+          {
+                    "id": "hoat-hinh",
+                    "link": "danh-sach.html?list=hoat-hinh",
+                    "title": "Hoạt Hình",
+                    "color": "none",
+                    "gradient": "none",
+                    "imageUrl": "https://image.tmdb.org/t/p/original/qX1Krx6zWIkF6q72fcB7sNlTrri.jpg",
+                    "colorRgb": "0, 0, 0",
+                    "themeColor": "none",
+                    "noAura": true,
+                    "iconSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"3\"></rect><polyline points=\"17 2 12 7 7 2\"></polyline></svg>",
+                    "iconName": "tv",
+                    "iconColor": "#ffffff",
+                    "textColor": "#ffffff",
+                    "actionText": "XEM NGAY"
+          }
                         ];
                     }
                 }
@@ -487,7 +733,8 @@
                 const headers = { 'Content-Type': 'application/json' };
                 if (token) headers['Authorization'] = 'Bearer ' + token;
 
-                const res = await fetch('/api/settings/desktop-hero-autoslide', {
+                const apiUrl = (typeof window.getBackendBaseURL === 'function') ? window.getBackendBaseURL() : '';
+                const res = await fetch(`${apiUrl}/api/settings/desktop-hero-autoslide`, {
                     method: 'PUT',
                     headers,
                     body: JSON.stringify(this.autoSlideState)
@@ -1207,7 +1454,8 @@
                     });
                     if (tmdbId) queryParams.set('tmdbId', tmdbId);
 
-                    const res = await fetch(`/api/settings/movie-backdrops?${queryParams.toString()}`);
+                    const apiUrl = (typeof window.getBackendBaseURL === 'function') ? window.getBackendBaseURL() : '';
+                const res = await fetch(`${apiUrl}/api/settings/movie-backdrops?${queryParams.toString()}`);
                     const contentType = res.headers.get('content-type') || '';
                     if (res.ok && contentType.includes('application/json')) {
                         const data = await res.json();
@@ -1428,7 +1676,8 @@
                 } catch(e) {}
 
                 try {
-                    const res = await fetch('/api/settings/desktop-hero-showcase', {
+                    const apiUrl = (typeof window.getBackendBaseURL === 'function') ? window.getBackendBaseURL() : '';
+                    const res = await fetch(`${apiUrl}/api/settings/desktop-hero-showcase`, {
                         method: 'PUT',
                         headers: {
                             'Authorization': `Bearer ${token}`,

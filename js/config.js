@@ -70,77 +70,85 @@ const API_CONFIG = {
     USE_MULTIPLE_SOURCES: false,
     // Custom UI settings — Pre-configured robust hardcoded fallbacks
     CATEGORY_BACKGROUNDS: {
-        "danh-sach/phim-bo": "https://phimimg.com/upload/vod/20260515-1/57f28e5e6d6399e53687174216c67bf6.jpg",
-        "danh-sach/phim-moi-cap-nhat": "https://phimimg.com/uploads/movies/20260923/cong-tu-nguoi-phuc-chua-cong-tu-chang-da-phuc-chua-thumb.webp",
-        "the-loai/hanh-dong": "https://phimimg.com/uploads/movies/20260905/seoul-unnie-thumb.webp",
-        "the-loai/tinh-cam": "https://phimimg.com/uploads/movies/20260810/co-nang-manh-me-do-bong-soon-thumb.webp",
-        "the-loai/hai-huoc": "https://phimimg.com/upload/vod/20260515-1/085e2fde72531db8a9cadea7a1c95c65.jpg",
-        "danh-sach/hoat-hinh": "https://phimimg.com/uploads/movies/20260818/cau-chuyen-do-choi-5-thumb.webp"
-},
+        "danh-sach/phim-bo": "https://image.tmdb.org/t/p/original/tMQmL8rEZul6mfXrzcOYYflXWYX.jpg",
+        "danh-sach/phim-moi-cap-nhat": "https://image.tmdb.org/t/p/original/ft4D3bgpJrJ4m4nhnwmKxr10FwY.jpg",
+        "the-loai/hanh-dong": "https://image.tmdb.org/t/p/original/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+        "the-loai/tinh-cam": "https://image.tmdb.org/t/p/original/vbkpl0ps4s5tMTUnC7SFXNzWmVr.jpg",
+        "the-loai/hai-huoc": "https://image.tmdb.org/t/p/original/ykYenWf8y5YqyZFkDdmVeKczTMl.jpg",
+        "danh-sach/hoat-hinh": "https://image.tmdb.org/t/p/original/qX1Krx6zWIkF6q72fcB7sNlTrri.jpg"
+    },
     HERO_THUMBNAILS: [
         {
-            movieSlug: "lan-huong-nhu-co",
-            name: "Lan Hương Như Cố",
-            originName: "Against The Current",
-            thumbUrl: "https://image.tmdb.org/t/p/original/eikGebrQFtx6IraG70Y9oHTuau8.jpg",
-            posterUrl: "https://phimimg.com/uploads/movies/20260912/lan-huong-nhu-co-poster.webp",
-            year: "2026"
+                "movieSlug": "cong-su-hoan-hao-phan-2",
+                "name": "Cộng Sự Hoàn Hảo (Phần 2)",
+                "originName": "Good Partner (Season 2)",
+                "thumbUrl": "https://image.tmdb.org/t/p/original/vQiOE0Ig0sL1uvLiPLfo2aG6vRL.jpg",
+                "posterUrl": "https://phimimg.com/uploads/movies/20261121/cong-su-hoan-hao-phan-2-poster.webp",
+                "year": "2026"
         },
         {
-            movieSlug: "tuoc-cot",
-            name: "Tước Cốt",
-            originName: "Key To The Phoenix Heart",
-            thumbUrl: "https://image.tmdb.org/t/p/original/xaqXQwcyO19G36SWIaYJmiNcX4a.jpg",
-            posterUrl: "https://phimimg.com/uploads/movies/20260711/tuoc-cot-poster.webp",
-            year: "2026"
+                "movieSlug": "trai-giam-hanh-phuc",
+                "name": "Trại Giam Hạnh Phúc",
+                "originName": "Trại Giam Hạnh Phúc",
+                "thumbUrl": "https://image.tmdb.org/t/p/original/j9zPNBRahc9Iis73hyOuygg9U6v.jpg",
+                "posterUrl": "https://image-fworker.momocdn.net/momo-external/379a536eda2fe4619921b89cfe9dc1daa45d0cee66da4581c958592b58091f7b",
+                "year": "2026"
         },
         {
-            movieSlug: "tieng-yeu-nay-anh-dich-duoc-khong",
-            name: "Tiếng Yêu Này, Anh Dịch Được Không?",
-            originName: "Can This Love Be Translated?",
-            thumbUrl: "https://image.tmdb.org/t/p/original/nDn8zhaV61cOmUE0dCGD6W94oxB.jpg",
-            posterUrl: "https://phimimg.com/upload/vod/20260116-1/8b1201713adc08736e33e45ab1c1f2e4.jpg",
-            year: "2026"
+                "movieSlug": "new-group",
+                "name": "NEW GROUP",
+                "originName": "New Group",
+                "thumbUrl": "https://image.tmdb.org/t/p/original/MFtG8fq30J7rh1OXbdFOpD4ah9.jpg",
+                "posterUrl": "https://phimimg.com/uploads/movies/20261205/new-group-poster-2.webp",
+                "year": "2026"
         },
         {
-            movieSlug: "yeu-duoc-khong",
-            name: "Yêu Được Không",
-            originName: "Pls Love",
-            thumbUrl: "https://image.tmdb.org/t/p/original/j8Yt8qL5qw60Gp3kq26OuUWMWSj.jpg",
-            posterUrl: "https://phimimg.com/uploads/movies/20260914/yeu-duoc-khong-poster.webp",
-            year: "2026"
+                "movieSlug": "godzilla-tru-khong",
+                "name": "Godzilla Trừ Không",
+                "originName": "Godzilla Minus 0",
+                "thumbUrl": "https://image.tmdb.org/t/p/original/81Ic9ESXRrTsgIULWlu3tHWRPA4.jpg",
+                "posterUrl": "https://cinema.momocdn.net/img/2404819473541948-godzzzzz.jpg",
+                "year": "2026"
         },
         {
-            movieSlug: "trung-so-doc-dac-van-phai-di-lam",
-            name: "Trúng Số Độc Đắc Vẫn Phải Đi Làm",
-            originName: "The Ordinary Jackpot",
-            thumbUrl: "https://image.tmdb.org/t/p/original/aUbhyOcLmIE9LLH0WdfJyvGtYOH.jpg",
-            posterUrl: "https://phimimg.com/uploads/movies/20260910/trung-so-doc-dac-van-phai-di-lam-poster.webp",
-            year: "2026"
+                "movieSlug": "yeu-mot-ke-ngoc",
+                "name": "Yêu Một Kẻ Ngốc",
+                "originName": "Fool in Love",
+                "thumbUrl": "https://image.tmdb.org/t/p/original/og09XyCKi1XKPgcD9OfSrObIbxW.jpg",
+                "posterUrl": "https://phimimg.com/uploads/movies/20261010/yeu-mot-ke-ngoc-poster.webp",
+                "year": "2026"
         },
         {
-            movieSlug: "sep-chinh-la-than-tuong-bias-toi-sep-cua-toi",
-            name: "Sếp Chính Là Thần Tượng (Bias tôi, sếp của tôi)",
-            originName: "My Bias, My Boss",
-            thumbUrl: "https://image.tmdb.org/t/p/original/vQDDZzuoc4BEgAfnQ9ebogjHc7j.jpg",
-            posterUrl: "https://phimimg.com/uploads/movies/20260806/sep-chinh-la-than-tuong-bias-toi-sep-cua-toi-poster.webp",
-            year: "2026"
+                "movieSlug": "hoang-hau-tai-hon",
+                "name": "Hoàng Hậu Tái Hôn",
+                "originName": "The Remarried Empress",
+                "thumbUrl": "https://image.tmdb.org/t/p/original/fNcpHmuZLKoyhNMBEzdqzX8iIvg.jpg",
+                "posterUrl": "https://phimimg.com/uploads/movies/20261105/hoang-hau-tai-hon-poster.webp",
+                "year": "2026"
         },
         {
-            movieSlug: "vu-be-boi-thoi-joseon-be-boi-trieu-dai",
-            name: "Vụ Bê Bối Thời Joseon / Bê Bối Triều Đại",
-            originName: "The Scandal",
-            thumbUrl: "https://image.tmdb.org/t/p/original/mbJu1nCIr3mejUXd6EpprOD8Rm0.jpg",
-            posterUrl: "https://phimimg.com/uploads/movies/20260918/vu-be-boi-poster.webp",
-            year: "2026"
+                "movieSlug": "tinh-yeu-trong-vo-boc-tinh-yeu-nguy-trang",
+                "name": "Tình Yêu Trong Vỏ Bọc / Tình Yêu Ngụy Trang",
+                "originName": "Love in Disguise",
+                "thumbUrl": "https://image.tmdb.org/t/p/original/32g5MD6eHPAZ5NAgkNAURb4eupm.jpg",
+                "posterUrl": "https://phimimg.com/uploads/movies/20261020/tinh-yeu-trong-vo-boc-tinh-yeu-nguy-trang-poster.webp",
+                "year": "2026"
         },
         {
-            movieSlug: "dau-xuan-tuoi-sang",
-            name: "Đầu Xuân Tươi Sáng",
-            originName: "The Early Spring",
-            thumbUrl: "https://image.tmdb.org/t/p/original/zitBqhMHmQOZUSydZDJRAtsD3BH.jpg",
-            posterUrl: "https://phimimg.com/uploads/movies/20260826/dau-xuan-tuoi-sang-poster.webp",
-            year: "2026"
+                "movieSlug": "bac-si-x",
+                "name": "Bác Sĩ X",
+                "originName": "Doctor X: Mafia in White",
+                "thumbUrl": "https://image.tmdb.org/t/p/original/f0JkNBCO5WuCI63F0iM0Xs32k9C.jpg",
+                "posterUrl": "https://phimimg.com/uploads/movies/20261010/bac-si-x-poster.webp",
+                "year": "2026"
+        },
+        {
+                "movieSlug": "100-ngay-lua-doi",
+                "name": "100 Ngày Lừa Dối",
+                "originName": "100 Days Of Deception",
+                "thumbUrl": "https://image.tmdb.org/t/p/original/3SvKCITqMtjgPIhFBjRc4yTAc4H.jpg",
+                "posterUrl": "https://phimimg.com/uploads/movies/20261011/100-ngay-lua-doi-poster.webp",
+                "year": "2026"
         }
     ]
 };

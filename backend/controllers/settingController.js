@@ -180,66 +180,102 @@ exports.getDesktopInterests = async (req, res) => {
         }
 
         const defaultInterests = [
-            {
-                id: 'phim-bo',
-                title: 'Phim Bộ',
-                actionText: 'XEM NGAY',
-                link: 'danh-sach.html?list=phim-bo',
-                color: '#8b5cf6',
-                gradient: 'linear-gradient(135deg, #7c3aed 0%, #6366f1 55%, #4338ca 100%)',
-                imageUrl: 'https://phimimg.com/upload/vod/20260620-1/00083387b890aaac69f0490b3fda8c13.jpg',
-                iconSvg: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>'
-            },
-            {
-                id: 'phim-moi',
-                title: 'Phim Mới',
-                actionText: 'XEM NGAY',
-                link: 'danh-sach.html?list=phim-moi-cap-nhat',
-                color: '#ef4444',
-                gradient: 'linear-gradient(135deg, #ef4444 0%, #dc2626 55%, #991b1b 100%)',
-                imageUrl: 'https://phimimg.com/upload/vod/20250530-1/fdf11774cff47f0ffc9c2dbe2e02d0ca.jpg',
-                iconSvg: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>'
-            },
-            {
-                id: 'hanh-dong',
-                title: 'Hành Động',
-                actionText: 'XEM NGAY',
-                link: 'categories.html?category=hanh-dong',
-                color: '#f97316',
-                gradient: 'linear-gradient(135deg, #f97316 0%, #ea580c 55%, #c2410c 100%)',
-                imageUrl: 'https://phimimg.com/upload/vod/20250821-1/1ec414f82adc729512410edd1b083996.jpg',
-                iconSvg: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>'
-            },
-            {
-                id: 'tinh-cam',
-                title: 'Tình Cảm',
-                actionText: 'XEM NGAY',
-                link: 'categories.html?category=tinh-cam',
-                color: '#ec4899',
-                gradient: 'linear-gradient(135deg, #ec4899 0%, #db2777 55%, #be185d 100%)',
-                imageUrl: 'https://phimimg.com/upload/vod/20250901-1/377ca3402a12c55372f0145f49c0e4a5.jpg',
-                iconSvg: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>'
-            },
-            {
-                id: 'hai-huoc',
-                title: 'Hài Hước',
-                actionText: 'XEM NGAY',
-                link: 'categories.html?category=hai-huoc',
-                color: '#eab308',
-                gradient: 'linear-gradient(135deg, #eab308 0%, #ca8a04 55%, #854d0e 100%)',
-                imageUrl: 'https://phimimg.com/upload/vod/20241118-1/3b9d2f3c9a5cf65d15a23db8d0c870ac.jpg',
-                iconSvg: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path stroke-linecap="round" stroke-linejoin="round" d="M8 14c1.5 2 6.5 2 8 0M9 9h.01M15 9h.01"></path></svg>'
-            },
-            {
-                id: 'hoat-hinh',
-                title: 'Hoạt Hình',
-                actionText: 'XEM NGAY',
-                link: 'danh-sach.html?list=hoat-hinh',
-                color: '#10b981',
-                gradient: 'linear-gradient(135deg, #10b981 0%, #059669 55%, #065f46 100%)',
-                imageUrl: 'https://phimimg.com/upload/vod/20241229-1/309e1f1623755fa993140a83167f577b.jpg',
-                iconSvg: '<svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
-            }
+          {
+                    "id": "phim-bo",
+                    "link": "danh-sach.html?list=phim-bo",
+                    "title": "Phim Bộ",
+                    "color": "none",
+                    "gradient": "none",
+                    "imageUrl": "https://image.tmdb.org/t/p/original/tMQmL8rEZul6mfXrzcOYYflXWYX.jpg",
+                    "colorRgb": "0, 0, 0",
+                    "themeColor": "none",
+                    "noAura": true,
+                    "iconSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"></path></svg>",
+                    "iconName": "flame",
+                    "iconColor": "#ffffff",
+                    "textColor": "#ffffff",
+                    "actionText": "XEM NGAY"
+          },
+          {
+                    "id": "phim-moi",
+                    "link": "danh-sach.html?list=phim-moi-cap-nhat",
+                    "title": "Phim Mới",
+                    "color": "none",
+                    "gradient": "none",
+                    "imageUrl": "https://image.tmdb.org/t/p/original/ft4D3bgpJrJ4m4nhnwmKxr10FwY.jpg",
+                    "colorRgb": "0, 0, 0",
+                    "themeColor": "none",
+                    "noAura": true,
+                    "iconSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M8 14c1.5 2 6.5 2 8 0\"></path><line x1=\"9\" y1=\"9\" x2=\"9.01\" y2=\"9\"></line><line x1=\"15\" y1=\"9\" x2=\"15.01\" y2=\"9\"></line></svg>",
+                    "iconName": "smile",
+                    "iconColor": "#ffffff",
+                    "textColor": "#ffffff",
+                    "actionText": "XEM NGAY"
+          },
+          {
+                    "id": "hanh-dong",
+                    "link": "categories.html?category=hanh-dong",
+                    "title": "Hành Động",
+                    "color": "none",
+                    "gradient": "none",
+                    "imageUrl": "https://image.tmdb.org/t/p/original/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+                    "colorRgb": "0, 0, 0",
+                    "themeColor": "none",
+                    "noAura": true,
+                    "iconSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"></path></svg>",
+                    "iconName": "flame",
+                    "iconColor": "#ffffff",
+                    "textColor": "#ffffff",
+                    "actionText": "XEM NGAY"
+          },
+          {
+                    "id": "tinh-cam",
+                    "link": "categories.html?category=tinh-cam",
+                    "title": "Tình Cảm",
+                    "color": "none",
+                    "gradient": "none",
+                    "imageUrl": "https://image.tmdb.org/t/p/original/vbkpl0ps4s5tMTUnC7SFXNzWmVr.jpg",
+                    "colorRgb": "0, 0, 0",
+                    "themeColor": "none",
+                    "noAura": true,
+                    "iconSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"></path></svg>",
+                    "iconName": "heart",
+                    "iconColor": "#ffffff",
+                    "textColor": "#ffffff",
+                    "actionText": "XEM NGAY"
+          },
+          {
+                    "id": "hai-huoc",
+                    "link": "categories.html?category=hai-huoc",
+                    "title": "Hài Hước",
+                    "color": "none",
+                    "gradient": "none",
+                    "imageUrl": "https://image.tmdb.org/t/p/original/ykYenWf8y5YqyZFkDdmVeKczTMl.jpg",
+                    "colorRgb": "0, 0, 0",
+                    "themeColor": "none",
+                    "noAura": true,
+                    "iconSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"M8 14c1.5 2 6.5 2 8 0\"></path><line x1=\"9\" y1=\"9\" x2=\"9.01\" y2=\"9\"></line><line x1=\"15\" y1=\"9\" x2=\"15.01\" y2=\"9\"></line></svg>",
+                    "iconName": "smile",
+                    "iconColor": "#ffffff",
+                    "textColor": "#ffffff",
+                    "actionText": "XEM NGAY"
+          },
+          {
+                    "id": "hoat-hinh",
+                    "link": "danh-sach.html?list=hoat-hinh",
+                    "title": "Hoạt Hình",
+                    "color": "none",
+                    "gradient": "none",
+                    "imageUrl": "https://image.tmdb.org/t/p/original/qX1Krx6zWIkF6q72fcB7sNlTrri.jpg",
+                    "colorRgb": "0, 0, 0",
+                    "themeColor": "none",
+                    "noAura": true,
+                    "iconSvg": "<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"20\" height=\"15\" x=\"2\" y=\"7\" rx=\"3\"></rect><polyline points=\"17 2 12 7 7 2\"></polyline></svg>",
+                    "iconName": "tv",
+                    "iconColor": "#ffffff",
+                    "textColor": "#ffffff",
+                    "actionText": "XEM NGAY"
+          }
         ];
         return res.json({ success: true, data: defaultInterests });
     } catch (error) {
@@ -353,61 +389,105 @@ exports.getMobile3DShowcase = async (req, res) => {
         }
 
         const defaultShowcase = [
-            {
-                slug: 'doraemon-nobita-va-lau-dai-duoi-day-bien-phien-ban-moi',
-                name: 'Doraemon: Nobita và Lâu Đài Dưới Đáy Biển (Phiên Bản Mới)',
-                origin_name: 'Doraemon the Movie: New Nobita and the Castle of the Undersea Devil',
-                poster_url: 'https://phimimg.com/uploads/movies/20260829/doraemon-nobita-va-lau-dai-duoi-day-bien-phien-ban-moi-poster.webp',
-                thumb_url: 'https://phimimg.com/uploads/movies/20260829/doraemon-nobita-va-lau-dai-duoi-day-bien-phien-ban-moi-thumb.webp',
-                quality: 'FHD',
-                year: '2026',
-                lang: 'Vietsub + Lồng Tiếng',
-                content: '"Doraemon: Nobita và Lâu đài dưới đáy biển" là một trong những tác phẩm kinh điển thuộc loạt truyện dài Doraemon. Chuyến thám hiểm đáy đại dương kỳ vĩ và hấp dẫn của nhóm bạn Nobita.'
-            },
-            {
-                slug: 'quat-mo-trung-ma',
-                name: 'Quật Mộ Trùng Ma',
-                origin_name: 'Exhuma',
-                poster_url: 'https://phimimg.com/upload/vod/20250530-1/759df554cc21bf9d6805966dc3fe2b67.jpg',
-                thumb_url: 'https://phimimg.com/upload/vod/20250530-1/fdf11774cff47f0ffc9c2dbe2e02d0ca.jpg',
-                quality: 'FHD',
-                year: '2024',
-                lang: 'Vietsub Full',
-                content: 'Hai pháp sư, một thầy phong thuỷ và một chuyên gia khâm liệm cùng hợp lực khai quật ngôi mộ bí ẩn của một gia tộc giàu có, mở ra chuỗi sự kiện kinh dị tâm linh rùng rợn.'
-            },
-            {
-                slug: 'tham-tu-lung-danh-conan-ngoi-sao-5-canh-1-trieu-do',
-                name: 'Thám Tử Lừng Danh Conan: Ngôi Sao 5 Cánh 1 Triệu Đô',
-                origin_name: 'Detective Conan Movie 27: The Million Dollar Pentagram',
-                poster_url: 'https://phimimg.com/upload/vod/20241229-1/01a129f40195c588ebc3d00c225fa33c.jpg',
-                thumb_url: 'https://phimimg.com/upload/vod/20241229-1/309e1f1623755fa993140a83167f577b.jpg',
-                quality: 'FHD',
-                year: '2024',
-                lang: 'Vietsub + Lồng Tiếng',
-                content: 'Cuộc đối đầu kịch tính giữa Siêu trộm Kaito Kid, Thám tử miền Tây Hattori Heiji và Conan tại Hakodate xoay quanh thanh kiếm Nhật cổ chứa đựng bí mật lịch sử chấn động.'
-            },
-            {
-                slug: 'deadpool-va-wolverine',
-                name: 'Deadpool Và Wolverine',
-                origin_name: 'Deadpool & Wolverine',
-                poster_url: 'https://phimimg.com/upload/vod/20250821-1/45b6b9aad03ae0aa2aceb5d73419831a.jpg',
-                thumb_url: 'https://phimimg.com/upload/vod/20250821-1/1ec414f82adc729512410edd1b083996.jpg',
-                quality: 'FHD',
-                year: '2024',
-                lang: 'Vietsub + Thuyết Minh',
-                content: 'Bom tấn siêu anh hùng Marvel với màn hợp tác đầy bùng nổ, hài hước và mãn nhãn giữa hai nhân vật bất trị Deadpool và Wolverine để giải cứu đa vũ trụ.'
-            },
-            {
-                slug: 'do-anh-cong-duoc-toi',
-                name: 'Đố Anh Còng Được Tôi',
-                origin_name: 'I, The Executioner',
-                poster_url: 'https://phimimg.com/upload/vod/20241118-1/9f929fc12384573847849f8786f16ae2.jpg',
-                thumb_url: 'https://phimimg.com/upload/vod/20241118-1/3b9d2f3c9a5cf65d15a23db8d0c870ac.jpg',
-                quality: 'FHD',
-                year: '2024',
-                lang: 'Vietsub Full',
-                content: 'Thám tử lão làng Seo Do-cheol cùng tân binh trẻ tài năng đối đầu với tên sát nhân hàng loạt nguy hiểm trong một cuộc rượt đuổi nghẹt thở đầy gay cấn.'
-            }
+          {
+                    "lang": "Vietsub Full",
+                    "name": "Trại Giam Hạnh Phúc",
+                    "slug": "trai-giam-hanh-phuc",
+                    "year": "2026",
+                    "content": "Phúc (Tuấn Trần) vốn là một thầy giáo hiền lành, nhưng phải ngồi tù sau khi gây ra án mạng để bảo vệ em gái mình (Sally Hồng Anh). Trong trại giam, lòng tốt của Phúc dần cảm hóa các bạn tù và cả Tú (Ma Ran Đô), người quản giáo luôn làm đúng nguyên tắc. Trong khi em gái Phúc phải một mình đối mặt với khó khăn ở bên ngoài, Long (Lương Thế Thành), một phạm nhân sừng sỏ, vẫn nuôi ý định trả thù anh.",
+                    "quality": "Chiếu Rạp",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/lQWHcA1Lt2MOizjyCcOZHzsZeOP.jpg",
+                    "poster_url": "https://image.tmdb.org/t/p/original/lQWHcA1Lt2MOizjyCcOZHzsZeOP.jpg",
+                    "origin_name": "Trại Giam Hạnh Phúc"
+          },
+          {
+                    "lang": "Vietsub + Thuyết Minh",
+                    "name": "Cộng Sự Hoàn Hảo (Phần 2)",
+                    "slug": "cong-su-hoan-hao-phan-2",
+                    "year": "2026",
+                    "content": "Bộ phim tiếp tục khai thác chủ đề pháp lý và các vụ án ly hôn trong hành trình mới của nữ luật sư tài ba Cha Eun Kyung. Sau khi rời công ty luật cũ và thành lập văn phòng riêng, Cha Eun Kyung hợp tác cùng cộng sự Kang Hye Sung, một luật sư trẻ đầy nhiệt huyết và quyết tâm. Dù khác biệt về tính cách và quan điểm nghề nghiệp, cả hai dần học cách phối hợp để giải quyết những vụ ly hôn phức tạp, đồng thời đối mặt với sự cạnh tranh gay gắt từ đối thủ.",
+                    "quality": "FHD",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/2f5e4DkYYxwKCRUQx4LeOkmWhEA.jpg",
+                    "poster_url": "https://image.tmdb.org/t/p/original/2f5e4DkYYxwKCRUQx4LeOkmWhEA.jpg",
+                    "origin_name": "Good Partner (Season 2)"
+          },
+          {
+                    "lang": "Vietsub",
+                    "name": "NEW GROUP",
+                    "slug": "new-group",
+                    "year": "2026",
+                    "content": "Ai is a high school girl who feels suffocated by social pressure, but finds it hard to fight going with the flow. One day, the people in her school inexplicably start to form a human pyramid. The principal and other teachers start to act weird and encourage taking part in it, and the various gymnastic formations start to spread and take over the whole town. Eventually only Ai and Yuu, a transfer student who finds it hard to fit in, are left to rebel against the conformity madness.",
+                    "quality": "FHD",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/tGsNHkaypxCDSGEr6zY5Y5NT6oL.jpg",
+                    "poster_url": "https://image.tmdb.org/t/p/original/tGsNHkaypxCDSGEr6zY5Y5NT6oL.jpg",
+                    "origin_name": "New Group"
+          },
+          {
+                    "lang": "Vietsub",
+                    "name": "Yêu Một Kẻ Ngốc",
+                    "slug": "yeu-mot-ke-ngoc",
+                    "year": "2026",
+                    "content": "Ing — người thừa kế vô cùng tự tin của Tập đoàn Araya — tình cờ gặp gỡ Yok, người thừa kế của một gia đình quý tộc lâu đời, thông qua Itt (em cùng cha khác mẹ của Ing và cũng là bạn của Yok). Lấy cớ bàn chuyện công việc, Ing liên tục tìm mọi cách để bước vào cuộc sống của Yok. Thế rồi, trong một đêm hỗn loạn chìm đắm trong men rượu, cả hai vượt qua giới hạn và trở nên thân mật, khiến tình cảm mà Yok dành cho Ing dần dần thay đổi. Khi tình yêu bắt đầu chớm nở giữa họ, Ing hoàn toàn không hề hay biết rằng bản thân đã bước vào một cái bẫy do chính Yok giăng sẵn.",
+                    "quality": "FHD",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/rJ53a094u23wTZ26rMsJ4yqon0G.jpg",
+                    "poster_url": "https://image.tmdb.org/t/p/original/rJ53a094u23wTZ26rMsJ4yqon0G.jpg",
+                    "origin_name": "Fool in Love"
+          },
+          {
+                    "lang": "Vietsub Full",
+                    "name": "Godzilla Trừ Không",
+                    "slug": "godzilla-tru-khong",
+                    "year": "2026",
+                    "content": "Chiến tranh đã đưa Nhật Bản về con số 0, Godzilla đã kéo con số ấy lao dốc xuống số âm. Đã hai năm kể từ cuộc chiến, đất nước đang đấu tranh để phục hồi và họ cuối cùng đã lấy lại được cuộc sống thường nhật. Ngay khi nhân loại cố bám giữ sự yên bình mong manh vừa giành lại được, thì một mối đe dọa mới xuất hiện, nghiền nát tất cả hy vọng. Không còn cơ hội nào nữa. Tất cả sẽ kết thúc tại đây.",
+                    "quality": "Chiếu Rạp",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/2piGWfFpOAVnw8IVUGczYAOTKYk.jpg",
+                    "poster_url": "https://image.tmdb.org/t/p/original/2piGWfFpOAVnw8IVUGczYAOTKYk.jpg",
+                    "origin_name": "Godzilla Minus 0"
+          },
+          {
+                    "lang": "Vietsub",
+                    "name": "Hoàng Hậu Tái Hôn",
+                    "slug": "hoang-hau-tai-hon",
+                    "year": "2026",
+                    "content": "Hoàng hậu Navier là người đứng đầu hoàn hảo của Đông Đế Quốc, cai trị đất nước cùng chồng là Hoàng đế Sovieshu. Tuy nhiên, cuộc sống và ngai vị của cô đảo lộn khi Sovieshu mang về cô hầu gái trốn chạy tên Rashta và sủng ái cô ta đến mức đòi ly hôn Navier. Thay vì gục ngã hay bi lụy, Navier đồng ý ly hôn với một điều kiện: cô được phép tái hôn với Hoàng tử Heinrey quyền lực của Tây Vương Quốc, từ đó bắt đầu hành động lật ngược thế cờ và làm chủ vận mệnh mới của mình.",
+                    "quality": "FHD",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/nWuOUzOHrn4VB7zRrrcZQHcB5Vx.jpg",
+                    "poster_url": "https://image.tmdb.org/t/p/original/nWuOUzOHrn4VB7zRrrcZQHcB5Vx.jpg",
+                    "origin_name": "The Remarried Empress"
+          },
+          {
+                    "lang": "Vietsub",
+                    "name": "Tình Yêu Trong Vỏ Bọc / Tình Yêu Ngụy Trang",
+                    "slug": "tinh-yeu-trong-vo-boc-tinh-yeu-nguy-trang",
+                    "year": "2026",
+                    "content": "Tình Yêu Trong Vỏ Bọc (Love in Disguise) là một bộ phim truyền hình hài lãng mạn công sở của Hàn Quốc, với sự tham gia của các diễn viên Yim Si-wan, Seol In-ah, Kim Jung-hyun và Yeonwoo. Dựa trên tiểu thuyết mạng \"Tại Sao Bạn Không Biết Đó Là Con Gái?\"",
+                    "quality": "FHD",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/c9DEtqCDZBPL9i06WmbDrcndrBy.jpg",
+                    "poster_url": "https://image.tmdb.org/t/p/original/c9DEtqCDZBPL9i06WmbDrcndrBy.jpg",
+                    "origin_name": "Love in Disguise"
+          },
+          {
+                    "lang": "Vietsub",
+                    "name": "100 Ngày Lừa Dối",
+                    "slug": "100-ngay-lua-doi",
+                    "year": "2026",
+                    "content": "Khao khát tự do, cô nàng móc túi số một của Gyeongseong thâm nhập vào chính quyền thực dân Nhật để đánh cắp bí mật, nhưng lại phải lòng con trai của mục tiêu.",
+                    "quality": "FHD",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/yukp2lBvw4ENQvdLN1slneX6jxN.jpg",
+                    "poster_url": "https://image.tmdb.org/t/p/original/yukp2lBvw4ENQvdLN1slneX6jxN.jpg",
+                    "origin_name": "100 Days Of Deception"
+          },
+          {
+                    "lang": "Vietsub",
+                    "name": "Bác Sĩ X",
+                    "slug": "bac-si-x",
+                    "year": "2026",
+                    "content": "Ở một bệnh viện nơi cái tôi và tham nhũng lộng hành, một bác sĩ phẫu thuật bí ẩn nhưng tài năng xuất hiện – nhận những ca tưởng chừng bất khả thi bất chấp sự phản đối quyết liệt.",
+                    "quality": "FHD",
+                    "thumb_url": "https://image.tmdb.org/t/p/original/1R1fjtoNFylF4JpJE3ThCIbepvf.jpg",
+                    "poster_url": "https://image.tmdb.org/t/p/original/1R1fjtoNFylF4JpJE3ThCIbepvf.jpg",
+                    "origin_name": "Doctor X: Mafia in White"
+          }
         ];
         return res.json({ success: true, data: defaultShowcase });
     } catch (error) {
