@@ -3,8 +3,8 @@
  * Version: 8.0 | 2026-12-08
  *
  * Đối tác HI88 (book1421) & QQ88 (booking473) gắn thêm cạnh đối tác hiện có:
- * 1. Top Bar: 1 hàng 5 banner ngang liền kề (SC88 | 78w | F8 | QQ88 | HI88)
- * 2. Catfish Bottom: 1 hàng 5 banner ngang liền kề (VSBet | ColaTV | ColaScore | QQ88 | HI88)
+ * 1. Top Bar: Hàng 1 gồm 3 cũ (SC88, 78w, F8) + Hàng 2 bên dưới gồm 2 banner dài 1090x66 (1 HI88 + 1 QQ88)
+ * 2. Catfish Bottom: Hàng 1 gồm 2 banner dài 1090x66 (1 HI88 + 1 QQ88) + Hàng 2 gồm 3 cũ (VSBet, ColaTV, ColaScore)
  * 3. Popup: 3 cũ (78w, F8, SC88) + 2 mới (1 HI88 + 1 QQ88) — Desktop 5 ngang, Mobile 3 trên + 2 dưới bằng nhau bo sát
  * 4. Under Video (watch.html & movie-detail.html): 3 cũ (SC88, 78w, F8) + 2 mới (1 HI88 + 1 QQ88)
  */
@@ -14,23 +14,42 @@
 
     var HI88_URL = 'https://shortlink.linkroyal.workers.dev/book1421';
     var QQ88_URL = 'https://shortlink.linkroyal.workers.dev/booking473';
-    var HI88_IMG_WIDE   = '/quangcao/hi88/R-Hi88-giff--SN-bk-728x90.webp';
-    var HI88_IMG_WIDE_2 = '/quangcao/hi88/B-gif-sn-3nd-hi88.webp';
-    var HI88_IMG_WIDE_2_FB = '/quangcao/hi88/B-gif-sn-3nd-hi88.gif';
-    var HI88_IMG_SQ     = '/quangcao/hi88/R-Hi88-giff--SN-bk-500x500.webp';
-    var QQ88_IMG_WIDE   = '/quangcao/q88/E-QQ88-728x90.webp';
-    var QQ88_IMG_SQ     = '/quangcao/q88/E-QQ88-500x500.webp';
+    var HI88_IMG_WIDE      = '/quangcao/hi88/R-Hi88-giff--SN-bk-728x90.webp';
+    var HI88_IMG_1090      = '/quangcao/hi88/R-Hi88--giff-SN-bk-1090x66.webp';
+    var HI88_IMG_1090_FB   = '/quangcao/hi88/R-Hi88--giff-SN-bk-1090x66.gif';
+    var HI88_IMG_1090_2    = '/quangcao/hi88/B-1090-66-hi88sn-3nd.webp';
+    var HI88_IMG_1090_2_FB = '/quangcao/hi88/B-1090-66-hi88sn-3nd.gif';
+    var HI88_IMG_SQ        = '/quangcao/hi88/R-Hi88-giff--SN-bk-500x500.webp';
+    var QQ88_IMG_WIDE      = '/quangcao/q88/E-QQ88-728x90.webp';
+    var QQ88_IMG_1090      = '/quangcao/q88/E-QQ88-1090x66.webp';
+    var QQ88_IMG_1090_FB   = '/quangcao/q88/E-QQ88-1090x66.gif';
+    var QQ88_IMG_SQ        = '/quangcao/q88/E-QQ88-500x500.webp';
 
     /* ─────────────────────────────────────────────────────────
        CONFIG (WebP động tối ưu kèm fallback GIF tự động)
     ───────────────────────────────────────────────────────── */
     var CONFIG = {
-        // 1. CATFISH ĐÁY: 1 hàng 5 banner ngang liền kề (VSBet | ColaTV | ColaScore | QQ88 | HI88)
+        // 1. CATFISH ĐÁY: Hàng trên 2 banner dài 1090x66 (1 HI88 + 1 QQ88) + Hàng dưới 3 cũ (VSBet + ColaTV + ColaScore)
         catfish: {
             enabled: true,
-            sessionKey: 'aphim_catfish_closed_v11',
+            sessionKey: 'aphim_catfish_closed_v12',
             stake: null,
-            extraBanners: [],
+            extraBanners: [
+                {
+                    img: HI88_IMG_1090_2,
+                    fallbackImg: HI88_IMG_1090_2_FB,
+                    url: HI88_URL,
+                    booking: 'book1421',
+                    label: 'HI88 — Cược Một Nhận Hai (1090x66)'
+                },
+                {
+                    img: QQ88_IMG_1090,
+                    fallbackImg: QQ88_IMG_1090_FB,
+                    url: QQ88_URL,
+                    booking: 'booking473',
+                    label: 'QQ88 — Giải Trí Đỉnh Cao (1090x66)'
+                }
+            ],
             banners: [
                 {
                     img: '/quangcao/catfish/vsbet.webp',
@@ -49,19 +68,6 @@
                     fallbackImg: '/quangcao/catfish/colascore.gif',
                     url: 'http://178.128.49.112/colaball.html',
                     label: 'ColaScore — Xem TTBĐ Full HD'
-                },
-                {
-                    img: QQ88_IMG_WIDE,
-                    url: QQ88_URL,
-                    booking: 'booking473',
-                    label: 'QQ88 — Giải Trí Đỉnh Cao'
-                },
-                {
-                    img: HI88_IMG_WIDE_2,
-                    fallbackImg: HI88_IMG_WIDE_2_FB,
-                    url: HI88_URL,
-                    booking: 'book1421',
-                    label: 'HI88 — Cược Một Nhận Hai'
                 }
             ]
         },
@@ -106,10 +112,10 @@
             ]
         },
 
-        // 3. TOP BAR: 1 hàng 5 banner ngang liền kề (SC88 | 78w | F8 | QQ88 | HI88)
+        // 3. TOP BAR: Hàng trên 3 cũ (SC88, 78w, F8) + Hàng dưới 2 banner dài 1090x66 (1 HI88 + 1 QQ88)
         catfishTop: {
             enabled: true,
-            sessionKey: 'aphim_top_closed_v8',
+            sessionKey: 'aphim_top_closed_v9',
             excludePaths: ['/admin'],
             banners: [
                 {
@@ -129,21 +135,24 @@
                     fallbackImg: '/quangcao/f8/728x90.gif',
                     url: 'https://bit.ly/BOOKING1A119-aphim-taydau',
                     label: 'F8 — Tặng 100% Nạp Đầu'
-                },
-                {
-                    img: QQ88_IMG_WIDE,
-                    url: QQ88_URL,
-                    booking: 'booking473',
-                    label: 'QQ88 — Giải Trí Đỉnh Cao'
-                },
-                {
-                    img: HI88_IMG_WIDE,
-                    url: HI88_URL,
-                    booking: 'book1421',
-                    label: 'HI88 — Nhà Cái Uy Tín Hàng Đầu'
                 }
             ],
-            extraBanners: []
+            extraBanners: [
+                {
+                    img: HI88_IMG_1090,
+                    fallbackImg: HI88_IMG_1090_FB,
+                    url: HI88_URL,
+                    booking: 'book1421',
+                    label: 'HI88 — Nhà Cái Uy Tín Hàng Đầu (1090x66)'
+                },
+                {
+                    img: QQ88_IMG_1090,
+                    fallbackImg: QQ88_IMG_1090_FB,
+                    url: QQ88_URL,
+                    booking: 'booking473',
+                    label: 'QQ88 — Giải Trí Đỉnh Cao (1090x66)'
+                }
+            ]
         },
 
         // 4. UNDER VIDEO: 3 cũ (SC88, 78w, F8) + 2 mới (1 HI88 + 1 QQ88)
