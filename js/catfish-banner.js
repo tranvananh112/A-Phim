@@ -14,10 +14,11 @@
 
     var HI88_URL = 'https://shortlink.linkroyal.workers.dev/book1421';
     var QQ88_URL = 'https://shortlink.linkroyal.workers.dev/booking473';
-    var HI88_IMG_WIDE = '/quangcao/hi88/R-Hi88-giff--SN-bk-728x90.webp';
-    var HI88_IMG_SQ   = '/quangcao/hi88/R-Hi88-giff--SN-bk-500x500.webp';
-    var QQ88_IMG_WIDE = '/quangcao/q88/E-QQ88-728x90.webp';
-    var QQ88_IMG_SQ   = '/quangcao/q88/E-QQ88-500x500.webp';
+    var HI88_IMG_WIDE   = '/quangcao/hi88/R-Hi88-giff--SN-bk-728x90.webp';
+    var HI88_IMG_WIDE_2 = '/quangcao/hi88/B-gif-sn-3nd-hi88.gif';
+    var HI88_IMG_SQ     = '/quangcao/hi88/R-Hi88-giff--SN-bk-500x500.webp';
+    var QQ88_IMG_WIDE   = '/quangcao/q88/E-QQ88-728x90.webp';
+    var QQ88_IMG_SQ     = '/quangcao/q88/E-QQ88-500x500.webp';
 
     /* ─────────────────────────────────────────────────────────
        CONFIG
@@ -30,10 +31,10 @@
             stake: null,
             extraBanners: [
                 {
-                    img: HI88_IMG_WIDE,
+                    img: HI88_IMG_WIDE_2,
                     url: HI88_URL,
                     booking: 'book1421',
-                    label: 'HI88 — Nhà Cái Uy Tín Hàng Đầu #1'
+                    label: 'HI88 — Cược Một Nhận Hai #1'
                 },
                 {
                     img: HI88_IMG_WIDE,
@@ -140,10 +141,10 @@
                     label: 'HI88 — Nhà Cái Uy Tín Hàng Đầu #1'
                 },
                 {
-                    img: HI88_IMG_WIDE,
+                    img: HI88_IMG_WIDE_2,
                     url: HI88_URL,
                     booking: 'book1421',
-                    label: 'HI88 — Khuyến Mãi Cực Đỉnh #2'
+                    label: 'HI88 — Cược Một Nhận Hai #2'
                 },
                 {
                     img: QQ88_IMG_WIDE,
