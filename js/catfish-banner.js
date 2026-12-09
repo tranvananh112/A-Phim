@@ -92,8 +92,8 @@
                     label: 'F8 — Hoàn Trả Không Giới Hạn'
                 },
                 {
-                    img: '/quangcao/sc88/400x400.webp',
-                    fallbackImg: '/quangcao/sc88/400x400.gif',
+                    img: '/quangcao/sc88/400x400.webp?v=20261209',
+                    fallbackImg: '/quangcao/sc88/400x400.gif?v=20261209',
                     url: 'https://bit.ly/SC88sex104a',
                     label: 'SC88 — Tặng Thưởng Cực Khủng'
                 },
@@ -119,8 +119,8 @@
             excludePaths: ['/admin'],
             banners: [
                 {
-                    img: '/quangcao/sc88/728x90.webp',
-                    fallbackImg: '/quangcao/sc88/728x90.gif',
+                    img: '/quangcao/sc88/728x90.webp?v=20261209',
+                    fallbackImg: '/quangcao/sc88/728x90.gif?v=20261209',
                     url: 'https://bit.ly/SC88sex104a',
                     label: 'SC88 — Cược Đỉnh Thắng Lớn'
                 },
@@ -161,8 +161,8 @@
             intervalMs: 1400, // Chuyển banner cũ mỗi 1.4s trên mobile
             banners: [
                 {
-                    img: '/quangcao/sc88/728x90.webp',
-                    fallbackImg: '/quangcao/sc88/728x90.gif',
+                    img: '/quangcao/sc88/728x90.webp?v=20261209',
+                    fallbackImg: '/quangcao/sc88/728x90.gif?v=20261209',
                     url: 'https://bit.ly/SC88sex104a',
                     label: 'SC88 — Thể Thao & Casino'
                 },
