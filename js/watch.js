@@ -539,6 +539,14 @@ function injectVideoSchema(movie, episode) {
 
 // Render movie info
 function renderMovieInfo(movie, episode) {
+    // Sync globals for Server Ping & Report Modal widgets
+    window.currentMovie = movie;
+    window.currentEpisode = episode;
+    window.currentEpisodeName = episode?.name || '';
+    window.currentServerIndex = currentServerIndex;
+    window.currentServerName = movie?.episodes?.[currentServerIndex]?.server_name || '';
+    if (typeof window.updateServerCountBadge === 'function') window.updateServerCountBadge();
+
     // 🚀 INJECT DYNAMIC SEO - Overrides meta & title immediately
     if (typeof SEO !== 'undefined') {
         SEO.updateMovieSEO(movie, episode);
@@ -561,6 +569,10 @@ function renderMovieInfo(movie, episode) {
     const breadcrumb = document.getElementById('breadcrumb-movie-name');
     if (breadcrumb) {
         breadcrumb.textContent = movie.name;
+        if (breadcrumb.tagName === 'A' && movie.slug) {
+            breadcrumb.href = `movie-detail.html?slug=${encodeURIComponent(movie.slug)}`;
+            breadcrumb.title = `Xem thông tin chi tiết phim ${movie.name}`;
+        }
 
         const epNameEl = document.getElementById('watchBreadcrumbEpName');
         if (epNameEl && episode && episode.name) {
@@ -597,7 +609,7 @@ function renderMovieInfo(movie, episode) {
                         categoryName = (movie.country && movie.country.length > 0) ? movie.country[0].name : 'Quốc Gia';
                         categoryLink = referrer;
                         refMatched = true;
-                    } else if (referrer.includes('phim-theo-the-loai.html')) {
+                    } else if (referrer.includes('categories.html') || referrer.includes('phim-theo-the-loai.html')) {
                         categoryName = (movie.category && movie.category.length > 0) ? movie.category[0].name : 'Thể Loại';
                         categoryLink = referrer;
                         refMatched = true;
@@ -632,20 +644,23 @@ function renderMovieInfo(movie, episode) {
             }
         }
 
-        // Fallback nếu không có referrer (vào thẳng link)
+        // Fallback nếu không có referrer (vào thẳng link) — dùng đường dẫn .html chuẩn static site
         if (!refMatched) {
             if (movie.type === 'series') {
                 categoryName = 'Phim Bộ';
-                categoryLink = '/danh-sach?list=phim-bo';
+                categoryLink = 'danh-sach.html?list=phim-bo';
             } else if (movie.type === 'single') {
                 categoryName = 'Phim Lẻ';
-                categoryLink = '/danh-sach?list=phim-le';
+                categoryLink = 'danh-sach.html?list=phim-le';
             } else if (movie.type === 'hoathinh') {
                 categoryName = 'Hoạt Hình';
-                categoryLink = '/danh-sach?list=hoat-hinh';
+                categoryLink = 'danh-sach.html?list=hoat-hinh';
             } else if (movie.type === 'tvshows') {
                 categoryName = 'TV Shows';
-                categoryLink = '/danh-sach?list=tv-shows';
+                categoryLink = 'danh-sach.html?list=tv-shows';
+            } else {
+                categoryName = 'Phim Mới';
+                categoryLink = 'danh-sach.html?list=phim-moi';
             }
         }
 
@@ -653,18 +668,6 @@ function renderMovieInfo(movie, episode) {
         if (catElement && categoryName) {
             catElement.textContent = categoryName;
             if (categoryLink) catElement.href = categoryLink;
-        } else if (categoryName) {
-            const separator = document.createElement('span');
-            separator.innerHTML = `<svg style="width: 12px !important; height: 12px !important; min-width: 12px !important; min-height: 12px !important; display: inline-block !important;" class="text-gray-300 mx-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>`;
-
-            const categoryElement = document.createElement('a');
-            categoryElement.id = 'breadcrumb-category';
-            categoryElement.className = 'hover:text-[#fcd576] transition-colors flex-shrink-0 text-white font-bold whitespace-nowrap';
-            categoryElement.href = categoryLink;
-            categoryElement.textContent = categoryName;
-
-            breadcrumb.parentNode.insertBefore(categoryElement, breadcrumb);
-            breadcrumb.parentNode.insertBefore(separator, breadcrumb);
         }
     }
 
@@ -726,16 +729,14 @@ function renderMovieInfo(movie, episode) {
         }
     }
 
-    // 🌟 Populate New Sidebar Summary Card Elements Dynamically
+    // 🌟 Populate Refined Sidebar Summary Card Elements Dynamically (Synced with APhim Super)
     const sidebarDescription = document.getElementById('sidebar-description-text');
     if (sidebarDescription) {
         let rawContent = movie.content || movie.description || 'Nội dung phim đang được cập nhật...';
-        // Clean HTML tags if any exist
-        let cleanContent = rawContent.replace(/<[^>]*>/g, '').trim();
+        let cleanContent = rawContent.replace(/<[^>]*>/g, '').replace(/&nbsp;/gi, ' ').replace(/\s{2,}/g, ' ').trim();
         sidebarDescription.textContent = cleanContent || 'Nội dung phim đang được cập nhật...';
 
-        const hasActors = movie.actor && movie.actor.length > 0;
-        const clampLines = (window.innerWidth >= 1024) ? (hasActors ? 10 : 14) : 10;
+        const clampLines = (window.innerWidth >= 1024) ? 5 : 4;
         sidebarDescription.style.display = '-webkit-box';
         sidebarDescription.style.webkitBoxOrient = 'vertical';
         sidebarDescription.style.overflow = 'hidden';
@@ -746,57 +747,110 @@ function renderMovieInfo(movie, episode) {
     const sidebarGenresRow = document.getElementById('sidebar-genres-row');
     if (sidebarGenresRow) {
         if (movie.category && movie.category.length > 0) {
-            const genreColors = [
-                { bg: 'rgba(59, 130, 246, 0.15)', border: 'rgba(59, 130, 246, 0.4)', color: '#60a5fa' },   // Blue (Chính Kịch, etc.)
-                { bg: 'rgba(168, 85, 247, 0.15)', border: 'rgba(168, 85, 247, 0.4)', color: '#c084fc' },  // Purple (Tâm Lý, etc.)
-                { bg: 'rgba(236, 72, 153, 0.15)', border: 'rgba(236, 72, 153, 0.4)', color: '#f472b6' },  // Pink (Tình Cảm, etc.)
-                { bg: 'rgba(16, 185, 129, 0.15)', border: 'rgba(16, 185, 129, 0.4)', color: '#34d399' },   // Emerald Green
-                { bg: 'rgba(245, 158, 11, 0.15)', border: 'rgba(245, 158, 11, 0.4)', color: '#fbbf24' },   // Amber Gold
-                { bg: 'rgba(14, 165, 233, 0.15)', border: 'rgba(14, 165, 233, 0.4)', color: '#38bdf8' }    // Sky Cyan
-            ];
-            sidebarGenresRow.innerHTML = movie.category.map((cat, idx) => {
-                const palette = genreColors[idx % genreColors.length];
-                return `<a href="/categories?category=${cat.slug}" style="background-color: ${palette.bg}; border: 1px solid ${palette.border}; color: ${palette.color};" class="px-2.5 py-1 rounded-lg text-xs font-bold hover:brightness-125 transition-all shadow-sm">
-                    ${cat.name}
-                </a>`;
-            }).join('');
+            sidebarGenresRow.innerHTML = movie.category.slice(0, 6).map((cat) => {
+                const name = typeof cat === 'string' ? cat : (cat?.name || '');
+                const slug = typeof cat === 'string'
+                    ? cat.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+                    : (cat?.slug || '');
+                if (!name) return '';
+                return `<a href="categories.html?category=${encodeURIComponent(slug)}" class="ap-watch-genre-tag">${name}</a>`;
+            }).join('') || `<span class="ap-watch-genre-tag">Tổng hợp</span>`;
         } else {
-            sidebarGenresRow.innerHTML = `<span style="background-color: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa;" class="px-3 py-1 rounded-lg text-xs font-bold shadow-sm">Tổng hợp</span>`;
+            sidebarGenresRow.innerHTML = `<span class="ap-watch-genre-tag">Tổng hợp</span>`;
         }
     }
 
     const sidebarQualityBadge = document.getElementById('sidebar-quality-badge');
-    if (sidebarQualityBadge) sidebarQualityBadge.textContent = movie.quality || 'FHD';
+    if (sidebarQualityBadge) sidebarQualityBadge.style.display = 'none';
 
     const sidebarYearBadge = document.getElementById('sidebar-year-badge');
     if (sidebarYearBadge) sidebarYearBadge.textContent = movie.year || '2026';
 
+    const sidebarLangBadge = document.getElementById('sidebar-lang-badge');
     const sidebarLangText = document.getElementById('sidebar-lang-text');
     if (sidebarLangText) {
-        let langVal = movie.lang || 'Vietsub';
-        if (langVal.toLowerCase().includes('vietsub')) langVal = 'VS.1';
-        else if (langVal.toLowerCase().includes('thuyết minh')) langVal = 'TM';
-        else if (langVal.toLowerCase().includes('lồng tiếng')) langVal = 'LT';
-        sidebarLangText.textContent = langVal;
+        const rawLang = (movie.lang || '').toLowerCase();
+        let displayLang = 'Vietsub';
+        let bg = 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)';
+        let color = '#18181b';
+
+        if (rawLang.includes('song ngữ') || rawLang.includes('bilingual')) {
+            displayLang = 'Song Ngữ';
+            bg = 'linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)';
+            color = '#ffffff';
+        } else if (rawLang.includes('thuyết minh') && rawLang.includes('vietsub')) {
+            displayLang = 'Vietsub + TM';
+            bg = 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)';
+            color = '#18181b';
+        } else if (rawLang.includes('thuyết minh')) {
+            displayLang = 'Thuyết Minh';
+            bg = 'linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%)';
+            color = '#ffffff';
+        } else if (rawLang.includes('lồng tiếng')) {
+            displayLang = 'Lồng Tiếng';
+            bg = 'linear-gradient(135deg, #10b981 0%, #059669 100%)';
+            color = '#ffffff';
+        }
+        sidebarLangText.textContent = displayLang;
+        if (sidebarLangBadge) {
+            sidebarLangBadge.style.background = bg;
+            sidebarLangBadge.style.color = color;
+        }
+    }
+
+    // Poster badge: chỉ hiện nhãn Song Ngữ tím khi phim thực sự có Song Ngữ
+    const sidebarPosterBadge = document.getElementById('sidebar-poster-badge');
+    if (sidebarPosterBadge) {
+        const catList = Array.isArray(movie.category) ? movie.category : [];
+        const isBilingual = catList.some(c => (typeof c === 'string' ? c : (c.name || c.slug || '')).toLowerCase().includes('song ngữ')) ||
+            (movie.lang || '').toLowerCase().includes('song ngữ') ||
+            (movie.name || '').toLowerCase().includes('song ngữ') ||
+            (Array.isArray(movie.episodes) && movie.episodes.some(e => (e.server_name || '').toLowerCase().includes('song ngữ')));
+        if (isBilingual) {
+            sidebarPosterBadge.style.display = 'inline-flex';
+            sidebarPosterBadge.style.background = 'linear-gradient(135deg, #a855f7 0%, #7c3aed 100%)';
+            sidebarPosterBadge.style.color = '#ffffff';
+            sidebarPosterBadge.textContent = 'Song Ngữ';
+        } else {
+            sidebarPosterBadge.style.display = 'none';
+        }
     }
 
     const sidebarEpBadge = document.getElementById('sidebar-ep-badge');
     if (sidebarEpBadge) {
-        let epStr = movie.episode_total ? `${movie.episode_total} Tập` : (movie.episode_current || 'Tập Full');
-        if (!isNaN(epStr)) epStr = `${epStr} Tập`;
+        const catList = Array.isArray(movie.category) ? movie.category : [];
+        const isSingleOrCinema = movie.type === 'single' ||
+            movie.chieu_rap === true ||
+            catList.some(c => {
+                const n = (typeof c === 'string' ? c : (c.name || c.slug || '')).toLowerCase();
+                return n.includes('chiếu rạp') || n.includes('chieu-rap') || n.includes('phim lẻ') || n.includes('phim-le');
+            }) ||
+            String(movie.episode_total || '').trim() === '1' ||
+            String(movie.episode_current || '').toLowerCase().includes('full');
+
+        let epStr = 'Full';
+        if (isSingleOrCinema) {
+            epStr = 'Full';
+        } else if (movie.episode_total && !isNaN(movie.episode_total) && Number(movie.episode_total) > 1) {
+            epStr = `${movie.episode_total} Tập`;
+        } else if (movie.episode_current) {
+            epStr = movie.episode_current;
+            if (!isNaN(epStr)) epStr = `${epStr} Tập`;
+        }
         sidebarEpBadge.textContent = epStr;
     }
 
     const sidebarAiredStatusText = document.getElementById('sidebar-aired-status-text');
     if (sidebarAiredStatusText) {
         sidebarAiredStatusText.textContent = movie.status === 'completed'
-            ? 'Đã chiếu: Full tập'
-            : (movie.episode_current ? `Đang chiếu: ${movie.episode_current}` : 'Đang chiếu');
+            ? (movie.episode_current ? `Hoàn tất: ${movie.episode_current}` : 'Đã chiếu: Full tập')
+            : (movie.episode_current ? `Trạng thái: ${movie.episode_current}` : 'Đang chiếu');
     }
 
     const sidebarImdbScore = document.getElementById('sidebar-imdb-score');
     if (sidebarImdbScore) {
-        sidebarImdbScore.textContent = (movie.imdb && movie.imdb.vote_average) ? movie.imdb.vote_average : '9.2';
+        const score = (movie.tmdb && movie.tmdb.vote_average) || (movie.imdb && movie.imdb.vote_average);
+        sidebarImdbScore.textContent = score ? Number(score).toFixed(1) : '9.2';
     }
 
     const sidebarInfoLink = document.getElementById('sidebar-info-link');
@@ -926,7 +980,7 @@ function renderMovieInfo(movie, episode) {
         sidebarMetadataCards.innerHTML = metadataHTML;
     }
 
-    // 🎭 Render Cast (Diễn viên) circular avatars in sidebar (limit to max 6 in single line)
+    // 🎭 Render Cast (Diễn viên) refined portrait cards in sidebar (Synced with APhim Super)
     const sidebarCastSection = document.getElementById('sidebar-cast-section');
     const sidebarCast = document.getElementById('sidebar-cast');
     if (sidebarCast && movie.actor && movie.actor.length > 0) {
@@ -938,13 +992,11 @@ function renderMovieInfo(movie, episode) {
             const initial = actor.charAt(0).toUpperCase();
 
             return `
-                <div class="flex-shrink-0 w-[68px] sm:w-[76px] text-center group cursor-pointer" data-actor-name="${actor}">
-                    <div class="relative mb-1">
-                        <div class="actor-avatar-container w-11 h-11 sm:w-12 sm:h-12 mx-auto rounded-full bg-gradient-to-br ${colorClass} flex items-center justify-center text-white text-xs sm:text-sm font-black border border-white/10 group-hover:border-primary transition-all duration-300 group-hover:scale-105 overflow-hidden shadow-lg">
-                            ${initial}
-                        </div>
+                <div class="ap-watch-cast-card flex-shrink-0 text-center group cursor-pointer" data-actor-name="${actor}">
+                    <div class="actor-avatar-container ap-watch-cast-photo bg-gradient-to-br ${colorClass} flex items-center justify-center text-white text-sm font-extrabold overflow-hidden">
+                        ${initial}
                     </div>
-                    <p class="text-gray-300 text-[10px] sm:text-[11px] font-semibold truncate w-full group-hover:text-primary transition-colors leading-tight">${actor}</p>
+                    <p class="ap-watch-cast-name" title="${actor}">${actor}</p>
                 </div>
             `;
         }).join('');
@@ -964,7 +1016,7 @@ function renderMovieInfo(movie, episode) {
         sidebarCastSection.classList.add('hidden');
     }
 
-    // Tích hợp Các bản chiếu
+    // Dọn dẹp khối Các bản chiếu SVAP cũ để tăng tốc độ & đồng bộ APhim Super
     renderVersions(movie);
 
     // Load movie gallery
@@ -977,71 +1029,10 @@ function renderMovieInfo(movie, episode) {
     }
 }
 
-// Render "Các bản chiếu" trên trang Xem Phim
+// Render "Các bản chiếu" trên trang Xem Phim (Đã tắt giống APhim Super để giao diện tinh gọn & tối ưu tốc độ)
 function renderVersions(movie) {
-    const episodeSection = document.getElementById('episode-list');
-    if (!episodeSection) return;
-    const parentContainer = episodeSection.parentElement;
-
-    let displayLang = 'Phụ đề / Vietsub';
-    if (movie && movie.lang) {
-        displayLang = movie.lang;
-    }
-
-    const currentDomain = window.location.hostname;
-    const isSvap1 = currentDomain.includes('aphim.top') || currentDomain === 'localhost' || currentDomain === '127.0.0.1';
-    const isSvap2 = currentDomain.includes('aphim1.io.vn');
-    const isSvap3 = currentDomain.includes('aphim.io.vn') && !isSvap2;
-
-    // Load Lottie web component script if not present
-    if (!document.getElementById('dotlottie-script')) {
-        const script = document.createElement('script');
-        script.id = 'dotlottie-script';
-        script.src = "https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js";
-        script.type = "module";
-        document.body.appendChild(script);
-    }
-
-    const versionsHTML = `
-        <div class="w-full mb-6 mt-2">
-            <!-- Banner Notification -->
-            <div class="w-full mb-4 mt-2" style="padding-right: 6px; padding-left: 6px;">
-                <div class="svap-notice-banner flex justify-center items-center gap-2 px-4 py-2.5 w-full rounded-lg bg-white/5 text-center border border-white/10 text-gray-300 text-[11px] sm:text-xs md:text-[13px] shadow-sm">
-                    <span class="material-icons-round text-[#fcd576] text-[16px] flex-shrink-0">info</span>
-                    <span>Nếu xem bị lỗi, hãy thử đổi máy chủ (SVAP) phía dưới nhé!</span>
-                </div>
-            </div>
-
-            <!-- Server Buttons -->
-            <div class="flex flex-wrap items-center justify-center gap-3 w-full">
-                <button onclick="changeVersion('aphim.top')" style="background-color: #fcd576; color: black; box-shadow: ${isSvap1 ? '0 0 15px rgba(252,213,118,0.8)' : '0 4px 12px rgba(252,213,118,0.3)'}; ${isSvap1 ? 'transform: scale(1.05); border: 2px solid white;' : ''}" class="relative overflow-visible flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-lg transition-all text-sm font-bold hover:-translate-y-1 hover:brightness-95">
-                    ${isSvap1 ? '<span class="material-icons-round text-[16px]">check_circle</span><span>Đang xem (SVAP1)</span>' : '<span>' + displayLang + ' (SVAP1)</span>'}
-                    
-                    <!-- Lottie Crown SVAP1 VIP -->
-                    <div style="position: absolute; top: -14px; right: -14px; z-index: 20; pointer-events: none; width: 40px; height: 40px; transform: rotate(15deg); filter: drop-shadow(0 0 10px rgba(252,213,118,0.75));">
-                        <dotlottie-wc src="/icons/gold-medal.lottie" style="width: 100%; height: 100%;" autoplay loop></dotlottie-wc>
-                    </div>
-                </button>
-                <button onclick="changeVersion('aphim1.io.vn')" style="background-color: #c8407a; color: white; box-shadow: ${isSvap2 ? '0 0 15px rgba(200,64,122,0.8)' : '0 4px 12px rgba(200,64,122,0.3)'}; ${isSvap2 ? 'transform: scale(1.05); border: 2px solid white;' : ''}" class="relative overflow-visible flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-lg transition-all text-sm font-bold hover:-translate-y-1 hover:brightness-110">
-                    ${isSvap2 ? '<span class="material-icons-round text-[16px]">check_circle</span><span>Đang xem (SVAP2)</span>' : '<span>' + displayLang + ' (SVAP2)</span>'}
-                </button>
-                <button onclick="changeVersion('aphim.io.vn')" style="background-color: #299573; color: white; box-shadow: ${isSvap3 ? '0 0 15px rgba(41,149,115,0.8)' : '0 4px 12px rgba(41,149,115,0.3)'}; ${isSvap3 ? 'transform: scale(1.05); border: 2px solid white;' : ''}" class="relative overflow-visible flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-lg transition-all text-sm font-bold hover:-translate-y-1 hover:brightness-110">
-                    ${isSvap3 ? '<span class="material-icons-round text-[16px]">check_circle</span><span>Đang xem (SVAP3)</span>' : '<span>' + displayLang + ' (SVAP3)</span>'}
-                </button>
-            </div>
-        </div>
-    `;
-
     const oldVersions = document.getElementById('watch-versions-container');
     if (oldVersions) oldVersions.remove();
-
-    const wrapper = document.createElement('div');
-    wrapper.id = 'watch-versions-container';
-    wrapper.className = 'w-full';
-    wrapper.innerHTML = versionsHTML;
-
-    // Chèn vào SAU danh sách tập phim (dưới cùng của block)
-    parentContainer.appendChild(wrapper);
 }
 
 // Logic chuyển hướng linh hoạt giữa Node và HTML
@@ -1923,114 +1914,115 @@ window.startActualPlayback = function () {
 
 function getLangTag(server, movie) {
     const raw = (server.original_server_name || server.server_name || '').toLowerCase();
+    if (raw.includes('song ngữ') || raw.includes('song ngu') || raw.includes('bilingual')) return 'Song Ngữ';
     if (raw.includes('thuyết minh') || raw.includes('thuyet minh')) return 'Thuyết Minh';
     if (raw.includes('lồng tiếng') || raw.includes('long tieng')) return 'Lồng Tiếng';
     if (raw.includes('vietsub')) return 'Vietsub';
     if (movie && movie.lang) {
         const mLang = movie.lang.toLowerCase();
+        if (mLang.includes('song ngữ') || mLang.includes('bilingual')) return 'Song Ngữ';
         if (mLang.includes('thuyết minh') || mLang.includes('thuyet minh')) return 'Thuyết Minh';
         if (mLang.includes('lồng tiếng') || mLang.includes('long tieng')) return 'Lồng Tiếng';
     }
     return 'Vietsub';
 }
 
-// Render server list grouped by language (Exact Screenshot 1 design & color fill)
+// Render server list grouped by language (Synced with APhim Super color-coded pills)
 function renderServerList(episodes) {
     if (!episodes || episodes.length === 0) return;
+
+    window.currentMovie = currentMovie;
+    window.currentServerIndex = currentServerIndex;
+    window.currentServerName = episodes[currentServerIndex]?.server_name || '';
+    if (typeof window.updateServerCountBadge === 'function') window.updateServerCountBadge();
 
     const container = document.getElementById('server-list');
     if (!container) return;
 
-    episodes.forEach((s, idx) => {
+    episodes.forEach((s) => {
         if (!s.original_server_name) s.original_server_name = s.server_name;
     });
 
-    // Group servers by language category
     const groups = {};
     episodes.forEach((server, index) => {
         const langTag = getLangTag(server, currentMovie);
         let category = 'Vietsub';
-        if (langTag.toLowerCase().includes('thuyết minh') || langTag.toLowerCase().includes('thuyet minh')) {
-            category = 'Thuyết Minh';
-        } else if (langTag.toLowerCase().includes('lồng tiếng') || langTag.toLowerCase().includes('long tieng')) {
-            category = 'Lồng Tiếng';
-        }
+        if (langTag === 'Song Ngữ') category = 'Song Ngữ';
+        else if (langTag.toLowerCase().includes('thuyết minh') || langTag.toLowerCase().includes('thuyet minh')) category = 'Thuyết Minh';
+        else if (langTag.toLowerCase().includes('lồng tiếng') || langTag.toLowerCase().includes('long tieng')) category = 'Lồng Tiếng';
 
         if (!groups[category]) groups[category] = [];
         groups[category].push({ server, index, langTag });
     });
 
-    // Render HTML for each group row
-    const groupOrder = ['Vietsub', 'Thuyết Minh', 'Lồng Tiếng', 'Khác'];
+    const groupOrder = ['Song Ngữ', 'Vietsub', 'Thuyết Minh', 'Lồng Tiếng', 'Khác'];
     let html = '';
 
     groupOrder.forEach(category => {
         const items = groups[category];
         if (!items || items.length === 0) return;
 
-        let categoryIcon = category === 'Vietsub'
-            ? '<span style="background: rgba(255,255,255,0.12); color: #e2e8f0; font-size: 10px; font-weight: 900; padding: 2px 5px; border-radius: 4px; letter-spacing: 0.5px;">CC</span>'
-            : category === 'Thuyết Minh'
-                ? '<span style="font-size: 13px; line-height: 1;">🎙️</span>'
-                : '<span style="font-size: 13px; line-height: 1;">🗣️</span>';
+        const catSlug = category === 'Song Ngữ'
+            ? 'song-ngu'
+            : (category === 'Vietsub'
+                ? 'vietsub'
+                : (category === 'Thuyết Minh' ? 'thuyet-minh' : 'long-tieng'));
+
+        const categoryTag = category === 'Song Ngữ'
+            ? '<span class="server-cat-tag server-cat-tag-song-ngu">文A</span>'
+            : category === 'Vietsub'
+                ? '<span class="server-cat-tag server-cat-tag-vietsub">CC</span>'
+                : category === 'Thuyết Minh'
+                    ? '<span class="server-cat-tag server-cat-tag-thuyet-minh">TM</span>'
+                    : '<span class="server-cat-tag server-cat-tag-long-tieng">LT</span>';
 
         const buttonsInGroup = items.map(({ server, index }) => {
             const isActive = index === currentServerIndex;
             const totalEps = server.server_data ? server.server_data.length : 0;
             const epText = totalEps === 1 ? 'Full' : `${totalEps} tập`;
 
-            let isFirstInGroup = items[0].index === index;
-            let groupSubIndex = items.findIndex(item => item.index === index);
-            let displayTitle = isFirstInGroup ? category : `${category} #${groupSubIndex}`;
-            let catSlug = category === 'Vietsub' ? 'vietsub' : category === 'Thuyết Minh' ? 'thuyet-minh' : 'long-tieng';
+            const isSongNgu = category === 'Song Ngữ';
+            const isFirstInGroup = items[0].index === index;
+            const groupSubIndex = items.findIndex(item => item.index === index);
+            const rawTitle = server.original_server_name || server.server_name || '';
+            const displayTitle = isSongNgu
+                ? (rawTitle.toLowerCase().includes('song ngữ') ? rawTitle : (items.length > 1 ? (isFirstInGroup ? 'Song Ngữ' : `Song Ngữ #${groupSubIndex + 1}`) : 'Song Ngữ'))
+                : (items.length > 1 ? (isFirstInGroup ? `${category} (Chính)` : `${category} #${groupSubIndex + 1}`) : category);
 
-            if (isActive) {
-                // Active Pill (Dark Mode Base Colors)
-                let activeBg = category === 'Vietsub' ? '#9bb0ff' : category === 'Thuyết Minh' ? '#d8b4fe' : '#86efac';
-                let activeText = category === 'Vietsub' ? '#0a0c10' : category === 'Thuyết Minh' ? '#2e1065' : '#052e16';
-                let dotColor = category === 'Vietsub' ? '#2563eb' : category === 'Thuyết Minh' ? '#9333ea' : '#16a34a';
-
+            if (isSongNgu) {
                 return `
-                    <button onclick="changeServer(${index})"
+                    <button type="button" onclick="changeServer(${index})"
                         data-category="${category}"
-                        style="background: ${activeBg}; border: none; color: ${activeText}; font-weight: 800; border-radius: 6px; padding: 3.5px 8.5px; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.2s;"
-                        class="select-none server-tab-btn active server-cat-${catSlug}">
-                        <span class="server-tab-title" style="font-weight: 800; font-size: 12.5px; color: ${activeText};">${displayTitle}</span>
-                        <span class="server-tab-badge" style="background: rgba(0, 0, 0, 0.15); font-weight: 800; font-size: 11px; padding: 1px 6.5px; border-radius: 10px; display: inline-flex; align-items: center; gap: 3.5px;">
-                            <span class="server-tab-dot" style="width: 6px; height: 6px; min-width: 6px; min-height: 6px; max-width: 6px; max-height: 6px; border-radius: 50%; background: ${dotColor}; display: inline-block; flex-shrink: 0; border: none;"></span>
-                            <span class="server-tab-count">${epText}</span>
-                        </span>
-                    </button>
-                `;
-            } else {
-                // Inactive Pill (Dark Mode Base Colors)
-                let inactiveBg = category === 'Vietsub' ? '#1e293b' : category === 'Thuyết Minh' ? '#2c2236' : '#143126';
-                let inactiveText = category === 'Vietsub' ? '#94a3b8' : category === 'Thuyết Minh' ? '#e9d5ff' : '#6ee7b7';
-                let badgeBg = category === 'Vietsub' ? '#0f172a' : category === 'Thuyết Minh' ? '#3d2552' : '#0d231b';
-                let dotColor = category === 'Vietsub' ? '#64748b' : category === 'Thuyết Minh' ? '#c084fc' : '#34d399';
-
-                return `
-                    <button onclick="changeServer(${index})"
-                        data-category="${category}"
-                        style="background: ${inactiveBg}; border: none; color: ${inactiveText}; font-weight: 700; border-radius: 6px; padding: 3.5px 8.5px; font-size: 12.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.2s;"
-                        class="hover:brightness-125 select-none server-tab-btn server-cat-${catSlug}">
-                        <span class="server-tab-title" style="color: ${inactiveText}; font-weight: 700; font-size: 12.5px;">${displayTitle}</span>
-                        <span class="server-tab-badge" style="background: ${badgeBg}; color: ${inactiveText}; font-weight: 700; font-size: 11px; padding: 1px 6.5px; border-radius: 10px; display: inline-flex; align-items: center; gap: 3.5px;">
-                            <span class="server-tab-dot" style="width: 6px; height: 6px; min-width: 6px; min-height: 6px; max-width: 6px; max-height: 6px; border-radius: 50%; background: ${dotColor}; display: inline-block; flex-shrink: 0; border: none;"></span>
-                            <span class="server-tab-count">${epText}</span>
+                        class="select-none server-tab-btn server-cat-song-ngu${isActive ? ' active' : ''}">
+                        <span class="server-tab-prefix">文A</span>
+                        <span class="server-tab-title">${displayTitle}</span>
+                        <span class="server-tab-badge">
+                            <span class="server-tab-count">${totalEps === 1 ? '1' : totalEps}</span>
                         </span>
                     </button>
                 `;
             }
+
+            return `
+                <button type="button" onclick="changeServer(${index})"
+                    data-category="${category}"
+                    class="select-none server-tab-btn server-cat-${catSlug}${isActive ? ' active' : ''}">
+                    <span class="server-tab-title">${displayTitle}</span>
+                    <span class="server-tab-badge">
+                        <span class="server-tab-dot"></span>
+                        <span class="server-tab-count">${epText}</span>
+                    </span>
+                </button>
+            `;
         }).join('');
 
         html += `
-            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;" class="server-group-row">
-                <div style="display: flex; align-items: center; gap: 5px; color: #e2e8f0; font-weight: 700; font-size: 13px; min-width: 76px; user-select: none;" class="server-group-label">
-                    ${categoryIcon}
-                    <span>${category}</span>
+            <div class="server-group-row server-group-${catSlug}">
+                <div class="server-group-label server-group-label-${catSlug}">
+                    ${categoryTag}
+                    <span class="server-group-name">${category}</span>
                 </div>
-                <div class="server-buttons-wrap" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                <div class="server-buttons-wrap">
                     ${buttonsInGroup}
                 </div>
             </div>
@@ -2038,7 +2030,7 @@ function renderServerList(episodes) {
     });
 
     container.innerHTML = html;
-    container.className = "w-full space-y-2";
+    container.className = "w-full";
 }
 
 // Toggle Rút gọn episodes grid view
@@ -2059,6 +2051,8 @@ window.changeServer = function (index) {
     if (index === currentServerIndex) return;
 
     currentServerIndex = index;
+    window.currentServerIndex = index;
+    window.currentServerName = currentMovie.episodes[index]?.server_name || '';
 
     // Tìm tập tương ứng bên server mới nếu có (dựa theo tên tập)
     const newServerData = currentMovie.episodes[currentServerIndex].server_data;
@@ -2073,6 +2067,9 @@ window.changeServer = function (index) {
     } else {
         currentEpisode = newServerData[0];
     }
+
+    window.currentEpisode = currentEpisode;
+    window.currentEpisodeName = currentEpisode?.name || '';
 
     // Cập nhật URL chuẩn SEO với biến thể ngôn ngữ
     updateWatchUrlState(currentMovie, currentEpisode, currentServerIndex);
@@ -2169,24 +2166,39 @@ function renderEpisodeList(episodes) {
         updateEpisodeNavButtons();
     }
 
-    // Programmatically bind touch/click delegates on the container for iOS Safari compatibility
-    if (container && !container.hasAttribute('data-safari-bound')) {
-        container.setAttribute('data-safari-bound', 'true');
-        const handleEpisodeClick = (e) => {
-            const btn = e.target.closest('button');
-            if (btn) {
-                const onclickAttr = btn.getAttribute('onclick');
-                if (onclickAttr) {
-                    const match = onclickAttr.match(/changeEpisode\('([^']+)'\)/);
-                    if (match) {
-                        e.preventDefault();
-                        window.changeEpisode(match[1]);
-                    }
+    // ⚡ Touch Drag vs Click Safety Protection on Mobile
+    if (container && !container.hasAttribute('data-touch-guard-bound')) {
+        container.setAttribute('data-touch-guard-bound', 'true');
+        let touchStartY = 0;
+        let touchStartX = 0;
+        let isTouchDragging = false;
+
+        container.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                touchStartY = e.touches[0].clientY;
+                touchStartX = e.touches[0].clientX;
+                isTouchDragging = false;
+            }
+        }, { passive: true });
+
+        container.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 1) {
+                const dy = Math.abs(e.touches[0].clientY - touchStartY);
+                const dx = Math.abs(e.touches[0].clientX - touchStartX);
+                if (dy > 14 || dx > 14) {
+                    isTouchDragging = true;
                 }
             }
-        };
-        container.addEventListener('click', handleEpisodeClick);
-        container.addEventListener('touchend', handleEpisodeClick, { passive: false });
+        }, { passive: true });
+
+        container.addEventListener('click', (e) => {
+            if (isTouchDragging) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                isTouchDragging = false;
+                return;
+            }
+        }, true);
     }
 
     // Automatically scroll the active episode into view ONLY inside its parent container (Without jumping the window)
@@ -4479,6 +4491,16 @@ window.changeEpisode = function (episodeSlug) {
 
     // 1. Update active state variables
     currentEpisode = foundEp;
+    window.currentEpisode = currentEpisode;
+    window.currentEpisodeName = currentEpisode?.name || '';
+    const epNameEl = document.getElementById('watchBreadcrumbEpName');
+    if (epNameEl && currentEpisode && currentEpisode.name) {
+        let epStr = currentEpisode.name.trim();
+        if (!isNaN(epStr)) epStr = `Tập ${epStr}`;
+        if (!epStr.toLowerCase().startsWith('tập') && !epStr.toLowerCase().includes('full')) epStr = `Tập ${epStr}`;
+        epNameEl.textContent = ` - ${epStr}`;
+        epNameEl.style.display = 'inline';
+    }
 
     // 2. Update URL query parameter cleanly without page reload
     updateWatchUrlState(currentMovie, currentEpisode, currentServerIndex);

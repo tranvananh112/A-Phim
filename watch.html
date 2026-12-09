@@ -5,9 +5,24 @@
     <base href="/">
     <meta name="view-transition" content="same-origin" />
     <script>
-        if (window.location.hostname === 'aphim.io.vn' || window.location.hostname === 'www.aphim.io.vn') {
-            window.location.replace('https://aphim1.io.vn' + window.location.pathname + window.location.search + window.location.hash);
-        }
+        (function () {
+            if (window.location.hostname === 'aphim.io.vn' || window.location.hostname === 'www.aphim.io.vn') {
+                window.location.replace('https://aphim1.io.vn' + window.location.pathname + window.location.search + window.location.hash);
+                return;
+            }
+            try {
+                var savedTheme = localStorage.getItem('aphim_theme') || localStorage.getItem('cinestream_theme');
+                if (!savedTheme) {
+                    var u = JSON.parse(localStorage.getItem('cinestream_user') || 'null');
+                    if (u && u.theme) savedTheme = u.theme;
+                }
+                if (savedTheme === 'light') {
+                    document.documentElement.classList.add('light-mode');
+                } else {
+                    document.documentElement.classList.remove('light-mode');
+                }
+            } catch (e) { }
+        })();
         const urlParams = new URLSearchParams(window.location.search);
         const blockedSlugs = [
             'moi-thu-la-loi-co-ay',
@@ -100,8 +115,8 @@
     <link rel="stylesheet" href="css/tailwind.min.css?v=13">
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest" defer></script>
 
-    <link rel="stylesheet" href="css/watch-page.css?v=347">
-    <link rel="stylesheet" href="css/light-mode.css?v=342">
+    <link rel="stylesheet" href="css/light-mode.css?v=2132">
+    <link rel="stylesheet" href="css/watch-page.css?v=20261209u1">
     <link rel="stylesheet" href="css/chat-room.css?v=65">
     <link rel="stylesheet" href="css/chat-mobile-fixed.css?v=65">
     <link rel="preload" as="style" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined|Material+Icons+Round|Material+Icons">
@@ -788,14 +803,16 @@
     <link rel="stylesheet" href="/css/bottom-nav.css?v=225">
     <link rel="stylesheet" href="css/avatar-frames.css?v=15" />
     <style>
-        /* Base page tone */
-        html, body {
+        /* Base page tone (Dark Mode only — never override Light Mode) */
+        html:not(.light-mode),
+        html:not(.light-mode) body {
             background-color: #1f2331 !important;
             color: #f3f4f6 !important;
             font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif !important;
         }
         body {
             padding-top: 64px !important;
+            font-family: 'Be Vietnam Pro', 'Inter', system-ui, sans-serif !important;
         }
         @media (max-width: 1280px) {
             body {
@@ -803,7 +820,7 @@
             }
         }
         #watchMain {
-            padding-top: 24px !important;
+            padding-top: 20px !important;
         }
         /* Single Dark Bar - Uniform 64px Height & Color at Top and Scrolled */
     #sofa-header,
@@ -816,14 +833,18 @@
         height: 64px !important;
         z-index: 9999 !important;
         font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-        background: #1f2331 !important;
-        background-color: #1f2331 !important;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6) !important;
         will-change: background-color, box-shadow;
         transform: translateZ(0);
         -webkit-transform: translateZ(0);
         backface-visibility: hidden;
         -webkit-backface-visibility: hidden;
+    }
+    html:not(.light-mode) #sofa-header,
+    html:not(.light-mode) header#sofa-header,
+    html:not(.light-mode) header {
+        background: #1f2331 !important;
+        background-color: #1f2331 !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6) !important;
     }
     body.is-scrolling iframe {
         pointer-events: none !important;
@@ -1833,25 +1854,75 @@
         }
     </script>
 
-    <main class="flex-grow max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 pb-8" id="watchMain">
-        <!-- Breadcrumbs (single-line truncate prevents mobile CLS when long movie title loads) -->
-        <div class="flex items-center gap-2 text-sm text-gray-400 mb-4 font-medium whitespace-nowrap overflow-hidden min-h-[24px]" id="watch-breadcrumb">
-            <a class="hover:text-white transition-colors flex-shrink-0" href="index.html">Trang chủ</a>
-            <span class="material-icons-round text-base flex-shrink-0">chevron_right</span>
-            <span id="breadcrumb-movie-name" class="font-bold truncate min-w-0"
-                style="background: linear-gradient(90deg, #FFF8E7 0%, #FCD576 40%, #FFDF80 75%, #D69F3D 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; color: #FCD576; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.85)) drop-shadow(0 0 10px rgba(252,213,118,0.25));">Đang tải...</span>
+    <main class="flex-grow max-w-[1600px] mx-auto w-full px-4 sm:px-6 lg:px-8 pt-20 pb-8 watch-main-container" id="watchMain">
+        <!-- Top Bar: Breadcrumb + Theater Expand + Dismissible Server Notice (Synced with APhim Super) -->
+        <div class="space-y-2 watch-top-bar" style="margin-bottom: 14px !important;">
+            <div class="flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap w-full">
+                <div id="watch-breadcrumb"
+                    class="flex items-center flex-nowrap gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold select-none overflow-hidden whitespace-nowrap max-w-full watch-breadcrumb-bar flex-1 min-w-0">
+                    <a class="hover:text-[#fcd576] transition-colors flex-shrink-0 text-white font-bold whitespace-nowrap"
+                        href="index.html">Trang chủ</a>
+                    <svg style="width: 12px !important; height: 12px !important; min-width: 12px !important; min-height: 12px !important; display: inline-block !important;"
+                        class="text-gray-300 mx-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                    <a id="breadcrumb-category"
+                        class="hover:text-[#fcd576] transition-colors flex-shrink-0 text-white font-bold whitespace-nowrap"
+                        href="danh-sach.html?list=phim-moi">Phim Mới</a>
+                    <svg style="width: 12px !important; height: 12px !important; min-width: 12px !important; min-height: 12px !important; display: inline-block !important;"
+                        class="text-gray-300 mx-0.5 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5"
+                        viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                    <a id="breadcrumb-movie-name" href="movie-detail.html"
+                        class="text-white hover:text-[#fcd576] transition-colors font-extrabold truncate flex-1 min-w-0">Đang tải...</a>
+                    <span id="watchBreadcrumbEpName"
+                        class="text-[#fcd576] font-extrabold flex-shrink-0 whitespace-nowrap" style="display: none;"></span>
+                </div>
+
+                <button type="button" id="btnTopToggleSidebar" onclick="window.toggleSidebarCollapse && window.toggleSidebarCollapse()"
+                    class="aphim-top-expand-btn items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold select-none cursor-pointer transition-all flex-shrink-0 shadow-sm hidden sm:inline-flex"
+                    title="Thu gọn ô bên phải & mở rộng màn chiếu ngang dài">
+                    <svg class="w-3.5 h-3.5 aphim-expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <polyline points="9 21 3 21 3 15"></polyline>
+                        <line x1="21" y1="3" x2="14" y2="10"></line>
+                        <line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                    <span id="topExpandBtnText">Mở rộng màn chiếu</span>
+                </button>
+            </div>
+
+            <div id="dismissibleNotice"
+                class="mt-1.5 flex items-center justify-between bg-[#161822]/80 border border-white/10 rounded-lg px-3.5 py-1.5 text-xs text-gray-300 shadow-sm backdrop-blur-md transition-all"
+                style="margin-bottom: 14px !important;">
+                <div class="flex items-center gap-2 text-left justify-start min-w-0">
+                    <span class="material-icons-round text-amber-400/90 text-sm flex-shrink-0 notice-info-icon">info</span>
+                    <span class="font-normal text-[11.5px] sm:text-[12.5px] text-gray-300 leading-snug">Nếu video bị
+                        lỗi hoặc không tải được, bạn hãy bấm nút <button type="button" onclick="openServerPingModal && openServerPingModal(this, event)"
+                            class="text-white font-semibold underline decoration-amber-400 decoration-1 underline-offset-2 hover:text-amber-300 cursor-pointer transition-colors notice-btn-highlight"
+                            title="Bấm để chọn máy chủ">[Máy chủ]</button> ở bên dưới để chuyển đổi máy chủ phát nhé!</span>
+                </div>
+                <button type="button" onclick="document.getElementById('dismissibleNotice').remove()"
+                    class="notice-close-btn text-gray-400 hover:text-white transition-colors p-1 ml-2 flex-shrink-0"
+                    title="Đóng thông báo">
+                    <span class="material-icons-round text-sm">close</span>
+                </button>
+            </div>
         </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start mb-24 pb-16">
+        <div id="watch-main-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-start mb-24 pb-16">
 
                 <!-- ================================================================= -->
                 <!-- LEFT COLUMN: Player + Controls + Episodes + Gallery + Comments (~70%) -->
                 <!-- ================================================================= -->
                 <div class="lg:col-span-8 space-y-6" id="player-and-controls">
 
-                    <!-- 2. Khung Player Aspect 16:9 -->
+                    <!-- 2. Khung Player Cinema Wrapper (Video 16:9 + Thanh điều khiển duotone dính liền) -->
                     <div id="main-player-box"
-                        class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10 z-[9990] group">
+                        class="relative w-full bg-black rounded-2xl overflow-hidden shadow-2xl border border-white/10 z-[9990] group">
+                        <div class="relative w-full aspect-video bg-black overflow-hidden">
                         <div id="playerPlaceholder"
                                 class="absolute inset-0 w-full h-full flex flex-col items-center justify-center cursor-pointer overflow-hidden group/overlay"
                                 onclick="window.startActualPlayback && window.startActualPlayback()">
@@ -2064,94 +2135,112 @@
                             </div>
                         </div>
 
-                        <!-- 3. Thanh điều khiển DÍNH LIỀN ngay dưới ô chiếu phim (Thiết kế hiện đại chuẩn Image 1) -->
-                        <div class="player-ctrl-bar w-full select-none" style="margin-top: 10px; margin-bottom: 8px;">
-                            <div class="player-ctrl-bar-container w-full flex items-center justify-between flex-wrap gap-2 sm:gap-3 py-1.5 px-0">
-                                
+                        <!-- 3. Thanh điều khiển Cinema Duotone DÍNH LIỀN dưới video (Synced with APhim Super) -->
+                        <div class="player-ctrl-bar w-full select-none">
+                            <div class="player-ctrl-bar-container w-full flex items-center justify-between flex-nowrap gap-1.5 sm:gap-2 py-1 px-0 overflow-x-auto"
+                                style="scrollbar-width: none; -ms-overflow-style: none;">
+
                                 <!-- Nhóm bên trái: Yêu thích, Thêm vào -->
-                                <div class="player-ctrl-bar-actions-row flex items-center gap-2 sm:gap-3">
-                                    <!-- Yêu thích -->
-                                    <button type="button" id="favoriteMovieBtn" class="player-ctrl-item" title="Yêu thích phim này">
-                                        <svg class="player-item-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                                <div class="player-ctrl-bar-actions-row flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+                                    <button type="button" id="favoriteMovieBtn" class="player-ctrl-item pctrl-fav-btn" title="Yêu thích phim này">
+                                        <svg class="player-item-svg pctrl-svg-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path class="pctrl-duotone" d="M20.4 4.85a5.45 5.45 0 0 0-7.7 0L12 5.6l-.7-.75a5.45 5.45 0 0 0-7.7 7.7l.7.72L12 20.95l7.7-7.68.7-.72a5.45 5.45 0 0 0 0-7.7z" />
                                         </svg>
                                         <span class="whitespace-nowrap hidden sm:inline-flex">Yêu thích</span>
                                     </button>
 
-                                    <!-- Thêm vào (Playlist) -->
-                                    <button type="button" id="saveMovieBtn" class="player-ctrl-item" title="Thêm vào danh sách phát">
-                                        <svg class="player-item-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <line x1="12" y1="5" x2="12" y2="19"></line>
-                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <button type="button" id="saveMovieBtn" class="player-ctrl-item pctrl-add-btn" title="Thêm vào danh sách phát">
+                                        <svg class="player-item-svg pctrl-svg-add" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle class="pctrl-duotone" cx="12" cy="12" r="8.8" />
+                                            <g class="pctrl-plus-cross">
+                                                <line x1="12" y1="8.1" x2="12" y2="15.9" />
+                                                <line x1="8.1" y1="12" x2="15.9" y2="12" />
+                                            </g>
                                         </svg>
                                         <span class="whitespace-nowrap hidden sm:inline-flex">Thêm vào</span>
                                     </button>
                                 </div>
 
-                                <!-- Nhóm bên phải: Tự động chuyển tập, Auto skip intro, Rạp phim, Báo lỗi -->
-                                <div class="player-ctrl-bar-toggles-row flex items-center gap-2 sm:gap-3.5 flex-wrap">
-                                    <!-- Tự động chuyển tập -->
-                                    <button type="button" id="btnAutoNext" onclick="toggleAutoNextBadge()" class="player-ctrl-item is-active" title="Tự động phát tập tiếp theo khi hết phim">
-                                        <svg class="player-item-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <polygon points="5 4 15 12 5 20 5 4"></polygon>
-                                            <line x1="19" y1="5" x2="19" y2="19"></line>
+                                <!-- Nhóm bên phải: Chuyển tập, Skip intro, Rạp phim, Máy chủ Ping HTTP, Báo lỗi, ? -->
+                                <div class="player-ctrl-bar-toggles-row flex items-center gap-1 sm:gap-1.5 flex-nowrap flex-shrink-0">
+                                    <button type="button" id="btnAutoNext" onclick="toggleAutoNextBadge()" class="player-ctrl-item pctrl-next-btn is-active" title="Tự động phát tập tiếp theo khi hết phim">
+                                        <svg class="player-item-svg pctrl-svg-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path class="pctrl-duotone pctrl-next-tri" d="M4.2 5.3c0-1.08 1.2-1.72 2.12-1.12l9.15 5.97c.82.54.82 1.76 0 2.3L6.32 18.42c-.92.6-2.12-.04-2.12-1.12V5.3z" />
+                                            <rect class="pctrl-solid-bar" x="17.8" y="4.3" width="2.35" height="15.4" rx="1.15" />
                                         </svg>
-                                        <span class="whitespace-nowrap hidden sm:inline-flex">Tự động chuyển tập</span>
+                                        <span class="whitespace-nowrap hidden sm:inline-flex">Chuyển tập</span>
                                         <span id="badgeAutoNext" class="badge-status-on hidden sm:inline-flex">ON</span>
                                         <input type="checkbox" id="toggleAutoNext" class="hidden" checked>
                                     </button>
 
-                                    <!-- Auto skip intro -->
-                                    <button type="button" id="btnAutoSkip" onclick="toggleAutoSkipBadge()" class="player-ctrl-item" title="Tự động bỏ qua đoạn giới thiệu đầu phim">
-                                        <svg class="player-item-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="fill: none !important;">
-                                            <polyline points="9 6 15 12 9 18" fill="none" style="fill: none !important;"></polyline>
-                                            <line x1="19" y1="6" x2="19" y2="18" fill="none" style="fill: none !important;"></line>
+                                    <button type="button" id="btnAutoSkip" onclick="toggleAutoSkipBadge()" class="player-ctrl-item pctrl-skip-btn" title="Tự động bỏ qua đoạn giới thiệu đầu phim">
+                                        <svg class="player-item-svg pctrl-svg-skip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <g class="pctrl-skip-arrows">
+                                                <path class="pctrl-duotone" d="M3.2 6.05c0-1 1.12-1.58 1.95-1l6.1 4.35c.72.52.72 1.68 0 2.2l-6.1 4.35c-.83.58-1.95 0-1.95-1V6.05z" />
+                                                <path d="M12.5 5.9l4.8 6.1-4.8 6.1" />
+                                            </g>
+                                            <rect class="pctrl-solid-bar" x="18.7" y="5.0" width="2.25" height="14.0" rx="1.1" />
                                         </svg>
-                                        <span class="whitespace-nowrap hidden sm:inline-flex">Auto skip intro</span>
+                                        <span class="whitespace-nowrap hidden sm:inline-flex">Skip intro</span>
                                         <span id="badgeAutoSkip" class="badge-status-off hidden sm:inline-flex">OFF</span>
                                         <input type="checkbox" id="toggleAutoSkip" class="hidden">
                                     </button>
 
-                                    <!-- Rạp phim -->
-                                    <button type="button" id="cinemaModeBtn" onclick="toggleBadgeCinemaMode()" class="player-ctrl-item" title="Chế độ tắt đèn rạp phim">
-                                        <svg class="player-item-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                                            <path d="M2 8h20"></path>
-                                            <path d="m6 4 2 4"></path>
-                                            <path d="m12 4 2 4"></path>
-                                            <path d="m18 4 2 4"></path>
+                                    <button type="button" id="cinemaModeBtn" onclick="toggleBadgeCinemaMode()" class="player-ctrl-item pctrl-cinema-btn" title="Chế độ tắt đèn rạp phim">
+                                        <svg class="player-item-svg pctrl-svg-cinema" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <g class="pctrl-clap-top">
+                                                <path d="M19.8 7.3L4.4 11.1l-.7-2.4a1.7 1.7 0 0 1 1.2-2.08l11.9-2.95a1.7 1.7 0 0 1 2.06 1.18L19.8 7.3z" />
+                                                <path d="M7.8 6.1l2.1 3.2" />
+                                                <path d="M13.0 4.8l2.1 3.2" />
+                                            </g>
+                                            <path class="pctrl-duotone" d="M3.8 11.2h16.4v7.0a2.1 2.1 0 0 1-2.1 2.1H5.9a2.1 2.1 0 0 1-2.1-2.1v-7.0z" />
+                                            <path class="pctrl-solid-bar" d="M10.5 13.9c0-.44.48-.7.84-.46l2.65 1.66c.34.22.34.7 0 .92l-2.65 1.66c-.36.24-.84-.02-.84-.46V13.9z" />
                                         </svg>
                                         <span class="whitespace-nowrap hidden sm:inline-flex">Rạp phim</span>
                                         <span id="badgeCinema" class="badge-status-off hidden sm:inline-flex">OFF</span>
                                     </button>
 
-                                    <!-- Báo lỗi -->
-                                    <button type="button" onclick="reportError()" class="player-ctrl-item player-ctrl-report-btn hover:text-red-400" title="Báo cáo sự cố hoặc lỗi phim">
-                                        <svg class="player-item-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <rect width="8" height="14" x="8" y="6" rx="4"></rect>
-                                            <path d="m19 7-3 2"></path>
-                                            <path d="m5 7 3 2"></path>
-                                            <path d="m19 19-3-2"></path>
-                                            <path d="m5 19 3-2"></path>
-                                            <path d="M20 13h-4"></path>
-                                            <path d="M4 13h4"></path>
-                                            <path d="m10 4 1 2"></path>
-                                            <path d="m14 4-1 2"></path>
+                                    <button type="button" id="btnServerPingModal" onclick="openServerPingModal && openServerPingModal(this, event)" class="player-ctrl-item pctrl-server-btn" title="Kiểm tra độ trễ (Ping HTTP) & Chọn máy chủ phát mượt">
+                                        <svg class="player-item-svg server-icon-svg pctrl-svg-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path class="pctrl-wave-2" d="M4.6 8.3a10.6 10.6 0 0 1 14.8 0" />
+                                            <path class="pctrl-wave-1" d="M7.7 11.0a6.3 6.3 0 0 1 8.6 0" />
+                                            <rect class="pctrl-duotone" x="3.4" y="13.4" width="17.2" height="7.0" rx="2.2" />
+                                            <circle class="pctrl-solid-dot" cx="7.3" cy="16.9" r="1.05" />
+                                            <circle class="pctrl-solid-dot" cx="10.7" cy="16.9" r="1.05" />
+                                            <line x1="14.3" y1="16.9" x2="17.3" y2="16.9" />
+                                        </svg>
+                                        <span class="whitespace-nowrap hidden sm:inline-flex">Máy chủ</span>
+                                        <span id="badgeServerCount" class="server-count-badge">1</span>
+                                    </button>
+
+                                    <button type="button" onclick="reportError()" class="player-ctrl-item player-ctrl-report-btn pctrl-report-btn hover:text-red-400" title="Báo cáo sự cố hoặc lỗi phim">
+                                        <svg class="player-item-svg pctrl-svg-bug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M9.4 3.9l1.3 2.2" />
+                                            <path d="M14.6 3.9l-1.3 2.2" />
+                                            <rect class="pctrl-duotone" x="7.2" y="6.3" width="9.6" height="13.7" rx="4.8" />
+                                            <line x1="12" y1="11.1" x2="12" y2="19.6" />
+                                            <path d="M7.6 10.6h8.8" />
+                                            <path d="M4.0 9.0l3.2 1.5" />
+                                            <path d="M20.0 9.0l-3.2 1.5" />
+                                            <path d="M3.6 13.5h3.6" />
+                                            <path d="M20.4 13.5h-3.6" />
+                                            <path d="M4.4 18.2l3.1-1.5" />
+                                            <path d="M19.6 18.2l-3.1-1.5" />
                                         </svg>
                                         <span class="whitespace-nowrap hidden sm:inline-flex">Báo lỗi</span>
                                     </button>
 
-                                    <!-- Trợ giúp / Phím tắt (?) (hiện trên Mobile theo Ảnh 2, ẩn Desktop) -->
-                                    <button type="button" onclick="openShortcutsGuideModal()" class="player-ctrl-item player-ctrl-help-btn" title="Phím tắt & Hướng dẫn xem phim">
-                                        <svg class="player-item-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="fill: none !important;">
-                                            <circle cx="12" cy="12" r="10" fill="none" style="fill: none !important;"></circle>
-                                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" fill="none" style="fill: none !important; stroke: currentColor !important;"></path>
-                                            <line x1="12" y1="17" x2="12.01" y2="17" fill="none" style="fill: none !important; stroke: currentColor !important;"></line>
+                                    <button type="button" onclick="openShortcutsGuideModal()" class="player-ctrl-item player-ctrl-help-btn pctrl-help-btn" title="Phím tắt & Hướng dẫn xem phim">
+                                        <svg class="player-item-svg pctrl-svg-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <circle class="pctrl-duotone" cx="12" cy="12" r="8.8" />
+                                            <path d="M9.55 9.35a2.55 2.55 0 0 1 4.95.88c0 1.68-2.5 2.15-2.5 3.42" />
+                                            <circle class="pctrl-solid-dot" cx="12" cy="16.75" r="0.95" />
                                         </svg>
                                     </button>
                                 </div>
                             </div>
                         </div>
+                    </div>
 
                     <!-- BANNER QUẢNG CÁO UNDER PLAYER (3 CŨ + 2 MỚI: HI88 & QQ88) -->
                     <div id="watch-episodes-ad">
@@ -2181,37 +2270,33 @@
                             </div>
                             <div class="watch-ad-pair-row">
                                 <a href="https://shortlink.linkroyal.workers.dev/book1421" data-booking="book1421" target="_blank" rel="noopener nofollow" class="watch-ad-col-item watch-ad-partner-item" aria-label="HI88 — Nhà Cái Uy Tín Hàng Đầu">
-                                    <img src="/quangcao/hi88/R-Hi88-giff--SN-bk-728x90.webp" alt="HI88 Quảng Cáo" loading="lazy" decoding="async" decoding="async">
+                                    <img src="/quangcao/hi88/R-Hi88-giff--SN-bk-728x90.webp" alt="HI88 Quảng Cáo" loading="lazy" decoding="async">
                                 </a>
                                 <a href="https://shortlink.linkroyal.workers.dev/booking473" data-booking="booking473" target="_blank" rel="noopener nofollow" class="watch-ad-col-item watch-ad-partner-item" aria-label="QQ88 — Giải Trí Đỉnh Cao">
-                                    <img src="/quangcao/q88/E-QQ88-728x90.webp" alt="QQ88 Quảng Cáo" loading="lazy" decoding="async" decoding="async">
+                                    <img src="/quangcao/q88/E-QQ88-728x90.webp" alt="QQ88 Quảng Cáo" loading="lazy" decoding="async">
                                 </a>
                             </div>
                         </div>
                     </div>
 
-                    <!-- 4. Khối "DANH SÁCH TẬP" (Giữ nguyên luồng Image 2, trang trí đẹp chuẩn Image 1) -->
-                    <div id="episodes-section" class="w-full space-y-5" style="margin-top: 24px; min-height: 240px;">
-                        <!-- Title Line: DANH SÁCH TẬP (1 TẬP) -->
-                        <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 12px;"
+                    <!-- 4. Khối "DANH SÁCH TẬP" (Đồng bộ APhim Super: gọn sắc nét, màu server chuẩn) -->
+                    <div id="episodes-section" class="w-full space-y-3" style="margin-top: 20px; min-height: 200px;">
+                        <div style="border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 9px;"
                             class="flex items-center justify-between">
-                            <h2 style="color: #ffffff; font-weight: 800; font-size: 17px; letter-spacing: 0.5px;"
-                                class="flex items-center gap-2">
+                            <h2 id="episode-list-title" style="color: #ffffff; font-weight: 800; font-size: 14.5px; letter-spacing: 0.4px;"
+                                class="flex items-center gap-1.5">
                                 DANH SÁCH TẬP <span id="episode-count"
-                                    style="color: #94a3b8; font-weight: 500; font-size: 13px; margin-left: 4px;">(1
-                                    TẬP)</span>
+                                    style="color: #94a3b8; font-weight: 600; font-size: 12px; margin-left: 3px;">(1 TẬP)</span>
                             </h2>
                         </div>
 
-                        <!-- Main Server Selection Rows Grouped by Language (Vietsub / Thuyết Minh) -->
-                        <div id="server-list" class="w-full space-y-2" style="margin-top: 14px;">
+                        <div id="server-list" class="w-full" style="margin-top: 10px;">
                             <!-- Dynamic Server Groups Rendered by JS -->
                         </div>
 
-                        <!-- Search & Sort Row: [Tìm tập...]  ...  [Đảo thứ tự] -->
-                        <div id="episode-search-container" class="flex items-center justify-between gap-3 flex-wrap"
-                            style="margin-top: 14px;">
-                            <div class="relative" style="position: relative; width: 220px; max-width: 100%; display: flex; align-items: center;">
+                        <div id="episode-search-container" class="flex items-center justify-between gap-2.5 flex-wrap"
+                            style="margin-top: 10px;">
+                            <div class="relative" style="position: relative; width: 210px; max-width: 100%; display: flex; align-items: center;">
                                 <svg xmlns="http://www.w3.org/2000/svg"
                                     style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: #94a3b8; pointer-events: none; z-index: 2;"
                                     fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
@@ -2219,24 +2304,23 @@
                                         d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                 </svg>
                                 <input type="text" id="search-episode-input" placeholder="Tìm tập..."
-                                    style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; padding: 7px 12px 7px 32px; color: #ffffff; font-size: 13px; outline: none; width: 100%; transition: border-color 0.2s;" />
+                                    style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 8px; height: 33px; padding: 0 10px 0 30px; color: #ffffff; font-size: 12.5px; outline: none; width: 100%; box-sizing: border-box;" />
                             </div>
                             <button type="button" id="sort-episodes-btn"
-                                style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #e2e8f0; border-radius: 20px; padding: 6px 18px; font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;"
+                                style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15); color: #e2e8f0; border-radius: 9999px; height: 31px; padding: 0 14px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box;"
                                 class="hover:bg-white/15 transition-all">
                                 <span>Đảo thứ tự</span>
                             </button>
                         </div>
 
-                        <!-- Episode Buttons Grid: [Tập FULL] / [Tập 1] [Tập 2] -->
                         <div id="episode-list"
-                            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-top: 14px; margin-bottom: 14px; max-height: 340px; overflow-y: auto;"
+                            style="display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 12px; margin-bottom: 12px; max-height: 340px; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y;"
                             class="custom-scrollbar pr-1">
                             <!-- Dynamic Episode Grid Buttons Rendered by JS -->
                         </div>
 
-                        <!-- SVAP Alternate Server Section (Rendered dynamically by JS renderVersions) -->
-                        <div id="watch-versions-container" class="w-full"></div>
+                        <!-- Mobile Slot: Tự động đưa thẻ Thông tin phim lên ngay dưới Danh sách tập trên Mobile (< 1024px) -->
+                        <div id="mobile-movie-info-slot" class="w-full my-4"></div>
                     </div>
 
                     <!-- 5. Gallery hình ảnh (Conditional - Shown only if images exist) -->
@@ -2251,30 +2335,29 @@
                         </div>
                     </div>
 
-                    <!-- 6. Khối Bình luận (Rebuild 100% chuẩn Image 1) -->
-                    <div id="comments-section" class="w-full text-left space-y-4 mb-24 pb-16"
-                        style="margin-bottom: 90px !important;">
-                        <div class="ap-cmt-header-wrap flex items-center justify-between gap-4 flex-wrap mb-4">
+                    <!-- 6. Khối Bình luận (Đồng bộ APhim Super) -->
+                    <div id="comments-section" class="w-full text-left space-y-4 mt-6 mb-4 lg:mt-8 lg:mb-6">
+                        <div class="ap-cmt-header-wrap flex items-center justify-between gap-3 flex-wrap mb-3.5">
                             <div class="flex items-center gap-2.5">
-                                <svg style="width: 22px; height: 22px; fill: #ffffff; flex-shrink: 0;"
-                                    viewBox="0 0 24 24">
-                                    <path
-                                        d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 12c.55 0 1-.45 1-1s-.45-1-1-1-1 .45-1 1 .45 1 1 1zm6 0c.55 0 1-.45 1-1s-.45-1-1-1-1 .45-1 1 .45 1 1 1zm6 0c.55 0 1-.45 1-1s-.45-1-1-1-1 .45-1 1 .45 1 1 1z" />
-                                </svg>
-                                <h3
-                                    class="text-base sm:text-lg font-bold text-white flex items-center gap-1.5 tracking-tight">
-                                    Bình luận <span id="ap-cmt-count-span"
-                                        class="text-slate-300 font-semibold text-base sm:text-lg">(0)</span>
+                                <span class="ap-cmt-icon-wrap" aria-hidden="true">
+                                    <svg class="ap-cmt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                                        <path d="M8.5 11.5h7M8.5 14.5h4.5" stroke-width="1.75"/>
+                                    </svg>
+                                </span>
+                                <h3 class="ap-cmt-title text-base sm:text-[17px] font-bold text-white flex items-center gap-1.5 tracking-tight">
+                                    Bình luận <span id="ap-cmt-count-span" class="ap-cmt-count text-slate-400 font-semibold text-sm sm:text-base">(0)</span>
                                 </h3>
                             </div>
-                            <div
-                                class="inline-flex items-center bg-[#12141d] border border-white/10 rounded-lg p-1 shadow-sm select-none">
-                                <button type="button" id="ap-tab-cmt" onclick="window.switchCmtTab && window.switchCmtTab('cmt')"
-                                    class="px-3.5 py-1 rounded-md text-xs sm:text-sm font-bold bg-white text-black transition-all shadow-sm">Bình
-                                    luận</button>
-                                <button type="button" id="ap-tab-rating" onclick="window.switchCmtTab && window.switchCmtTab('rating')"
-                                    class="px-3.5 py-1 rounded-md text-xs sm:text-sm font-medium text-gray-300 hover:text-white transition-all">Đánh
-                                    giá</button>
+                            <div class="ap-cmt-tabs-wrap select-none">
+                                <button type="button" id="ap-tab-cmt" onclick="window.switchCmtTab && window.switchCmtTab('cmt')" class="ap-cmt-tab-btn active">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                    <span>Bình luận</span>
+                                </button>
+                                <button type="button" id="ap-tab-rating" onclick="window.switchCmtTab && window.switchCmtTab('rating')" class="ap-cmt-tab-btn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                                    <span>Đánh giá</span>
+                                </button>
                             </div>
                         </div>
 
@@ -2358,130 +2441,124 @@
                 <!-- RIGHT COLUMN: Sticky Sidebar (~30%) -->
                 <!-- ================================================================= -->
                 <aside id="sidebar-col" style="will-change: transform; transform: translateZ(0);"
-                    class="lg:col-span-4 space-y-6 lg:space-y-8 sticky top-20">
+                    class="hidden lg:block lg:col-span-4 space-y-6 lg:space-y-8 sticky top-20">
 
-                    <!-- Sleek Movie Info Summary Card (Auto-Aligned Height with Left Player Box) -->
-                    <div id="main-movie-info-card"
-                        style="background-color: #151722; border: none; box-sizing: border-box;"
-                        class="rounded-2xl p-5 md:p-6 pb-6 md:pb-7 flex flex-col justify-between space-y-5 shadow-xl">
-                        <div class="flex gap-4 items-start">
-                            <!-- Poster with top-left Badge -->
-                            <div style="border: 1px solid rgba(255, 255, 255, 0.1);"
-                                class="relative w-24 sm:w-28 aspect-[2/3] rounded-xl overflow-hidden flex-shrink-0 bg-gray-800 shadow-md">
-                                <img id="sidebar-poster" src="" alt="Poster" class="w-full h-full object-cover" />
-                                <span id="sidebar-poster-badge" style="background-color: #38bdf8; color: #ffffff;"
-                                    class="absolute top-1.5 left-1.5 text-[10px] font-bold px-2 py-0.5 rounded-md shadow">Song
-                                    ngữ</span>
-                            </div>
+                    <div id="desktop-movie-info-slot" class="w-full">
+                        <!-- Sleek Movie Info Summary Card (Synced with APhim Super) -->
+                        <div id="main-movie-info-card"
+                            style="background-color: #151722; border: none; box-sizing: border-box;"
+                            class="rounded-2xl p-5 md:p-6 pb-6 md:pb-7 flex flex-col justify-between space-y-5 shadow-xl relative">
+                            <button type="button" onclick="window.toggleSidebarCollapse && window.toggleSidebarCollapse()"
+                                class="aphim-collapse-card-btn" title="Thu gọn ô để mở rộng màn chiếu">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <polyline points="9 21 3 21 3 15"></polyline>
+                                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                                </svg>
+                                <span>Thu gọn</span>
+                            </button>
 
-                            <!-- Main Info Column -->
-                            <div class="space-y-3.5 md:space-y-4 min-w-0 flex-1">
-                                <h3 id="sidebar-movie-name"
-                                    class="text-white font-extrabold text-base sm:text-lg leading-snug line-clamp-2">
-                                    Đang tải...</h3>
-                                <p id="sidebar-movie-origin" style="color: #f59e0b; display: none;"
-                                    class="text-xs sm:text-sm font-medium truncate mt-1"></p>
+                            <div class="flex gap-4 items-start">
+                                <!-- Poster with conditional Song Ngữ badge -->
+                                <div style="border: 1px solid rgba(255, 255, 255, 0.1);"
+                                    class="relative w-24 sm:w-28 aspect-[2/3] rounded-xl overflow-hidden flex-shrink-0 bg-gray-800 shadow-md">
+                                    <img id="sidebar-poster" src="" alt="Poster" class="w-full h-full object-cover" />
+                                    <span id="sidebar-poster-badge"
+                                        style="display: none; background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%); color: #ffffff;"
+                                        class="absolute top-1 right-1 text-[9px] font-extrabold px-1.5 py-0.5 rounded shadow-md z-10 inline-flex items-center whitespace-nowrap leading-none select-none pointer-events-none">Song Ngữ</span>
+                                </div>
 
-                                <!-- Connected Badges Row (Image 2 exact style) -->
-                                <div class="flex flex-wrap items-center gap-2 pt-1.5">
-                                    <!-- IMDb Score (Amber Gold Outline Pill) -->
-                                    <span
-                                        style="background-color: rgba(245, 158, 11, 0.15); border: 1px solid #f59e0b; color: #f59e0b;"
-                                        class="px-2.5 py-0.5 rounded-md text-xs font-extrabold inline-flex items-center gap-1 shadow-sm">
-                                        <span>IMDb</span> <span id="sidebar-imdb-score">9.2</span>
-                                    </span>
+                                <!-- Main Info Column -->
+                                <div class="ap-watch-info-meta flex flex-col gap-2 min-w-0 flex-1">
+                                    <div class="pr-0 lg:pr-16">
+                                        <h3 id="sidebar-movie-name"
+                                            class="text-white font-extrabold text-[15.5px] sm:text-[17px] leading-snug line-clamp-2">
+                                            Đang tải...</h3>
+                                        <p id="sidebar-movie-origin" style="color: #f59e0b; display: none;"
+                                            class="text-xs font-medium truncate mt-0.5"></p>
+                                    </div>
 
-                                    <!-- Connected Pill Group: FHD | [CC] VS.1 | 1 Tập | 2026 -->
-                                    <div
-                                        class="inline-flex items-center rounded-lg overflow-hidden text-xs font-bold shadow-md">
-                                        <span id="sidebar-quality-badge"
-                                            style="background-color: #a5b4fc; color: #0f172a;"
-                                            class="px-2.5 py-1 font-extrabold">FHD</span>
-                                        <span id="sidebar-lang-badge" style="background-color: #a7f3d0; color: #064e3b;"
-                                            class="px-2.5 py-1 font-extrabold inline-flex items-center gap-1">
-                                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                                                <path
-                                                    d="M19 4H5c-1.11 0-2 .9-2 2v12c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1c0 .55-.45 1-1 1h-3c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v1z" />
-                                            </svg>
-                                            <span id="sidebar-lang-text">VS.1</span>
+                                    <!-- Hàng 1: IMDb + Cụm thông số gọn đồng chiều cao -->
+                                    <div class="ap-watch-meta-row">
+                                        <span class="ap-watch-imdb-pill">
+                                            <span>IMDb</span>
+                                            <span id="sidebar-imdb-score">9.2</span>
                                         </span>
-                                        <span id="sidebar-ep-badge" style="background-color: #374151; color: #ffffff;"
-                                            class="px-2.5 py-1 font-bold">1 Tập</span>
-                                        <span id="sidebar-year-badge" style="background-color: #ffffff; color: #000000;"
-                                            class="px-2.5 py-1 font-extrabold">2026</span>
+
+                                        <div class="ap-watch-meta-capsule">
+                                            <span id="sidebar-lang-badge" class="ap-meta-seg-lang">
+                                                <span id="sidebar-lang-text">Vietsub</span>
+                                            </span>
+                                            <span id="sidebar-ep-badge" class="ap-meta-seg-ep">Full</span>
+                                            <span id="sidebar-year-badge" class="ap-meta-seg-year">2026</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Hàng 2: Trạng thái phát sóng thanh lịch với chấm sáng -->
+                                    <div class="flex items-center">
+                                        <span id="sidebar-aired-status-pill" class="ap-watch-status-pill">
+                                            <span class="ap-watch-status-dot" aria-hidden="true"></span>
+                                            <span id="sidebar-aired-status-text">Đang chiếu: Full tập</span>
+                                        </span>
+                                    </div>
+
+                                    <!-- Hàng 3: Thể loại đồng bộ trung tính tinh gọn -->
+                                    <div id="sidebar-genres-row" class="ap-watch-genres-row">
+                                        <span class="ap-watch-genre-tag">Đang tải...</span>
                                     </div>
                                 </div>
+                            </div>
 
-                                <!-- Genres Row (Vibrant Colored Badges) -->
-                                <div id="sidebar-genres-row" class="flex flex-wrap gap-2 pt-1.5">
+                            <!-- Description & Information Link Row -->
+                            <div style="border-top: none;"
+                                class="pt-1 md:pt-2 space-y-3 flex-1 flex flex-col justify-between min-h-0">
+                                <p id="sidebar-description-text"
+                                    style="color: rgba(255, 255, 255, 0.78); font-size: 13px; line-height: 1.58; text-align: justify; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis;">
+                                    Tóm tắt nội dung phim đang được tải...
+                                </p>
+                                <div class="flex items-center justify-between pt-1">
+                                    <a id="sidebar-info-link" href="movie-detail.html"
+                                        style="color: #f59e0b !important; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;"
+                                        class="font-bold text-xs sm:text-sm transition-colors cursor-pointer hover:opacity-80">
+                                        <span style="color: #f59e0b !important;">Thông tin phim</span>
+                                        <svg style="width: 12px !important; height: 12px !important; min-width: 12px !important; min-height: 12px !important; max-width: 12px !important; max-height: 12px !important; color: #f59e0b !important; fill: none; stroke: #f59e0b; stroke-width: 2.5; display: inline-block;"
+                                            viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                                        </svg>
+                                    </a>
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" id="sidebarFavoriteMovieBtn"
+                                            style="background-color: #202332; border: 1px solid rgba(255, 255, 255, 0.05); color: #94a3b8;"
+                                            class="w-8 h-8 rounded-xl flex items-center justify-center hover:text-white transition-colors"
+                                            title="Yêu thích">
+                                            <span class="material-icons-round text-sm">favorite_border</span>
+                                        </button>
+                                        <button type="button" id="sidebarSaveMovieBtn"
+                                            style="background-color: #202332; border: 1px solid rgba(255, 255, 255, 0.05); color: #94a3b8;"
+                                            class="w-8 h-8 rounded-xl flex items-center justify-center hover:text-white transition-colors"
+                                            title="Thêm vào danh sách">
+                                            <span class="material-icons-round text-sm">playlist_add</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Integrated Cast Block (Diễn viên — Cinematic Portraits) -->
+                            <div id="sidebar-cast-section"
+                                class="pt-3 mt-1 space-y-2 pb-1 overflow-visible">
+                                <div class="flex items-center justify-between">
+                                    <h3
+                                        class="text-white font-extrabold text-xs uppercase tracking-wider flex items-center gap-2">
+                                        DIỄN VIÊN
+                                    </h3>
                                     <span
-                                        style="background-color: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.4); color: #60a5fa;"
-                                        class="px-2.5 py-1 rounded-lg text-xs font-bold shadow-sm">Đang tải thể
-                                        loại...</span>
+                                        class="text-[11px] text-gray-400 font-medium select-none pointer-events-none opacity-80">Vuốt ngang &rsaquo;</span>
                                 </div>
-
-                                <!-- Aired Status Pill (Amber Highlight) -->
-                                <div class="pt-1.5">
-                                    <span id="sidebar-aired-status-pill"
-                                        style="background-color: #2a1d12; border: 1px solid rgba(245, 158, 11, 0.4); color: #f59e0b;"
-                                        class="px-3 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 shadow-sm">
-                                        <span style="color: #f59e0b;">⭐</span>
-                                        <span id="sidebar-aired-status-text"> chiếu: Full tập</span>
-                                    </span>
+                                <div id="sidebar-cast" data-drag-scroll="true"
+                                    class="flex flex-nowrap gap-2 items-start justify-start text-center overflow-x-auto scrollbar-none py-1 select-none scroll-smooth">
+                                    <!-- Dynamic Portrait Cast Cards -->
                                 </div>
-                            </div>
-                        </div>
-
-                        <!-- Description & Information Link Row (Divider removed) -->
-                        <div style="border-top: none;"
-                            class="pt-2 md:pt-3 space-y-3 flex-1 flex flex-col justify-between min-h-0">
-                            <p id="sidebar-description-text"
-                                style="color: rgba(255, 255, 255, 0.75); font-size: 13px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 10; -webkit-box-orient: vertical; overflow: hidden; text-overflow: ellipsis;"
-                                class="line-clamp-10">
-                                Tóm tắt nội dung phim đang được tải...
-                            </p>
-                            <div class="flex items-center justify-between pt-1">
-                                <a id="sidebar-info-link" href="movie-detail.html"
-                                    style="color: #f59e0b !important; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;"
-                                    class="font-bold text-xs sm:text-sm transition-colors cursor-pointer hover:opacity-80">
-                                    <span style="color: #f59e0b !important;">Thông tin phim</span>
-                                    <svg style="width: 12px !important; height: 12px !important; min-width: 12px !important; min-height: 12px !important; max-width: 12px !important; max-height: 12px !important; color: #f59e0b !important; fill: none; stroke: #f59e0b; stroke-width: 2.5; display: inline-block;"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                                    </svg>
-                                </a>
-                                <div class="flex items-center gap-2">
-                                    <button type="button" id="sidebarFavoriteMovieBtn"
-                                        style="background-color: #202332; border: 1px solid rgba(255, 255, 255, 0.05); color: #94a3b8;"
-                                        class="w-8 h-8 rounded-xl flex items-center justify-center hover:text-white transition-colors"
-                                        title="Yêu thích">
-                                        <span class="material-icons-round text-sm">favorite_border</span>
-                                    </button>
-                                    <button type="button" id="sidebarSaveMovieBtn"
-                                        style="background-color: #202332; border: 1px solid rgba(255, 255, 255, 0.05); color: #94a3b8;"
-                                        class="w-8 h-8 rounded-xl flex items-center justify-center hover:text-white transition-colors"
-                                        title="Thêm vào danh sách">
-                                        <span class="material-icons-round text-sm">playlist_add</span>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Integrated Cast Block (Diễn viên) directly inside Movie Info Card -->
-                        <div id="sidebar-cast-section"
-                            class="border-t border-white/10 pt-4 mt-2 space-y-2.5 pb-2 md:pb-3 overflow-hidden">
-                            <div class="flex items-center justify-between">
-                                <h3
-                                    class="text-white font-extrabold text-xs uppercase tracking-wider flex items-center gap-2">
-                                    DIỄN VIÊN
-                                </h3>
-                                <span
-                                    class="text-[11px] text-gray-400 font-medium select-none pointer-events-none opacity-80">Vuốt
-                                    ngang &rsaquo;</span>
-                            </div>
-                            <div id="sidebar-cast" data-drag-scroll="true"
-                                class="flex flex-nowrap gap-3 items-center justify-start text-center overflow-x-auto scrollbar-none py-1 select-none scroll-smooth">
-                                <!-- Dynamic Circular Cast Avatars -->
                             </div>
                         </div>
                     </div>
@@ -2490,12 +2567,159 @@
                     <div id="top-weekly-sidebar" class="w-full">
                         <!-- Dynamic Top 10 Weekly Ranking Items -->
                     </div>
-
-
-
                 </aside>
 
             </div>
+
+            <!-- 📡 Popover Máy chủ • Ping HTTP (Frosted Glass) -->
+            <div id="serverPingModal"
+                style="display: none; position: fixed !important; inset: 0 !important; z-index: 999990 !important; background: rgba(0, 0, 0, 0.2) !important;"
+                class="opacity-0 transition-opacity duration-150 select-none"
+                onclick="if(event.target===this)closeServerPingModal()">
+                <div class="fixed rounded-2xl p-3 space-y-2 transform scale-95 opacity-0 transition-all duration-150 flex flex-col"
+                    id="serverPingModalCard" onclick="event.stopPropagation()"
+                    style="width: 315px; max-width: calc(100vw - 20px); overflow: hidden;">
+                    <div class="flex items-center justify-between pb-1 px-1 flex-shrink-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
+                            <h3 class="text-white font-bold tracking-wide" style="margin: 0; font-size: 12px; font-weight: 700;">
+                                Máy chủ • Ping HTTP
+                            </h3>
+                        </div>
+                        <div class="flex items-center gap-1">
+                            <button type="button" id="btnRefreshServerPing" onclick="refreshServerPings(event)"
+                                class="w-5 h-5 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all cursor-pointer"
+                                style="border: none !important;" title="Đo lại tốc độ ping tất cả máy chủ">
+                                <svg id="serverPingRefreshSvg" class="transition-transform duration-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 11px; height: 11px;">
+                                    <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/>
+                                </svg>
+                            </button>
+                            <button type="button" onclick="closeServerPingModal()"
+                                class="w-5 h-5 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all cursor-pointer"
+                                style="border: none !important;" title="Đóng">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 11px; height: 11px;">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="serverPingListContainer" class="space-y-1 overflow-y-auto pr-0.5 custom-scrollbar flex-1 min-h-0"></div>
+                </div>
+            </div>
+
+            <!-- 🐞 Modal Báo Lỗi Phim (1-Tap Issue Grid — Synced with APhim Super) -->
+            <div id="reportMovieModal"
+                style="display: none; position: fixed !important; inset: 0 !important; z-index: 999999 !important; align-items: center !important; justify-content: center !important; padding: 16px !important;"
+                class="opacity-0 transition-opacity duration-300" onclick="if(event.target===this)closeReportModal()">
+                <div class="relative w-full max-w-[440px] rounded-[22px] transform scale-95 transition-all duration-200"
+                    id="reportMovieModalCard" onclick="event.stopPropagation()">
+                    <div class="rm-header" id="reportModalHeader">
+                        <div class="rm-header-left">
+                            <div class="rm-header-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path class="rm-duotone" d="M10.3 3.9L2.5 17.5a2 2 0 0 0 1.73 3h15.54a2 2 0 0 0 1.73-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>
+                                    <line x1="12" y1="9.2" x2="12" y2="13.8"/>
+                                    <circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/>
+                                </svg>
+                            </div>
+                            <div class="rm-header-titles">
+                                <h3 id="reportModalTitle">Báo lỗi phim</h3>
+                                <p class="rm-header-sub">Gửi trực tiếp Admin • Xử lý nhanh</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="closeReportModal()" class="rm-close-btn" aria-label="Đóng">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <form id="reportMovieForm" onsubmit="submitMovieReport(event)" class="rm-form text-left">
+                        <div class="rm-movie-strip" id="reportMovieBanner">
+                            <div class="rm-movie-strip-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2.5" y="4.5" width="19" height="15" rx="3" class="rm-duotone"/>
+                                    <path d="M10 9.1c0-.5.55-.8.98-.52l4.4 2.9c.38.25.38.79 0 1.04l-4.4 2.9c-.43.28-.98-.02-.98-.52V9.1z" fill="currentColor" stroke="none"/>
+                                </svg>
+                            </div>
+                            <div class="rm-movie-strip-meta">
+                                <span class="rm-movie-strip-eyebrow">Đang báo lỗi cho</span>
+                                <span class="rm-movie-strip-name" id="reportMovieNameText">Đang tải tên phim...</span>
+                            </div>
+                            <span class="rm-movie-ep-pill" id="reportMovieEpBadge">Full</span>
+                            <input type="hidden" id="reportMovieTitleDisplay" value="">
+                        </div>
+                        <div class="rm-field">
+                            <div class="rm-label-row">
+                                <label class="report-modal-label">Chọn sự cố gặp phải <span class="rm-req">*</span></label>
+                                <span class="rm-hint">Chạm để chọn</span>
+                            </div>
+                            <input type="hidden" id="reportIssueType" value="Server không phát / Video bị lỗi đen màn hình" />
+                            <div class="rm-issue-grid" id="reportIssueGrid">
+                                <button type="button" class="report-issue-option rm-issue-card active-issue-option" data-value="Server không phát / Video bị lỗi đen màn hình" onclick="selectReportIssue(this)">
+                                    <span class="rm-issue-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="4.5" width="19" height="14" rx="2.8" class="rm-duotone"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="9.5" y1="9" x2="14.5" y2="14"/><line x1="14.5" y1="9" x2="9.5" y2="14"/></svg></span>
+                                    <span class="rm-issue-text"><span class="issue-title">Không phát / Đen hình</span></span>
+                                    <span class="rm-issue-check"><svg class="issue-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                </button>
+                                <button type="button" class="report-issue-option rm-issue-card" data-value="Video bị giật lag / Tải chậm liên tục" onclick="selectReportIssue(this)">
+                                    <span class="rm-issue-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3.1-6.8"/><polyline points="21 3 21 8.5 15.5 8.5"/></svg></span>
+                                    <span class="rm-issue-text"><span class="issue-title">Giật lag / Tải chậm</span></span>
+                                    <span class="rm-issue-check"><svg class="issue-check-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                </button>
+                                <button type="button" class="report-issue-option rm-issue-card" data-value="Lỗi phụ đề Vietsub / Phụ đề không khớp" onclick="selectReportIssue(this)">
+                                    <span class="rm-issue-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5" width="19" height="14" rx="2.8" class="rm-duotone"/><line x1="6.5" y1="14" x2="12.5" y2="14"/><line x1="6.5" y1="10.5" x2="17.5" y2="10.5"/></svg></span>
+                                    <span class="rm-issue-text"><span class="issue-title">Lỗi / Lệch phụ đề</span></span>
+                                    <span class="rm-issue-check"><svg class="issue-check-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                </button>
+                                <button type="button" class="report-issue-option rm-issue-card" data-value="Lỗi âm thanh / Mất tiếng / Lệch tiếng" onclick="selectReportIssue(this)">
+                                    <span class="rm-issue-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3.5 9.8h3.2L11.5 6v12l-4.8-3.8H3.5z" class="rm-duotone"/><line x1="16" y1="9.5" x2="21" y2="14.5"/><line x1="21" y1="9.5" x2="16" y2="14.5"/></svg></span>
+                                    <span class="rm-issue-text"><span class="issue-title">Mất / Lệch âm thanh</span></span>
+                                    <span class="rm-issue-check"><svg class="issue-check-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                </button>
+                                <button type="button" class="report-issue-option rm-issue-card" data-value="Sai tập phim / Bị đảo thứ tự / Thiếu tập" onclick="selectReportIssue(this)">
+                                    <span class="rm-issue-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h11M4 17h8"/><circle cx="17.5" cy="15.5" r="3.5" class="rm-duotone"/></svg></span>
+                                    <span class="rm-issue-text"><span class="issue-title">Sai / Thiếu tập phim</span></span>
+                                    <span class="rm-issue-check"><svg class="issue-check-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                </button>
+                                <button type="button" class="report-issue-option rm-issue-card" data-value="Vấn đề khác" onclick="selectReportIssue(this)">
+                                    <span class="rm-issue-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9" class="rm-duotone"/><circle cx="8.5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>
+                                    <span class="rm-issue-text"><span class="issue-title">Vấn đề khác</span></span>
+                                    <span class="rm-issue-check"><svg class="issue-check-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="rm-field">
+                            <div class="rm-label-row">
+                                <label for="reportIssueDesc" class="report-modal-label">Mô tả chi tiết</label>
+                                <span class="rm-hint">Không bắt buộc</span>
+                            </div>
+                            <textarea id="reportIssueDesc" rows="3" placeholder="Ví dụ: Lỗi từ phút 15:20, hoặc server Vietsub #1 không tải được..." class="rm-textarea"></textarea>
+                        </div>
+                        <div class="rm-footer">
+                            <button type="button" onclick="closeReportModal()" class="report-btn-cancel rm-btn-cancel">Hủy</button>
+                            <button type="submit" id="btnSubmitReport" class="rm-btn-submit">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 3.5L10.8 14.2"/><path d="M21.5 3.5L14.5 21l-3.7-6.8L4 10.5 21.5 3.5z" fill="currentColor" fill-opacity="0.22"/></svg>
+                                <span>Gửi báo lỗi</span>
+                            </button>
+                        </div>
+                    </form>
+                    <div id="reportSuccessState" class="hidden rm-success">
+                        <div class="rm-success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"/></svg></div>
+                        <h4 id="reportSuccessTitle">Đã gửi báo lỗi thành công!</h4>
+                        <p id="reportSuccessDesc">Cảm ơn bạn đã thông báo. Đội ngũ APhim sẽ kiểm tra và khắc phục ngay lập tức.</p>
+                        <button type="button" onclick="closeReportModal()" class="report-btn-close rm-btn-done">Hoàn tất</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Restore Sidebar Dock Tab (Hiện khi thu gọn ô bên phải) -->
+            <button type="button" id="aphim-restore-sidebar-dock" onclick="window.toggleSidebarCollapse && window.toggleSidebarCollapse()"
+                class="aphim-restore-sidebar-dock hidden" title="Mở lại ô thông tin" style="display: none !important;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                <span>Thông tin</span>
+            </button>
 
             <!-- Generous Footer Spacer: tạo khoảng trống thoáng đãng bên dưới bình luận trước footer -->
             <div style="height: 100px; width: 100%; clear: both; display: block;" class="w-full"></div>
@@ -2716,7 +2940,8 @@
     <script src="js/playlist-modal.js"></script>
     <script src="js/top-weekly-sidebar.js?v=100" defer></script>
     <script src="js/tmdb-api.js?v=20261208"></script>
-    <script src="js/watch.js?v=20261208"></script>
+    <script src="js/watch.js?v=20261209u1"></script>
+    <script src="js/watch-server-ping.js?v=20261209u1" defer></script>
     <script src="js/categories-dropdown.js?v=13"></script>
     <script src="js/countries-dropdown.js?v=13"></script>
 
@@ -3156,17 +3381,9 @@
         }
     </script>
 
-    <!-- Watch UI Init: toggle badges, shortcuts guide, cinema mode -->
-    <script src="js/watch-ui-init.js?v=345" defer></script>
+    <!-- Watch UI Init: toggle badges, shortcuts guide, cinema mode, mobile card relocation, report modal -->
+    <script src="js/watch-ui-init.js?v=20261209u1" defer></script>
 
 </body>
-
-</html>
-
-
-
-
-
-
 
 </html>

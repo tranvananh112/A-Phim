@@ -722,28 +722,28 @@ main.hero-grabbing * {
     box-shadow: 0 0 16px rgba(245, 158, 11, 0.6) !important;
 }
 
-/* ─── LIGHT MODE CRISP HERO TEXT & BADGES (ELIMINATE BLURRY SHADOW) ─── */
+/* ─── LIGHT MODE CRISP HERO TEXT & BADGES (SYNCED WITH APHIM SUPER — ALWAYS HIGH CONTRAST ON LEFT VIGNETTE) ─── */
 html.light-mode #desktopHeroShowcase #heroDescription,
 html.light-mode .desktop-hero-showcase #heroDescription {
-    color: #18181b !important;
-    font-weight: 600 !important;
-    text-shadow: none !important;
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-weight: 400 !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92) !important;
     opacity: 1 !important;
-    line-height: 1.65 !important;
+    line-height: 1.62 !important;
 }
 
 html.light-mode #desktopHeroShowcase #heroTitle,
 html.light-mode .desktop-hero-showcase #heroTitle {
-    color: #0f172a !important;
-    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85) !important;
+    color: #ffffff !important;
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.92), 0 1px 4px rgba(0, 0, 0, 0.9) !important;
     font-weight: 800 !important;
 }
 
 html.light-mode #desktopHeroShowcase #heroSubtitle,
 html.light-mode .desktop-hero-showcase #heroSubtitle {
-    color: #b45309 !important;
-    text-shadow: none !important;
-    font-weight: 700 !important;
+    color: #fcd576 !important;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92) !important;
+    font-weight: 600 !important;
 }
 
 /* ════════════════════════════════════════════════════════════════
@@ -915,3 +915,399 @@ html.light-mode .desktop-hero-showcase #heroSubtitle {
     transform: translateY(-1px) !important;
 }
 
+
+/* ============================================================================
+   🎬 APHIM SUPER HOMEPAGE HERO UPGRADE PACK (BOTTOM-RIGHT THUMBS + LIGHT MODE + INTEREST CARDS)
+   ============================================================================ */
+@media (min-width: 1024px) {
+    /* 1. Keep Homepage Hero Backdrop Clean (No Halftone Dots — Halftone Dots Kept Exclusively on /movie-detail) */
+    #desktopHeroShowcase .hero-dot-overlay {
+        display: none !important;
+    }
+
+    /* 1b. Hero Background Base Color (Dark vs Warm Champagne Light Mode — Zero Dark Seam) */
+    #desktopHeroShowcase .hero-bg-holder {
+        background-color: #1f2331 !important;
+    }
+
+    html.light-mode #desktopHeroShowcase .hero-bg-holder {
+        background-color: #f5f0e6 !important;
+    }
+
+    /* 1c. Top Vignette Under Transparent Header (Keeps White Header Links Crisp Over Bright Skies) */
+    #desktopHeroShowcase .hero-top-blend,
+    html.light-mode #desktopHeroShowcase .hero-top-blend {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        height: 98px !important;
+        background: linear-gradient(180deg, rgba(10, 14, 24, 0.56) 0%, rgba(10, 14, 24, 0.20) 56%, transparent 100%) !important;
+        z-index: 12 !important;
+        pointer-events: none !important;
+    }
+
+    /* 2. Crisp Left Vignette for Readable Cinema Typography (Dark & Light Mode — Zero Fog Over Actors) */
+    #desktopHeroShowcase .hero-left-blend {
+        position: absolute !important;
+        inset: 0 !important;
+        background: linear-gradient(90deg,
+                rgba(8, 10, 18, 0.86) 0%,
+                rgba(8, 10, 18, 0.62) 28%,
+                rgba(8, 10, 18, 0.18) 48%,
+                transparent 68%) !important;
+        z-index: 12 !important;
+        pointer-events: none !important;
+    }
+
+    html.light-mode #desktopHeroShowcase .hero-left-blend {
+        background: linear-gradient(90deg,
+                rgba(12, 15, 24, 0.80) 0%,
+                rgba(12, 15, 24, 0.54) 28%,
+                rgba(12, 15, 24, 0.16) 48%,
+                transparent 68%) !important;
+    }
+
+    /* 3. Transparent Header White Nav/Icons over Hero Backdrop in BOTH Dark & Light Mode */
+    body.has-desktop-hero #sofa-header:not(.scrolled),
+    body.has-desktop-hero header#sofa-header:not(.scrolled),
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled),
+    html.light-mode body.has-desktop-hero header#sofa-header:not(.scrolled) {
+        background: transparent !important;
+        background-color: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-nav-item:not(.reels-nav-pill),
+    body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-nav-item:not(.reels-nav-pill) {
+        color: #ffffff !important;
+        text-shadow: 0 1px 5px rgba(0, 0, 0, 0.88) !important;
+        font-weight: 600 !important;
+    }
+
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-nav-item:not(.reels-nav-pill):hover {
+        color: #fcd576 !important;
+    }
+
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-dropdown-arrow {
+        fill: #ffffff !important;
+    }
+
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-menu-btn,
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-menu-btn svg,
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-menu-btn svg path {
+        color: #ffffff !important;
+        stroke: #ffffff !important;
+    }
+
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-desktop-search-form {
+        background: rgba(15, 20, 32, 0.34) !important;
+        border: 1px solid rgba(255, 255, 255, 0.28) !important;
+        backdrop-filter: blur(10px) !important;
+        -webkit-backdrop-filter: blur(10px) !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22) !important;
+    }
+
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-desktop-search-input {
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+    }
+
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-desktop-search-input::placeholder {
+        color: rgba(255, 255, 255, 0.78) !important;
+    }
+
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-desktop-search-icon {
+        color: rgba(255, 255, 255, 0.9) !important;
+    }
+
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-inner-filter-btn {
+        background: rgba(255, 255, 255, 0.20) !important;
+        border-color: rgba(255, 255, 255, 0.32) !important;
+        color: #ffffff !important;
+    }
+
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-bell-circle,
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-icon-circle-btn {
+        background-color: rgba(15, 20, 32, 0.34) !important;
+        border: 1px solid rgba(255, 255, 255, 0.28) !important;
+        color: #ffffff !important;
+    }
+
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-bell-circle svg,
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-bell-circle svg path,
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-icon-circle-btn svg,
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-icon-circle-btn svg path {
+        color: #ffffff !important;
+        stroke: #ffffff !important;
+    }
+
+    /* 4. Balanced Vertical Hero Main Row (Fits 100vh Above-The-Fold, Lifted Above Interests Row & Clear of Faces) */
+    #desktopHeroShowcase {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        height: 100vh !important;
+        min-height: 620px !important;
+        max-height: 900px !important;
+    }
+
+    #desktopHeroShowcase #heroContent {
+        flex: 1 1 auto !important;
+        height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        padding-top: 86px !important;
+        padding-bottom: 12px !important;
+    }
+
+    #desktopHeroShowcase .hero-main-row {
+        display: flex !important;
+        align-items: flex-end !important;
+        justify-content: space-between !important;
+        gap: 24px !important;
+        width: 100% !important;
+    }
+
+    #desktopHeroShowcase .hero-thumbnails-right-col {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        height: 58px !important;
+        flex-shrink: 0 !important;
+        align-self: flex-end !important;
+        width: auto !important;
+        max-width: 688px !important;
+        position: relative !important;
+        overflow: hidden !important;
+    }
+
+    #desktopHeroShowcase #heroThumbnails {
+        display: flex !important;
+        align-items: center !important;
+        width: auto !important;
+        max-width: 688px !important;
+        gap: 8px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
+        padding: 4px 2px !important;
+    }
+
+    @media (max-width: 1279px) {
+        #desktopHeroShowcase .hero-thumbnails-right-col,
+        #desktopHeroShowcase #heroThumbnails {
+            max-width: 520px !important;
+        }
+    }
+
+    #desktopHeroShowcase #heroThumbnails::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    #desktopHeroShowcase .hero-thumb-item {
+        width: 68px !important;
+        min-width: 68px !important;
+        max-width: 68px !important;
+        height: 39px !important;
+        border-radius: 7px !important;
+        overflow: hidden !important;
+        border: 1.5px solid rgba(255, 255, 255, 0.34) !important;
+        opacity: 0.88 !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45) !important;
+        transform: none !important;
+        transition: border-color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease !important;
+        flex-shrink: 0 !important;
+        cursor: pointer !important;
+        padding: 0 !important;
+    }
+
+    #desktopHeroShowcase .hero-thumb-item .hero-thumb-poster,
+    #desktopHeroShowcase .hero-thumb-item .responsive-thumb-width {
+        width: 100% !important;
+        height: 100% !important;
+        min-width: 100% !important;
+        border-radius: 0 !important;
+        border: none !important;
+        aspect-ratio: auto !important;
+    }
+
+    #desktopHeroShowcase .hero-thumb-item img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        display: block !important;
+    }
+
+    #desktopHeroShowcase .hero-thumb-item:hover {
+        opacity: 1 !important;
+        border-color: rgba(255, 255, 255, 0.78) !important;
+    }
+
+    #desktopHeroShowcase .hero-thumb-item.hero-thumb-active,
+    #desktopHeroShowcase .hero-thumb-item.active {
+        opacity: 1 !important;
+        border: 2px solid #fcd576 !important;
+        box-shadow: 0 0 12px rgba(252, 213, 118, 0.65) !important;
+        transform: none !important;
+    }
+
+    /* Keep Hero Badges & Glass Action Pill Crisp White in Light Mode too */
+    html.light-mode #desktopHeroShowcase .hero-badge-ep,
+    html.light-mode #desktopHeroShowcase .hero-badge-year {
+        background: rgba(10, 14, 24, 0.36) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.55) !important;
+        font-weight: 600 !important;
+    }
+
+    html.light-mode #desktopHeroShowcase .hero-badge-ep svg,
+    html.light-mode #desktopHeroShowcase .hero-badge-year svg {
+        color: #ffffff !important;
+        stroke: #ffffff !important;
+    }
+
+    html.light-mode #desktopHeroShowcase .hero-badge-imdb {
+        background: rgba(10, 14, 24, 0.36) !important;
+        border: 1px solid #facc15 !important;
+        color: #ffffff !important;
+    }
+
+    html.light-mode #desktopHeroShowcase .hero-genre-pill {
+        background: rgba(10, 14, 24, 0.42) !important;
+        border: 1px solid rgba(255, 255, 255, 0.24) !important;
+        color: rgba(255, 255, 255, 0.94) !important;
+    }
+
+    html.light-mode #desktopHeroShowcase .hero-actions-pill {
+        background: rgba(15, 20, 32, 0.45) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1px solid rgba(255, 255, 255, 0.24) !important;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.28) !important;
+    }
+
+    html.light-mode #desktopHeroShowcase .hero-actions-pill svg {
+        color: #ffffff !important;
+        stroke: #ffffff !important;
+    }
+
+    html.light-mode #desktopHeroShowcase .hero-actions-pill button,
+    html.light-mode #desktopHeroShowcase .hero-actions-pill a {
+        border-color: rgba(255, 255, 255, 0.18) !important;
+    }
+
+    /* 5. Upgraded "Bạn đang quan tâm gì?" 6-Card Strip Docked Smoothly Inside First Viewport */
+    #desktopHeroShowcase .interests-section {
+        position: relative !important;
+        bottom: auto !important;
+        left: auto !important;
+        right: auto !important;
+        z-index: 25 !important;
+        padding-top: 0 !important;
+        padding-bottom: 10px !important;
+        flex-shrink: 0 !important;
+    }
+
+    #desktopHeroShowcase .interests-section h3.interests-heading,
+    html.light-mode #desktopHeroShowcase .interests-section h3.interests-heading {
+        font-size: 17.5px !important;
+        font-weight: 800 !important;
+        color: #ffffff !important;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.92) !important;
+        margin-bottom: 8px !important;
+    }
+
+    #desktopHeroShowcase .interests-wrapper {
+        display: grid !important;
+        grid-template-columns: repeat(6, 1fr) !important;
+        gap: clamp(12px, 1.1vw, 16px) !important;
+        width: 100% !important;
+        overflow: visible !important;
+    }
+
+    #desktopHeroShowcase .interest-card {
+        height: 140px !important;
+        border-radius: 14px !important;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.36) !important;
+        position: relative !important;
+        overflow: hidden !important;
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, border-color 0.26s ease !important;
+    }
+
+    #desktopHeroShowcase .interest-card:hover {
+        transform: translateY(-5px) scale(1.02) !important;
+        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.56) !important;
+        border-color: rgba(252, 213, 118, 0.45) !important;
+    }
+
+    html.light-mode #desktopHeroShowcase .interest-card {
+        border: 1px solid rgba(255, 255, 255, 0.7) !important;
+        box-shadow: 0 6px 18px rgba(78, 64, 45, 0.16) !important;
+    }
+
+    /* Clean bottom-left readability scrim inside interest cards (keeps titles crystal white over ANY bright art) */
+    #desktopHeroShowcase .interest-card::after {
+        content: '' !important;
+        display: block !important;
+        position: absolute !important;
+        inset: 0 !important;
+        z-index: 4 !important;
+        pointer-events: none !important;
+        background: linear-gradient(195deg,
+                rgba(10, 14, 24, 0.12) 0%,
+                rgba(10, 14, 24, 0.15) 45%,
+                rgba(10, 14, 24, 0.68) 78%,
+                rgba(10, 14, 24, 0.86) 100%) !important;
+    }
+
+    /* Borderless modern floating icons (Synced with APhim Super — no bulky gray ring) */
+    #desktopHeroShowcase .interest-lottie-circle {
+        top: 12px !important;
+        left: 14px !important;
+        width: auto !important;
+        height: auto !important;
+        background: transparent !important;
+        border: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85)) !important;
+        color: #ffffff !important;
+        z-index: 10 !important;
+    }
+
+    #desktopHeroShowcase .interest-lottie-circle svg {
+        width: 22px !important;
+        height: 22px !important;
+        color: #ffffff !important;
+        stroke: #ffffff !important;
+    }
+
+    #desktopHeroShowcase .interest-content {
+        z-index: 10 !important;
+    }
+
+    #desktopHeroShowcase .interest-title,
+    html.light-mode #desktopHeroShowcase .interest-title {
+        color: #ffffff !important;
+        font-size: 15px !important;
+        font-weight: 700 !important;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92) !important;
+    }
+
+    #desktopHeroShowcase .interest-action,
+    html.light-mode #desktopHeroShowcase .interest-action {
+        color: rgba(255, 255, 255, 0.88) !important;
+        font-size: 10.5px !important;
+        font-weight: 700 !important;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9) !important;
+    }
+}

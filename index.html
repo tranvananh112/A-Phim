@@ -127,7 +127,7 @@
 <link rel="stylesheet" href="/css/bottom-nav.css?v=225">
 <link rel="stylesheet" href="/css/avatar-frames.css?v=100">
 <link rel="stylesheet" href="/css/mobile-3d-showcase.css?v=25">
-<link rel="stylesheet" href="/css/hero-banner.css?v=99">
+<link rel="stylesheet" href="/css/hero-banner.css?v=20261209u2">
 <link rel="stylesheet" href="/css/interests-section.css?v=108">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <!-- Preload High Quality First Hero Slide for Crisp Instant Display -->
@@ -280,40 +280,7 @@
     .badge-gold { background: #eab308; color: #000; }
     .badge-dark { background: rgba(0, 0, 0, 0.7); border: 1px solid rgba(255,255,255,0.2); }
 
-        /* ─── OPTIMAL THUMBNAILS (82px x 47px) ─── */
-        .hero-thumbnails-card-wrapper {
-            display: flex !important;
-            align-items: center !important;
-            gap: 7px !important;
-            padding: 0 !important;
-            background: transparent !important;
-            backdrop-filter: none !important;
-            -webkit-backdrop-filter: none !important;
-            border-radius: 0 !important;
-            border: none !important;
-            box-shadow: none !important;
-        }
-
-        .hero-thumb-item {
-            width: 82px !important;
-            height: 47px !important;
-            border-radius: 7px !important;
-            overflow: hidden !important;
-            position: relative !important;
-            border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
-            cursor: pointer !important;
-            flex-shrink: 0 !important;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
-        }
-
-        .hero-thumb-item:hover,
-        .hero-thumb-item.active {
-            border-color: #fcd576 !important;
-            transform: scale(1.09) translateY(-2px) !important;
-            box-shadow: 0 6px 18px rgba(252, 213, 118, 0.48) !important;
-        }
-
+        /* Hero thumbnail sizing is centrally managed by /css/hero-banner.css */
         .hero-thumbnails-badge {
             display: none !important;
         }
@@ -438,8 +405,8 @@ html.light-mode .home-comment-toggle-wrap:hover {
 }
 
 </style>
-<link rel="stylesheet" href="/css/movie-cards-v2.css?v=10003">
-<link rel="stylesheet" href="/css/light-mode.css?v=99">
+<link rel="stylesheet" href="/css/movie-cards-v2.css?v=20261209u1">
+<link rel="stylesheet" href="/css/light-mode.css?v=2132">
 <link rel="stylesheet" href="/css/profile-banner-aura.css?v=4">
 <link rel="stylesheet" href="/css/playlist-modal.css?v=2">
 <script src="/js/config.js?v=100" defer></script>
@@ -1666,7 +1633,7 @@ html.light-mode .home-comment-toggle-wrap:hover {
 
     </style>
 </head>
-<body class="bg-[#1f2331] text-white antialiased">
+<body class="bg-[#1f2331] text-white antialiased has-desktop-hero">
     <!-- High-End Sofaflix Style Header (Single Dark Bar, Glassmorphism & Luxurious Layout) -->
 <style>
     /* Single Dark Bar - Uniform 64px Height & Color at Top and Scrolled */
@@ -2637,30 +2604,36 @@ html.light-mode .home-comment-toggle-wrap:hover {
             stroke: currentColor !important;
         }
 
-        html.light-mode .sofa-bell-circle,
-        html.light-mode #authContainer .sofa-bell-circle,
-        html.light-mode .sofa-icon-circle-btn {
+        html.light-mode #sofa-header.scrolled .sofa-bell-circle,
+        html.light-mode #sofa-header.scrolled #authContainer .sofa-bell-circle,
+        html.light-mode #sofa-header.scrolled .sofa-icon-circle-btn,
+        html.light-mode body:not(.has-desktop-hero) .sofa-bell-circle,
+        html.light-mode body:not(.has-desktop-hero) .sofa-icon-circle-btn {
             background-color: rgba(0, 0, 0, 0.06) !important;
             border: 1.5px solid rgba(0, 0, 0, 0.22) !important;
             color: #1c1917 !important;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08) !important;
         }
-        html.light-mode .sofa-bell-circle:hover,
-        html.light-mode #authContainer .sofa-bell-circle:hover,
-        html.light-mode .sofa-icon-circle-btn:hover {
+        html.light-mode #sofa-header.scrolled .sofa-bell-circle:hover,
+        html.light-mode #sofa-header.scrolled #authContainer .sofa-bell-circle:hover,
+        html.light-mode #sofa-header.scrolled .sofa-icon-circle-btn:hover,
+        html.light-mode body:not(.has-desktop-hero) .sofa-bell-circle:hover,
+        html.light-mode body:not(.has-desktop-hero) .sofa-icon-circle-btn:hover {
             background-color: rgba(0, 0, 0, 0.12) !important;
             border-color: rgba(0, 0, 0, 0.35) !important;
             color: #000000 !important;
         }
-        html.light-mode .sofa-bell-circle svg,
-        html.light-mode .sofa-bell-circle svg path,
-        html.light-mode #authContainer .sofa-bell-circle svg,
-        html.light-mode #authContainer .sofa-bell-circle svg path {
+        html.light-mode #sofa-header.scrolled .sofa-bell-circle svg,
+        html.light-mode #sofa-header.scrolled .sofa-bell-circle svg path,
+        html.light-mode #sofa-header.scrolled #authContainer .sofa-bell-circle svg,
+        html.light-mode #sofa-header.scrolled #authContainer .sofa-bell-circle svg path,
+        html.light-mode body:not(.has-desktop-hero) .sofa-bell-circle svg,
+        html.light-mode body:not(.has-desktop-hero) .sofa-bell-circle svg path {
             stroke: #1c1917 !important;
             color: #1c1917 !important;
         }
-        html.light-mode .sofa-bell-circle:hover svg,
-        html.light-mode .sofa-bell-circle:hover svg path {
+        html.light-mode #sofa-header.scrolled .sofa-bell-circle:hover svg,
+        html.light-mode #sofa-header.scrolled .sofa-bell-circle:hover svg path {
             stroke: #000000 !important;
             color: #000000 !important;
         }
@@ -2671,10 +2644,12 @@ html.light-mode .home-comment-toggle-wrap:hover {
             max-width: 100vw !important;
         }
 
-        /* ── FIX 2: Desktop Hero Container & Zero-Seam Dissolve ── */
+        /* ── FIX 2: Desktop Hero Container & Zero-Seam Dissolve (Synced with APhim Super) ── */
         #desktopHeroShowcase,
         .desktop-hero-showcase {
-            display: block !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
             position: relative !important;
             width: 100vw !important;
             max-width: 100vw !important;
@@ -2683,8 +2658,8 @@ html.light-mode .home-comment-toggle-wrap:hover {
             margin-top: -76px !important;
             margin-bottom: 0px !important;
             height: 100vh !important;
-            min-height: 750px !important;
-            max-height: 890px !important;
+            min-height: 620px !important;
+            max-height: 900px !important;
             overflow: visible !important;
             overflow-x: clip !important;
             background-color: #1f2331 !important;
@@ -2722,11 +2697,6 @@ html.light-mode .home-comment-toggle-wrap:hover {
             pointer-events: none;
         }
 
-        #desktopHeroShowcase .interests-section {
-            overflow: visible !important;
-            bottom: 24px !important;
-        }
-
         .first-content-section,
         .first-content-section .section-header {
             margin-top: 0 !important;
@@ -2752,104 +2722,74 @@ html.light-mode .home-comment-toggle-wrap:hover {
         html.light-mode #desktopHeroShowcase .hero-bottom-blend {
             background: linear-gradient(180deg, 
                 transparent 0%, 
-                rgba(245,240,230,0.15) 15%, 
-                rgba(245,240,230,0.50) 35%, 
-                rgba(245,240,230,0.90) 60%, 
-                #f5f0e6 80%, 
+                rgba(245,240,230,0.12) 15%, 
+                rgba(245,240,230,0.42) 38%, 
+                rgba(245,240,230,0.85) 66%, 
+                #f5f0e6 86%, 
                 #f5f0e6 100%
             ) !important;
         }
 
-        html.light-mode #desktopHeroShowcase .hero-top-blend {
-            background: linear-gradient(180deg, rgba(245,240,230,0.35) 0%, transparent 100%) !important;
+        /* Transparent Hero Nav White Override in Light Mode (beats light-mode.css) */
+        html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-nav-item:not(.reels-nav-pill),
+        html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) a:not(.sofa-login-rect-btn):not(.nav-auth-btn):not(.reels-nav-pill) {
+            color: #ffffff !important;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.88) !important;
         }
-
-        /* ── FIX 3: Crisp, Bold Text in Light Mode (No Blurry Shadow) ── */
-        html.light-mode #desktopHeroShowcase #heroTitle,
-        html.light-mode .desktop-hero-showcase #heroTitle {
-            color: #0f172a !important;
-            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85) !important;
-            font-weight: 800 !important;
+        html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-nav-item:not(.reels-nav-pill):hover {
+            color: #fcd576 !important;
         }
-
-        html.light-mode #desktopHeroShowcase #heroSubtitle,
-        html.light-mode .desktop-hero-showcase #heroSubtitle {
-            color: #b45309 !important;
+        html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-dropdown-arrow {
+            fill: #ffffff !important;
+        }
+        html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-desktop-search-form {
+            background: rgba(15, 20, 32, 0.36) !important;
+            border: 1px solid rgba(255, 255, 255, 0.28) !important;
+            backdrop-filter: blur(10px) !important;
+            -webkit-backdrop-filter: blur(10px) !important;
+        }
+        html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-desktop-search-input {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+        }
+        html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-desktop-search-input::placeholder {
+            color: rgba(255, 255, 255, 0.82) !important;
+        }
+        html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-desktop-search-icon {
+            color: rgba(255, 255, 255, 0.92) !important;
+        }
+        html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-inner-filter-btn {
+            background: rgba(255, 255, 255, 0.20) !important;
+            border-color: rgba(255, 255, 255, 0.32) !important;
+            color: #ffffff !important;
+        }
+        html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-bell-circle,
+        html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-icon-circle-btn {
+            background-color: rgba(15, 20, 32, 0.36) !important;
+            border: 1px solid rgba(255, 255, 255, 0.28) !important;
+            color: #ffffff !important;
+        }
+        html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-bell-circle svg,
+        html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) .sofa-bell-circle svg path {
+            stroke: #ffffff !important;
+            color: #ffffff !important;
+        }
+        /* Crisp Reels Pill in Light Mode (Beats light-mode.css :not() specificity on Transparent & Scrolled Header) */
+        html.light-mode body.has-desktop-hero #sofa-header a.sofa-nav-item.reels-nav-pill:not(.sofa-login-rect-btn):not(.nav-auth-btn),
+        html.light-mode #sofa-header a.sofa-nav-item.reels-nav-pill:not(.sofa-login-rect-btn):not(.nav-auth-btn) {
+            background: rgba(255, 251, 235, 0.95) !important;
+            background-color: rgba(255, 251, 235, 0.95) !important;
+            border: 1.5px solid #f59e0b !important;
+            box-shadow: 0 2px 10px rgba(245, 158, 11, 0.28) !important;
+            color: #e11d48 !important;
             text-shadow: none !important;
-            font-weight: 700 !important;
         }
-
-        html.light-mode #desktopHeroShowcase #heroDescription,
-        html.light-mode .desktop-hero-showcase #heroDescription {
-            color: #18181b !important;
-            font-weight: 600 !important;
-            text-shadow: none !important;
-            opacity: 1 !important;
-            line-height: 1.65 !important;
-        }
-
-        /* Badges in Light Mode */
-        html.light-mode #desktopHeroShowcase .hero-badge-quality {
-            background: #f59e0b !important;
-            color: #000000 !important;
-            font-weight: 800 !important;
-        }
-        html.light-mode #desktopHeroShowcase .hero-badge-year {
-            background: rgba(0, 0, 0, 0.08) !important;
-            color: #18181b !important;
-            border: 1px solid rgba(0, 0, 0, 0.20) !important;
-            font-weight: 700 !important;
-        }
-        html.light-mode #desktopHeroShowcase .hero-badge-ep {
-            background: rgba(0, 0, 0, 0.06) !important;
-            color: #18181b !important;
-            border: 1.5px solid rgba(0, 0, 0, 0.30) !important;
-            font-weight: 700 !important;
-        }
-
-        /* Action Buttons & Pill in Light Mode */
-        html.light-mode #desktopHeroShowcase .hero-actions-pill {
-            background: rgba(255, 255, 255, 0.75) !important;
-            backdrop-filter: blur(16px) !important;
-            border: 1px solid rgba(0, 0, 0, 0.16) !important;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10) !important;
-        }
-        html.light-mode #desktopHeroShowcase .hero-actions-pill svg {
-            color: #18181b !important;
-            stroke: #18181b !important;
-        }
-        html.light-mode #desktopHeroShowcase .hero-actions-pill button,
-        html.light-mode #desktopHeroShowcase .hero-actions-pill a {
-            border-color: rgba(0, 0, 0, 0.15) !important;
-        }
-
-        /* ── FIX 1 & 2: Increase Card Vertical Height + Ambient Reflection Glow ── */
-        .interest-card {
-            height: 136px !important;
-            border-radius: 14px !important;
-            box-shadow: none !important;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-        }
-        .interest-card:hover {
-            transform: translateY(-4px) scale(1.02) !important;
-            box-shadow: none !important;
-        }
-
-        html.light-mode .interest-card {
-            box-shadow: none !important;
-        }
-        html.light-mode .interest-card:hover {
-            box-shadow: none !important;
-        }
-
-        .interests-section {
-            bottom: 18px !important;
-        }
-
-        #desktopHeroShowcase #heroContent {
-            justify-content: center !important;
-            padding-top: 96px !important;
-            padding-bottom: 200px !important;
+        html.light-mode body.has-desktop-hero #sofa-header a.sofa-nav-item.reels-nav-pill:not(.sofa-login-rect-btn):not(.nav-auth-btn):hover,
+        html.light-mode #sofa-header a.sofa-nav-item.reels-nav-pill:not(.sofa-login-rect-btn):not(.nav-auth-btn):hover {
+            background: #fef3c7 !important;
+            background-color: #fef3c7 !important;
+            border-color: #d97706 !important;
+            color: #be123c !important;
         }
         /* ========================================================
            🎬 PREMIUM REELS NAVBAR PILL & SILKY 60FPS GPU WAVE
@@ -3406,8 +3346,8 @@ html.light-mode .home-comment-toggle-wrap:hover {
              SECTION -0.2: DESKTOP HERO SHOWCASE (PHOTO #1 REPLICA - STRICTLY DESKTOP ONLY)
              ============================================== -->
         <section id="desktopHeroShowcase" class="desktop-hero-showcase relative w-full select-none">
-            <!-- Background Image with Loading State & Gradients -->
-            <div class="absolute inset-0 z-0 bg-[#1f2331] overflow-hidden hero-bg-holder" style="background-color: #1f2331 !important;">
+            <!-- Background Image with Loading State, Cinema Halftone Dots & Gradients -->
+            <div class="absolute inset-0 z-0 overflow-hidden hero-bg-holder">
                 <!-- Dual Layer Hero Images for Flawless Cinematic Crossfade & Slide Transitions -->
                 <img id="heroImageLayerA" class="hero-bg-layer is-active absolute inset-0 w-full h-full object-cover object-top scale-105 opacity-100 z-10" alt="Hero Background A" src="https://image.tmdb.org/t/p/w1280/vQiOE0Ig0sL1uvLiPLfo2aG6vRL.jpg" fetchpriority="high" decoding="sync" style="-webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 62%, rgba(0,0,0,0.45) 82%, transparent 100%); mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 62%, rgba(0,0,0,0.45) 82%, transparent 100%); will-change: transform, opacity;" />
                 <img id="heroImageLayerB" class="hero-bg-layer absolute inset-0 w-full h-full object-cover object-top scale-105 opacity-0 z-10" alt="Hero Background B" src="" style="-webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 62%, rgba(0,0,0,0.45) 82%, transparent 100%); mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 62%, rgba(0,0,0,0.45) 82%, transparent 100%); opacity: 0; will-change: transform, opacity;" />
@@ -3421,166 +3361,152 @@ html.light-mode .home-comment-toggle-wrap:hover {
                     class="hidden"
                     src="https://image.tmdb.org/t/p/w1280/vQiOE0Ig0sL1uvLiPLfo2aG6vRL.jpg" />
 
-                <!-- Left Gradient: Gentle cinematic shadow keeping the banner bright, vibrant and luminous -->
-                <div class="hero-left-blend pointer-events-none" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,12,20,0.38) 0%, rgba(10,12,20,0.22) 28%, rgba(10,12,20,0.06) 48%, transparent 68%); z-index: 12;"></div>
+                <!-- Left Gradient: Rich readability vignette keeping text sharp in Dark & Light Mode -->
+                <div class="hero-left-blend pointer-events-none"></div>
 
-                <!-- Top Gradient: Subtle vignette under transparent header without dimming the scene -->
-                <div class="hero-top-blend pointer-events-none" style="position: absolute; top: 0; left: 0; width: 100%; height: 80px; background: linear-gradient(180deg, rgba(10,12,20,0.30) 0%, transparent 100%); z-index: 12;"></div>
+                <!-- Top Gradient: Subtle vignette under transparent header keeping nav links crisp -->
+                <div class="hero-top-blend pointer-events-none"></div>
 
-                <!-- Bottom Master Blend: High-end Cinema transition melting smoothly into page background (#1f2331) -->
+                <!-- Bottom Master Blend: High-end Cinema transition melting smoothly into page background -->
                 <div class="hero-bottom-blend pointer-events-none"></div>
             </div>
 
-            <!-- Content Area (1540px container matching header) -->
-            <div id="heroContent" class="relative w-full max-w-[1540px] mx-auto z-20 h-full flex flex-col justify-center px-6 lg:px-8 opacity-100" style="max-width: 1540px !important; justify-content: center !important; padding-top: 96px !important; padding-bottom: 160px !important;">
-                <div class="hero-info-col max-w-2xl space-y-3.5 pointer-events-auto" style="will-change: transform, opacity;">
-                    <!-- Title -->
-                    <div class="space-y-1">
-                        <h1 id="heroTitle"
-                            class="font-script text-white text-5xl md:text-6xl lg:text-[64px] leading-[1.05] tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]"
-                            style="font-family: 'Dancing Script', cursive !important; font-weight: 700 !important; color: #ffffff;">
-                            Cộng Sự Hoàn Hảo (Phần 2)
-                        </h1>
-                        <h2 id="heroSubtitle" class="text-base md:text-lg font-medium tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]" style="color: #fcd576;">
-                            Good Partner (Season 2)
-                        </h2>
-                    </div>
-
-                    <!-- Badges Row: Clock Pill + Calendar Pill + IMDb Pill + Segmented Pastel Color Ribbon -->
-                    <div id="heroBadges" class="flex flex-wrap gap-2 items-center">
-                        <span class="hero-badge-ep" data-ep-badge>
-                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                            <span>Tập 4</span>
-                        </span>
-                        <span class="hero-badge-year">
-                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x1="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>
-                            <span>2026</span>
-                        </span>
-                        <span class="hero-badge-imdb">
-                            <span class="hero-badge-imdb-label">IMDb</span> <span class="hero-badge-imdb-val">7.9</span>
-                        </span>
-                        <div class="hero-feature-ribbon">
-                            <span class="hero-ribbon-seg hero-seg-vs" title="Phụ đề Vietsub">
-                                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1z"/></svg>
-                                <span>VS</span>
-                            </span>
-                            <span class="hero-ribbon-seg hero-seg-age" title="Độ tuổi">
-                                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 5h2v2h-2V7zm0 4h2v6h-2v-6z"/></svg>
-                                <span>T13</span>
-                            </span>
-                            <span class="hero-ribbon-seg hero-seg-tm" title="Thuyết minh / Lồng tiếng">
-                                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-                                <span>TM</span>
-                            </span>
-                            <span class="hero-ribbon-seg hero-seg-fhd" title="Chất lượng Full HD">
-                                <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
-                                <span>FHD</span>
-                            </span>
+            <!-- Content Area (1540px container matching header, bottom-aligned with thumbnails) -->
+            <div id="heroContent" class="relative w-full max-w-[1540px] mx-auto z-20 flex flex-col justify-center px-6 lg:px-8 opacity-100" style="max-width: 1540px !important;">
+                <div class="hero-main-row flex items-end justify-between gap-6 w-full">
+                    <div class="hero-info-col max-w-2xl space-y-3.5 pointer-events-auto" style="will-change: transform, opacity;">
+                        <!-- Title -->
+                        <div class="space-y-1">
+                            <h1 id="heroTitle"
+                                class="font-script text-white text-5xl md:text-6xl lg:text-[64px] leading-[1.05] tracking-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]"
+                                style="font-family: 'Dancing Script', cursive !important; font-weight: 700 !important; color: #ffffff;">
+                                Cộng Sự Hoàn Hảo (Phần 2)
+                            </h1>
+                            <h2 id="heroSubtitle" class="text-base md:text-lg font-medium tracking-wide drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]" style="color: #fcd576;">
+                                Good Partner (Season 2)
+                            </h2>
                         </div>
-                    </div>
 
-                    <!-- Genre Tag Pills -->
-                    <div id="heroGenres" class="flex flex-wrap gap-2 items-center">
-                        <a href="categories.html?category=gia-dinh" class="hero-genre-pill">Gia Đình</a>
-                        <a href="categories.html?category=hai-huoc" class="hero-genre-pill">Hài Hước</a>
-                    </div>
-
-                    <!-- Description (Max 2 lines, clean and elegant) -->
-                    <p id="heroDescription"
-                        class="text-gray-300 text-xs md:text-sm leading-relaxed max-w-xl line-clamp-2 font-normal" style="text-shadow: 0 2px 6px rgba(0,0,0,0.85); color: rgba(255,255,255,0.85); line-height: 1.65;">
-                        Bộ phim tiếp tục khai thác chủ đề pháp lý và các vụ án ly hôn trong hành trình mới của nữ luật sư tài ba Cha Eun Kyung. Sau khi rời công ty luật cũ và thành lập văn phòng riêng, Cha Eun Kyung hợp tác cùng cộng sự Kang Hye Sung, một luật sư trẻ đầy nhiệt huyết và quyết tâm. Dù khác biệt về tính cách và quan điểm nghề nghiệp, cả hai dần học cách phối hợp để giải quyết những vụ ly hôn phức tạp, đồng thời đối mặt với sự cạnh tranh gay gắt từ đối thủ.
-                    </p>
-
-                    <!-- Exact Photo #1 Action Group: Round Yellow Play Button + Capsule Glass Pill (Heart | Info) -->
-                    <div class="pt-2 flex items-center gap-4">
-                        <!-- 1. Round Yellow Play Button -->
-                        <a id="heroPlayBtn" href="watch.html?slug=cong-su-hoan-hao-phan-2" class="group relative inline-flex items-center justify-center" style="text-decoration: none;">
-                            <div class="relative flex items-center justify-center">
-                                <!-- Pulse Animation Rings -->
-                                <div class="absolute inset-0 rounded-full animate-ping bg-[#fcd576]/50 play-btn-circle" style="width: 58px; height: 58px;"></div>
-                                <div class="absolute inset-0 rounded-full animate-pulse bg-[#fcd576]/30 play-btn-circle" style="width: 58px; height: 58px;"></div>
-
-                                <!-- Main Circular Button -->
-                                <div class="relative bg-[#fcd576] rounded-full flex items-center justify-center gold-heartbeat-glow group-hover:scale-105 transition-all duration-300 play-btn-circle shadow-[0_0_24px_rgba(252,213,118,0.5)]"
-                                    style="width: 58px; height: 58px; cursor: pointer;">
-                                    <svg class="relative z-10 translate-x-[1.5px]" viewBox="0 0 24 24" fill="#000000" stroke="#000000" stroke-width="3" stroke-linejoin="round" style="width: 22px; height: 22px; color: #000000 !important; fill: #000000 !important; stroke: #000000 !important;">
-                                        <path d="M8 5v14l11-7z" fill="#000000" stroke="#000000" style="fill: #000000 !important; stroke: #000000 !important;" />
-                                    </svg>
-                                </div>
+                        <!-- Badges Row: Clock Pill + Calendar Pill + IMDb Pill + Segmented Pastel Color Ribbon -->
+                        <div id="heroBadges" class="flex flex-wrap gap-2 items-center">
+                            <span class="hero-badge-ep" data-ep-badge>
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                <span>Tập 4</span>
+                            </span>
+                            <span class="hero-badge-year">
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect><line x1="16" x1="16" y1="2" y2="6"></line><line x1="8" x2="8" y1="2" y2="6"></line><line x1="3" x2="21" y1="10" y2="10"></line></svg>
+                                <span>2026</span>
+                            </span>
+                            <span class="hero-badge-imdb">
+                                <span class="hero-badge-imdb-label">IMDb</span> <span class="hero-badge-imdb-val">7.9</span>
+                            </span>
+                            <div class="hero-feature-ribbon">
+                                <span class="hero-ribbon-seg hero-seg-vs" title="Phụ đề Vietsub">
+                                    <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1z"/></svg>
+                                    <span>VS</span>
+                                </span>
+                                <span class="hero-ribbon-seg hero-seg-age" title="Độ tuổi">
+                                    <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 5h2v2h-2V7zm0 4h2v6h-2v-6z"/></svg>
+                                    <span>T13</span>
+                                </span>
+                                <span class="hero-ribbon-seg hero-seg-tm" title="Thuyết minh / Lồng tiếng">
+                                    <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                                    <span>TM</span>
+                                </span>
+                                <span class="hero-ribbon-seg hero-seg-fhd" title="Chất lượng Full HD">
+                                    <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg>
+                                    <span>FHD</span>
+                                </span>
                             </div>
-                        </a>
+                        </div>
 
-                        <!-- 2. Integrated Capsule Glass Pill: Heart (Left) | Info (Right) -->
-                        <div class="hero-actions-pill" style="height: 48px; background: rgba(30, 32, 44, 0.45); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 9999px; display: inline-flex; align-items: center; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.25);">
-                            <!-- Favorite (Left half) -->
-                            <button id="heroFavBtn" type="button" title="Yêu thích" style="width: 56px; height: 100%; display: flex; align-items: center; justify-content: center; border: none; background: transparent; cursor: pointer; border-right: 1px solid rgba(255, 255, 255, 0.15); transition: background 0.2s, transform 0.2s;">
-                                <svg style="width: 20px; height: 20px; color: #ffffff;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
-                            </button>
-                            <!-- Info (Right half) -->
-                            <a id="heroInfoBtn" href="movie-detail.html?slug=cong-su-hoan-hao-phan-2" title="Thông tin chi tiết" style="width: 56px; height: 100%; display: flex; align-items: center; justify-content: center; border: none; background: transparent; cursor: pointer; transition: background 0.2s, transform 0.2s; text-decoration: none;">
-                                <svg style="width: 20px; height: 20px; color: #ffffff;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01"/></svg>
+                        <!-- Genre Tag Pills -->
+                        <div id="heroGenres" class="flex flex-wrap gap-2 items-center">
+                            <a href="categories.html?category=gia-dinh" class="hero-genre-pill">Gia Đình</a>
+                            <a href="categories.html?category=hai-huoc" class="hero-genre-pill">Hài Hước</a>
+                        </div>
+
+                        <!-- Description (Max 2 lines, clean and elegant) -->
+                        <p id="heroDescription"
+                            class="text-gray-300 text-xs md:text-sm leading-relaxed max-w-xl line-clamp-2 font-normal" style="text-shadow: 0 2px 6px rgba(0,0,0,0.85); color: rgba(255,255,255,0.88); line-height: 1.65;">
+                            Bộ phim tiếp tục khai thác chủ đề pháp lý và các vụ án ly hôn trong hành trình mới của nữ luật sư tài ba Cha Eun Kyung. Sau khi rời công ty luật cũ và thành lập văn phòng riêng, Cha Eun Kyung hợp tác cùng cộng sự Kang Hye Sung, một luật sư trẻ đầy nhiệt huyết và quyết tâm. Dù khác biệt về tính cách và quan điểm nghề nghiệp, cả hai dần học cách phối hợp để giải quyết những vụ ly hôn phức tạp, đồng thời đối mặt với sự cạnh tranh gay gắt từ đối thủ.
+                        </p>
+
+                        <!-- Action Group: Round Yellow Play Button + Capsule Glass Pill (Heart | Info) -->
+                        <div class="pt-2 flex items-center gap-4">
+                            <!-- 1. Round Yellow Play Button -->
+                            <a id="heroPlayBtn" href="watch.html?slug=cong-su-hoan-hao-phan-2" class="group relative inline-flex items-center justify-center" style="text-decoration: none;">
+                                <div class="relative flex items-center justify-center">
+                                    <!-- Pulse Animation Rings -->
+                                    <div class="absolute inset-0 rounded-full animate-ping bg-[#fcd576]/50 play-btn-circle" style="width: 58px; height: 58px;"></div>
+                                    <div class="absolute inset-0 rounded-full animate-pulse bg-[#fcd576]/30 play-btn-circle" style="width: 58px; height: 58px;"></div>
+
+                                    <!-- Main Circular Button -->
+                                    <div class="relative bg-[#fcd576] rounded-full flex items-center justify-center gold-heartbeat-glow group-hover:scale-105 transition-all duration-300 play-btn-circle shadow-[0_0_24px_rgba(252,213,118,0.5)]"
+                                        style="width: 58px; height: 58px; cursor: pointer;">
+                                        <svg class="relative z-10 translate-x-[1.5px]" viewBox="0 0 24 24" fill="#000000" stroke="#000000" stroke-width="3" stroke-linejoin="round" style="width: 22px; height: 22px; color: #000000 !important; fill: #000000 !important; stroke: #000000 !important;">
+                                            <path d="M8 5v14l11-7z" fill="#000000" stroke="#000000" style="fill: #000000 !important; stroke: #000000 !important;" />
+                                        </svg>
+                                    </div>
+                                </div>
                             </a>
+
+                            <!-- 2. Integrated Capsule Glass Pill: Heart (Left) | Info (Right) -->
+                            <div class="hero-actions-pill" style="height: 48px; background: rgba(30, 32, 44, 0.45); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 9999px; display: inline-flex; align-items: center; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.25);">
+                                <!-- Favorite (Left half) -->
+                                <button id="heroFavBtn" type="button" title="Yêu thích" style="width: 56px; height: 100%; display: flex; align-items: center; justify-content: center; border: none; background: transparent; cursor: pointer; border-right: 1px solid rgba(255, 255, 255, 0.15); transition: background 0.2s, transform 0.2s;">
+                                    <svg style="width: 20px; height: 20px; color: #ffffff;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                                </button>
+                                <!-- Info (Right half) -->
+                                <a id="heroInfoBtn" href="movie-detail.html?slug=cong-su-hoan-hao-phan-2" title="Thông tin chi tiết" style="width: 56px; height: 100%; display: flex; align-items: center; justify-content: center; border: none; background: transparent; cursor: pointer; transition: background 0.2s, transform 0.2s; text-decoration: none;">
+                                    <svg style="width: 20px; height: 20px; color: #ffffff;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16v-4m0-4h.01"/></svg>
+                                </a>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </div>
 
-            <!-- Scene Thumbnails (Moved to Center-Right matching premium platforms) -->
-            <div class="hero-thumbnails-center-right pointer-events-none">
-                <div class="w-full max-w-[1540px] mx-auto px-6 lg:px-8 flex justify-end">
-                    <div class="hero-thumbnails-rail">
-                        <!-- <div class="hero-thumbnails-badge">...</div> (Hidden) -->
-                        <div class="hero-thumbnails-card-wrapper pointer-events-auto">
-                            <div id="heroThumbnails" class="flex items-center gap-2">
-                                <div class="hero-thumb-item hero-thumb-active" onclick="selectHeroThumbnail(0)" title="Cộng Sự Hoàn Hảo (Phần 2) (Good Partner (Season 2))">
-                                    <img src="https://image.tmdb.org/t/p/w300/vQiOE0Ig0sL1uvLiPLfo2aG6vRL.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Cộng Sự Hoàn Hảo (Phần 2)">
-                                </div>
-                                <div class="hero-thumb-item" onclick="selectHeroThumbnail(1)" title="Trại Giam Hạnh Phúc (Trại Giam Hạnh Phúc)">
-                                    <img src="https://image.tmdb.org/t/p/w300/j9zPNBRahc9Iis73hyOuygg9U6v.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Trại Giam Hạnh Phúc">
-                                </div>
-                                <div class="hero-thumb-item" onclick="selectHeroThumbnail(2)" title="NEW GROUP (New Group)">
-                                    <img src="https://image.tmdb.org/t/p/w300/MFtG8fq30J7rh1OXbdFOpD4ah9.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="NEW GROUP">
-                                </div>
-                                <div class="hero-thumb-item" onclick="selectHeroThumbnail(3)" title="Godzilla Trừ Không (Godzilla Minus 0)">
-                                    <img src="https://image.tmdb.org/t/p/w300/81Ic9ESXRrTsgIULWlu3tHWRPA4.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Godzilla Trừ Không">
-                                </div>
-                                <div class="hero-thumb-item" onclick="selectHeroThumbnail(4)" title="Yêu Một Kẻ Ngốc (Fool in Love)">
-                                    <img src="https://image.tmdb.org/t/p/w300/og09XyCKi1XKPgcD9OfSrObIbxW.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Yêu Một Kẻ Ngốc">
-                                </div>
-                                <div class="hero-thumb-item" onclick="selectHeroThumbnail(5)" title="Hoàng Hậu Tái Hôn (The Remarried Empress)">
-                                    <img src="https://image.tmdb.org/t/p/w300/fNcpHmuZLKoyhNMBEzdqzX8iIvg.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Hoàng Hậu Tái Hôn">
-                                </div>
-                                <div class="hero-thumb-item" onclick="selectHeroThumbnail(6)" title="Tình Yêu Trong Vỏ Bọc / Tình Yêu Ngụy Trang (Love in Disguise)">
-                                    <img src="https://image.tmdb.org/t/p/w300/32g5MD6eHPAZ5NAgkNAURb4eupm.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Tình Yêu Trong Vỏ Bọc / Tình Yêu Ngụy Trang">
-                                </div>
-                                <div class="hero-thumb-item" onclick="selectHeroThumbnail(7)" title="Bác Sĩ X (Doctor X: Mafia in White)">
-                                    <img src="https://image.tmdb.org/t/p/w300/f0JkNBCO5WuCI63F0iM0Xs32k9C.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Bác Sĩ X">
-                                </div>
-                                <div class="hero-thumb-item" onclick="selectHeroThumbnail(8)" title="100 Ngày Lừa Dối (100 Days Of Deception)">
-                                    <img src="https://image.tmdb.org/t/p/w300/3SvKCITqMtjgPIhFBjRc4yTAc4H.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="100 Ngày Lừa Dối">
-                                </div>
+                    <!-- Right Thumbnail Strip (Aligned cleanly bottom-right with Play button — never blocks actors' faces!) -->
+                    <div class="hero-thumbnails-right-col pointer-events-auto">
+                        <div id="heroThumbnails" class="flex items-center gap-2">
+                            <div class="hero-thumb-item hero-thumb-active active" onclick="selectHeroThumbnail(0)" title="Cộng Sự Hoàn Hảo (Phần 2) (Good Partner (Season 2))">
+                                <img src="https://image.tmdb.org/t/p/w300/vQiOE0Ig0sL1uvLiPLfo2aG6vRL.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Cộng Sự Hoàn Hảo (Phần 2)">
+                            </div>
+                            <div class="hero-thumb-item" onclick="selectHeroThumbnail(1)" title="Trại Giam Hạnh Phúc (Trại Giam Hạnh Phúc)">
+                                <img src="https://image.tmdb.org/t/p/w300/j9zPNBRahc9Iis73hyOuygg9U6v.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Trại Giam Hạnh Phúc">
+                            </div>
+                            <div class="hero-thumb-item" onclick="selectHeroThumbnail(2)" title="NEW GROUP (New Group)">
+                                <img src="https://image.tmdb.org/t/p/w300/MFtG8fq30J7rh1OXbdFOpD4ah9.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="NEW GROUP">
+                            </div>
+                            <div class="hero-thumb-item" onclick="selectHeroThumbnail(3)" title="Godzilla Trừ Không (Godzilla Minus 0)">
+                                <img src="https://image.tmdb.org/t/p/w300/81Ic9ESXRrTsgIULWlu3tHWRPA4.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Godzilla Trừ Không">
+                            </div>
+                            <div class="hero-thumb-item" onclick="selectHeroThumbnail(4)" title="Yêu Một Kẻ Ngốc (Fool in Love)">
+                                <img src="https://image.tmdb.org/t/p/w300/og09XyCKi1XKPgcD9OfSrObIbxW.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Yêu Một Kẻ Ngốc">
+                            </div>
+                            <div class="hero-thumb-item" onclick="selectHeroThumbnail(5)" title="Hoàng Hậu Tái Hôn (The Remarried Empress)">
+                                <img src="https://image.tmdb.org/t/p/w300/fNcpHmuZLKoyhNMBEzdqzX8iIvg.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Hoàng Hậu Tái Hôn">
+                            </div>
+                            <div class="hero-thumb-item" onclick="selectHeroThumbnail(6)" title="Tình Yêu Trong Vỏ Bọc / Tình Yêu Ngụy Trang (Love in Disguise)">
+                                <img src="https://image.tmdb.org/t/p/w300/32g5MD6eHPAZ5NAgkNAURb4eupm.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Tình Yêu Trong Vỏ Bọc / Tình Yêu Ngụy Trang">
+                            </div>
+                            <div class="hero-thumb-item" onclick="selectHeroThumbnail(7)" title="Bác Sĩ X (Doctor X: Mafia in White)">
+                                <img src="https://image.tmdb.org/t/p/w300/f0JkNBCO5WuCI63F0iM0Xs32k9C.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="Bác Sĩ X">
+                            </div>
+                            <div class="hero-thumb-item" onclick="selectHeroThumbnail(8)" title="100 Ngày Lừa Dối (100 Days Of Deception)">
+                                <img src="https://image.tmdb.org/t/p/w300/3SvKCITqMtjgPIhFBjRc4yTAc4H.jpg" class="w-full h-full object-cover" loading="lazy" decoding="async" alt="100 Ngày Lừa Dối">
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            </div>
 
-            <!-- "Bạn đang quan tâm gì?" (Interests Section) -->
-            <section class="interests-section absolute left-0 right-0 z-40 bg-transparent" style="bottom: 24px; overflow: visible !important;">
-            <div class="app-container" style="max-width: 1540px !important;">
+            <!-- "Bạn đang quan tâm gì?" (Interests Section docked cleanly inside Hero bottom) -->
+            <section class="interests-section relative z-40 bg-transparent" style="overflow: visible !important;">
+                <div class="app-container" style="max-width: 1540px !important;">
                     <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-base md:text-lg font-bold text-white leading-none relative z-10 text-left" style="color: #ffffff !important; text-shadow: 0 2px 8px rgba(0,0,0,0.85);">
+                        <h3 class="interests-heading text-base md:text-lg font-bold text-white leading-none relative z-10 text-left">
                             Bạn đang quan tâm gì?
                         </h3>
-                        <div class="hidden md:flex items-center gap-2 relative z-10">
-                            <button type="button" onclick="scrollInterestsSlider(-320)" class="w-7 h-7 rounded-full bg-white/10 hover:bg-[#f97316] hover:text-black flex items-center justify-center text-white transition-colors backdrop-blur-sm" title="Lướt sang trái" aria-label="Lướt sang trái">
-                                <svg class="w-3.5 h-3.5 fill-current pointer-events-none" viewBox="0 0 24 24"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg>
-                            </button>
-                            <button type="button" onclick="scrollInterestsSlider(320)" class="w-7 h-7 rounded-full bg-white/10 hover:bg-[#f97316] hover:text-black flex items-center justify-center text-white transition-colors backdrop-blur-sm" title="Lướt sang phải" aria-label="Lướt sang phải">
-                                <svg class="w-3.5 h-3.5 fill-current pointer-events-none" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>
-                            </button>
-                        </div>
                     </div>
                                                                                 <div class="interests-wrapper scrollbar-hide pt-1 pb-0 mb-0 items-start">
                         <!-- 1. Phim Bộ -->
@@ -5187,23 +5113,192 @@ function toggleFaqCard(btnEl) {
             return `<span class="${badgeClass}">${text}</span>`;
         }
 
+        // 🌟 Check phim song ngữ (Synced with APhim Super)
+        function isMovieBilingual(movie) {
+            if (!movie) return false;
+            if (movie.is_song_ngu || movie.has_bilingual) return true;
+            const lang = (movie.lang || '').toLowerCase();
+            if (lang.includes('song ngữ') || lang.includes('song ngu')) return true;
+            const slug = (movie.slug || '').toLowerCase().trim();
+            if (window.__BILINGUAL_SLUGS__ && window.__BILINGUAL_SLUGS__.has(slug)) return true;
+            if (window.APhimCore && typeof window.APhimCore.isBilingualSlug === 'function' && window.APhimCore.isBilingualSlug(slug)) return true;
+            return false;
+        }
+
+        // 🌟 Bộ nhãn hiện đại cho card ngang (Synced with APhim Super — sạch gọn, không che poster)
+        function renderCardBadgesHeader(movie, options = {}) {
+            const isSongNgu = isMovieBilingual(movie);
+            const songNguHTML = isSongNgu ? `
+                <div class="badge-song-ngu-pill" title="Phim có phụ đề song ngữ chất lượng cao">
+                    <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor">
+                        <path d="m12.87 15.07-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/>
+                    </svg>
+                    <span>Song Ngữ</span>
+                </div>
+            ` : '';
+
+            const lang = (movie.lang || 'Vietsub').toLowerCase();
+            const epRaw = (movie.episode_current || movie.episode || '').trim();
+            const type = movie.type || '';
+            const isPlaceholder = epRaw.toLowerCase().includes('song ngữ') ||
+                epRaw.toLowerCase().includes('song ngu') ||
+                epRaw.toLowerCase() === 'fhd' ||
+                epRaw.toLowerCase() === 'hd';
+            const cleanEpRaw = isPlaceholder ? '' : epRaw;
+
+            const hasSub = lang.includes('sub') || lang.includes('phụ đề') || lang.includes('phu de') || lang.includes('vietsub') || (!lang.includes('thuyết minh') && !lang.includes('lồng tiếng'));
+            const hasTm = lang.includes('thuyết minh') || lang.includes('thuyet minh') || lang.includes('t.minh');
+            const hasLt = lang.includes('lồng tiếng') || lang.includes('long tieng') || lang.includes('l.tiếng');
+
+            const leftPills = [];
+            if (options.rank) {
+                leftPills.push(`<span class="ap-badge-rank">#${options.rank}</span>`);
+            }
+            if (options.starRating) {
+                leftPills.push(`
+                    <span class="ap-badge-score">
+                        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        <span>${options.starRating}</span>
+                    </span>
+                `);
+            }
+
+            let num = '';
+            if (cleanEpRaw) {
+                const numMatch = cleanEpRaw.match(/(\d+)\s*\/\s*(\d+)/);
+                if (numMatch) {
+                    num = numMatch[1];
+                } else {
+                    const singleNumMatch = cleanEpRaw.match(/(?:tập|tap)?\s*(\d+)/i);
+                    if (singleNumMatch) num = singleNumMatch[1];
+                }
+            }
+
+            const isFull = !num && (
+                !cleanEpRaw ||
+                cleanEpRaw.toLowerCase().includes('full') ||
+                cleanEpRaw.toLowerCase().includes('hoàn tất') ||
+                cleanEpRaw.toLowerCase().includes('hoan tat') ||
+                type === 'single' ||
+                type === 'phim-le' ||
+                isPlaceholder
+            );
+
+            const epLabel = isFull ? 'Full' : (num ? `Tập ${num}` : (cleanEpRaw ? (cleanEpRaw.toLowerCase().startsWith('tập') ? cleanEpRaw : `Tập ${cleanEpRaw}`) : 'Full'));
+            leftPills.push(`<span class="ap-badge-gold">${epLabel}</span>`);
+
+            if (hasSub && !isSongNgu) {
+                leftPills.push(`<span class="ap-badge-mint">Vietsub</span>`);
+            }
+            if (hasTm) {
+                leftPills.push(`<span class="ap-badge-cyan">T.Minh</span>`);
+            }
+            if (hasLt && leftPills.length < 5) {
+                leftPills.push(`<span class="ap-badge-rose">L.Tiếng</span>`);
+            }
+
+            return `
+                <div class="card-top-badges ${isSongNgu ? 'has-song-ngu' : ''}">
+                    <div class="card-pills-left">
+                        ${leftPills.join('')}
+                    </div>
+                </div>
+                ${songNguHTML}
+            `;
+        }
+
+        // 🌟 Thanh ghép dính đáy poster cho PHIM MỚI ĐỀ CỬ (PĐ.X | TM.X | LT.X — Synced with APhim Super)
+        function renderDeCuBadgesHeader(movie) {
+            const isSongNgu = isMovieBilingual(movie);
+            const songNguHTML = isSongNgu ? `
+                <div class="badge-song-ngu-pill" title="Phim có phụ đề song ngữ chất lượng cao">
+                    <svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor">
+                        <path d="m12.87 15.07-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/>
+                    </svg>
+                    <span>Song Ngữ</span>
+                </div>
+            ` : '';
+
+            const lang = (movie.lang || 'Vietsub').toLowerCase();
+            const epRaw = (movie.episode_current || movie.episode || '').trim();
+            const type = movie.type || '';
+            const hasSub = lang.includes('sub') || lang.includes('phụ đề') || lang.includes('phu de') || lang.includes('vietsub') || (!lang.includes('thuyết minh') && !lang.includes('lồng tiếng'));
+            const hasTm = lang.includes('thuyết minh') || lang.includes('thuyet minh') || lang.includes('t.minh');
+            const hasLt = lang.includes('lồng tiếng') || lang.includes('long tieng') || lang.includes('l.tiếng');
+
+            let num = '';
+            const numMatch = epRaw.match(/(\d+)\s*\/\s*(\d+)/);
+            if (numMatch) {
+                num = numMatch[1];
+            } else {
+                const singleNumMatch = epRaw.match(/(?:tập|tap)?\s*(\d+)/i);
+                if (singleNumMatch) num = singleNumMatch[1];
+            }
+
+            const isFull = !num && (
+                epRaw.toLowerCase().includes('full') ||
+                epRaw.toLowerCase().includes('hoàn tất') ||
+                epRaw.toLowerCase().includes('hoan tat') ||
+                type === 'single' ||
+                type === 'phim-le'
+            );
+
+            const epSuffix = num ? `. ${num}` : '';
+            const bottomBadges = [];
+
+            if (Array.isArray(movie.available_languages) && movie.available_languages.length > 0) {
+                movie.available_languages.forEach(item => {
+                    const parts = String(item).split(':');
+                    const tag = parts[0].toUpperCase().trim();
+                    const val = (parts[1] || '').trim();
+                    const isSingleEp = val === '1' || val.toLowerCase() === 'full' || epRaw.includes('1/1') || type === 'single' || type === 'phim-le';
+                    const epVal = (!isSingleEp && val && val.toLowerCase() !== 'full') ? `. ${val}` : (!isSingleEp && num ? `. ${num}` : '');
+                    if (tag === 'PD') {
+                        bottomBadges.push(`<span class="badge-seg-sub">${isSingleEp ? 'Full' : 'PĐ' + epVal}</span>`);
+                    } else if (tag === 'TM') {
+                        bottomBadges.push(`<span class="badge-seg-tm">TM${epVal}</span>`);
+                    } else if (tag === 'LT') {
+                        bottomBadges.push(`<span class="badge-seg-lt">LT${epVal}</span>`);
+                    }
+                });
+            }
+
+            if (bottomBadges.length === 0) {
+                if (hasSub) {
+                    bottomBadges.push(`<span class="badge-seg-sub">${isFull ? 'Full' : 'PĐ' + epSuffix}</span>`);
+                }
+                if (hasTm) {
+                    bottomBadges.push(`<span class="badge-seg-tm">TM${epSuffix}</span>`);
+                }
+                if (hasLt && bottomBadges.length < 3) {
+                    bottomBadges.push(`<span class="badge-seg-lt">LT${epSuffix}</span>`);
+                }
+            }
+
+            if (bottomBadges.length === 0) {
+                const fallbackLabel = isFull ? 'Full' : (num ? `Tập ${num}` : 'HD');
+                bottomBadges.push(`<span class="badge-seg-sub">${fallbackLabel}</span>`);
+            }
+
+            return `
+                ${songNguHTML}
+                <div class="card-bottom-pills-center">
+                    ${bottomBadges.join('')}
+                </div>
+            `;
+        }
+
         // 1. Render Vertical 2:3 Movie Card (For PHIM MỚI ĐỀ CỬ Slider Only)
         function createDeCuCardHTML(movie) {
             const watchUrl = window.APhimCore ? window.APhimCore.getMovieDetailUrl(movie.slug) : ('movie-detail.html?slug=' + encodeURIComponent(movie.slug));
-            // 🎯 Use POSTER_URL FIRST for strict vertical 2:3 card (thumb_url is 16:9 landscape)
             const img = getImgUrl(movie.poster_url || movie.thumb_url);
-            const epText = movie.episode_current || 'Tập 1';
-            const langBadges = formatLangBadges(movie.lang || 'Vietsub', 2);
-            const isFull = epText.toLowerCase().includes('full') || epText.toLowerCase().includes('hoàn tất');
+            const badgesHeaderHTML = renderDeCuBadgesHeader(movie);
 
             return `
                 <div class="de-cu-card">
                     <a href="${watchUrl}" onclick="try{sessionStorage.setItem('aphim_last_viewed_slug','${movie.slug}')}catch(e){}" title="${movie.name}" style="text-decoration:none;" class="block">
                         <div class="de-cu-poster-wrap">
-                            <div class="de-cu-top-badges">
-                                ${langBadges}
-                                <span class="badge-fhd">FHD</span>
-                            </div>
+                            ${badgesHeaderHTML}
 
                             <img src="${img}" alt="${movie.name}" loading="lazy" decoding="async" onerror="if(window.APhimCore && window.APhimCore.handleImgError) window.APhimCore.handleImgError(this); else this.src='/images/no-poster.jpg';" />
 
@@ -5212,8 +5307,6 @@ function toggleFaqCard(btnEl) {
                                     ${PLAY_SVG_HTML}
                                 </div>
                             </div>
-
-                            <div class="de-cu-bottom-badge ${isFull ? 'badge-ep-yellow' : ''}">${epText}</div>
                         </div>
 
                         <div class="de-cu-title-wrap">
@@ -5229,18 +5322,13 @@ function toggleFaqCard(btnEl) {
         function createFeaturedCardHTML(movie) {
             const watchUrl = window.APhimCore ? window.APhimCore.getMovieDetailUrl(movie.slug) : ('movie-detail.html?slug=' + encodeURIComponent(movie.slug));
             const img = getImgUrl(movie.thumb_url || movie.poster_url);
-            const epText = movie.episode_current || 'Tập 1';
-            const epBadgeHTML = getEpBadgeHTML(epText);
-            const langBadges = formatLangBadges(movie.lang || 'Vietsub');
+            const badgesHeaderHTML = renderCardBadgesHeader(movie);
 
             return `
                 <div class="featured-card-item">
                     <a href="${watchUrl}" onclick="try{sessionStorage.setItem('aphim_last_viewed_slug','${movie.slug}')}catch(e){}" title="${movie.name}" class="block w-full h-full relative" style="text-decoration:none;">
                         <div class="landscape-poster-wrap">
-                            <div class="card-top-badges">
-                                ${epBadgeHTML}
-                                ${langBadges}
-                            </div>
+                            ${badgesHeaderHTML}
 
                             <img src="${img}" alt="${movie.name}" loading="lazy" decoding="async" class="single-feature-img" onerror="if(window.APhimCore && window.APhimCore.handleImgError) window.APhimCore.handleImgError(this); else this.src='/images/no-poster.jpg';" />
 
@@ -5264,18 +5352,13 @@ function toggleFaqCard(btnEl) {
         function createNormalCardHTML(movie) {
             const watchUrl = window.APhimCore ? window.APhimCore.getMovieDetailUrl(movie.slug) : ('movie-detail.html?slug=' + encodeURIComponent(movie.slug));
             const img = getImgUrl(movie.thumb_url || movie.poster_url, true);
-            const epText = movie.episode_current || 'Full';
-            const epBadgeHTML = getEpBadgeHTML(epText);
-            const langBadges = formatLangBadges(movie.lang || 'Vietsub');
+            const badgesHeaderHTML = renderCardBadgesHeader(movie);
 
             return `
                 <div class="normal-card-item">
                     <a href="${watchUrl}" onclick="try{sessionStorage.setItem('aphim_last_viewed_slug','${movie.slug}')}catch(e){}" title="${movie.name}" class="block" style="text-decoration:none;">
                         <div class="landscape-poster-wrap">
-                            <div class="card-top-badges">
-                                ${epBadgeHTML}
-                                ${langBadges}
-                            </div>
+                            ${badgesHeaderHTML}
 
                             <img src="${img}" alt="${movie.name}" loading="lazy" decoding="async" onerror="if(window.APhimCore && window.APhimCore.handleImgError) window.APhimCore.handleImgError(this); else this.src='/images/no-poster.jpg';" />
 
@@ -5367,51 +5450,19 @@ function toggleFaqCard(btnEl) {
             const rank = index + 1;
             const isFirst = (index === 0);
 
-            const lang = (movie.lang || 'Vietsub').toLowerCase();
-            const epText = (movie.episode_current || movie.episode || 'Full').trim();
-            const isFull = epText.toLowerCase().includes('full') || epText.toLowerCase().includes('hoàn tất') || epText.toLowerCase().includes('hoan tat');
-
-            let badgeLang = '';
-            if (isFull) {
-                badgeLang = `<span class="badge-ep-yellow">${epText || 'Full'}</span>`;
-            } else {
-                badgeLang = `<span class="badge-ep-orange">${epText.length > 8 ? epText.slice(0, 8) : (epText || 'Tập 1')}</span>`;
-            }
-
-            let badgeSub = '';
-            if (lang.includes('thuyết minh') || lang.includes('thuyet minh') || lang.includes('t.minh')) {
-                badgeSub = `<span class="badge-sub-dark">T.Minh</span>`;
-            } else if (lang.includes('lồng tiếng') || lang.includes('long tieng') || lang.includes('l.tiếng')) {
-                badgeSub = `<span class="badge-sub-dark">L.Tiếng</span>`;
-            } else {
-                badgeSub = `<span class="badge-sub-dark">Vietsub</span>`;
-            }
-
-            // Star Rating Calculation
             let starVal = movie.starRating;
             if (!starVal) {
                 const base = 9.8 - (index * 0.12);
                 starVal = base.toFixed(1);
             }
 
-            const starBadge = `
-                <span class="badge-star-score" style="background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(6px); border: 1px solid rgba(245, 158, 11, 0.45); color: #f59e0b; padding: 1.5px 5.5px; border-radius: 4px; font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; gap: 2.5px; letter-spacing: 0.2px; line-height: 1.2;">
-                    <svg style="width: 10px; height: 10px; fill: #f59e0b;" viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-                    <span>${starVal}</span>
-                </span>
-            `;
-
+            const badgesHeaderHTML = renderCardBadgesHeader(movie, { rank, starRating: starVal });
             const enTitle = movie.origin_name || movie.name || '';
 
             return `
                 <a href="${watchUrl}" onclick="try{sessionStorage.setItem('aphim_last_viewed_slug','${movie.slug}')}catch(e){}" title="${movie.name}" class="top10-card normal-card-item ${isFirst ? 'top10-card-first' : ''}">
                     <div class="landscape-poster-wrap">
-                        <div class="card-top-badges">
-                            <span class="top10-rank-badge">#${rank}</span>
-                            ${starBadge}
-                            ${badgeLang}
-                            ${badgeSub}
-                        </div>
+                        ${badgesHeaderHTML}
                         <img src="${img}" alt="${movie.name}" loading="lazy" decoding="async" onerror="if(window.APhimCore && window.APhimCore.handleImgError) window.APhimCore.handleImgError(this); else this.src='/images/no-poster.jpg';" />
                         <div class="card-bottom-overlay">
                             <div class="card-title-vi" title="${movie.name}">${movie.name}</div>

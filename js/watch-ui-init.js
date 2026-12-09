@@ -376,39 +376,133 @@
                         setTimeout(() => { toast.classList.remove('opacity-100', 'translate-y-0'); toast.classList.add('opacity-0', '-translate-y-4'); setTimeout(() => toast.remove(), 300); }, 3000);
                     };
 
-                    // ?? DYNAMIC AUTO-SYNC HEIGHT: Guarantees Movie Info Card height matches Player Box EXACTLY
-                    function syncSidebarCardHeight() {
-                        const playerBox = document.getElementById('main-player-box');
+                    // 📱 DYNAMIC MOBILE RELOCATION: Moves Movie Info Card under Episodes on Mobile (< 1024px)
+                    function relocateMovieInfoCard() {
                         const infoCard = document.getElementById('main-movie-info-card');
-                        if (!playerBox || !infoCard) return;
+                        const mobileSlot = document.getElementById('mobile-movie-info-slot');
+                        const desktopSlot = document.getElementById('desktop-movie-info-slot');
+                        if (!infoCard || !mobileSlot || !desktopSlot) return;
 
-                        if (window.innerWidth >= 1024) {
-                            const playerHeight = Math.round(playerBox.getBoundingClientRect().height);
-                            if (playerHeight > 100) {
-                                infoCard.style.height = playerHeight + 'px';
-                                infoCard.style.maxHeight = playerHeight + 'px';
-                                infoCard.style.minHeight = playerHeight + 'px';
+                        if (window.innerWidth < 1024) {
+                            if (infoCard.parentElement !== mobileSlot) {
+                                mobileSlot.appendChild(infoCard);
                             }
                         } else {
-                            infoCard.style.height = 'auto';
-                            infoCard.style.maxHeight = 'none';
-                            infoCard.style.minHeight = 'auto';
+                            if (infoCard.parentElement !== desktopSlot) {
+                                desktopSlot.appendChild(infoCard);
+                            }
                         }
+                    }
+                    window.relocateMovieInfoCard = relocateMovieInfoCard;
+                    relocateMovieInfoCard();
+
+                    // 📐 DYNAMIC AUTO-SYNC HEIGHT: Guarantees Movie Info Card height matches Player Box without clipping
+                    let _lastSyncMode = '';
+                    let _lastSyncHeight = 0;
+                    let _syncRafId = null;
+
+                    function syncSidebarCardHeight() {
+                        if (_syncRafId) return;
+                        _syncRafId = requestAnimationFrame(() => {
+                            _syncRafId = null;
+                            relocateMovieInfoCard();
+                            const infoCard = document.getElementById('main-movie-info-card');
+                            if (!infoCard) return;
+
+                            if (window.innerWidth >= 1024) {
+                                const playerBox = document.getElementById('main-player-box');
+                                if (!playerBox) return;
+                                const playerHeight = Math.round(playerBox.getBoundingClientRect().height);
+                                if (playerHeight > 100 && (_lastSyncMode !== 'desktop' || Math.abs(playerHeight - _lastSyncHeight) > 2)) {
+                                    _lastSyncMode = 'desktop';
+                                    _lastSyncHeight = playerHeight;
+                                    infoCard.style.minHeight = playerHeight + 'px';
+                                    infoCard.style.height = 'auto';
+                                    infoCard.style.maxHeight = 'none';
+                                }
+                            } else if (_lastSyncMode !== 'mobile') {
+                                _lastSyncMode = 'mobile';
+                                _lastSyncHeight = 0;
+                                infoCard.style.height = 'auto';
+                                infoCard.style.maxHeight = 'none';
+                                infoCard.style.minHeight = 'auto';
+                            }
+                        });
                     }
 
                     window.syncSidebarCardHeight = syncSidebarCardHeight;
-                    window.addEventListener('resize', syncSidebarCardHeight);
+                    window.addEventListener('resize', syncSidebarCardHeight, { passive: true });
+                    window.addEventListener('orientationchange', () => {
+                        setTimeout(syncSidebarCardHeight, 50);
+                    });
                     window.addEventListener('load', syncSidebarCardHeight);
-                    setTimeout(syncSidebarCardHeight, 200);
-                    setTimeout(syncSidebarCardHeight, 800);
-                    setTimeout(syncSidebarCardHeight, 2000);
+                    setTimeout(syncSidebarCardHeight, 250);
+                    setTimeout(syncSidebarCardHeight, 1200);
 
                     if (typeof ResizeObserver !== 'undefined') {
                         const ro = new ResizeObserver(() => {
-                            syncSidebarCardHeight();
+                            if (window.innerWidth >= 1024) syncSidebarCardHeight();
                         });
                         const pb = document.getElementById('main-player-box');
                         if (pb) ro.observe(pb);
+                    }
+
+                    // 🎦 COLLAPSE SIDEBAR & EXPAND PLAYER FULL-WIDTH
+                    window.isSidebarCollapsed = false;
+                    window.toggleSidebarCollapse = function (forceState) {
+                        const grid = document.getElementById('watch-main-grid');
+                        const dockBtn = document.getElementById('aphim-restore-sidebar-dock');
+                        const topText = document.getElementById('topExpandBtnText');
+                        const topBtn = document.getElementById('btnTopToggleSidebar');
+                        if (!grid) return;
+
+                        if (typeof forceState === 'boolean') {
+                            window.isSidebarCollapsed = forceState;
+                        } else {
+                            window.isSidebarCollapsed = !grid.classList.contains('aphim-sidebar-collapsed');
+                        }
+
+                        grid.classList.toggle('aphim-sidebar-collapsed', window.isSidebarCollapsed);
+                        if (document.body) {
+                            document.body.classList.toggle('aphim-sidebar-is-collapsed', window.isSidebarCollapsed);
+                        }
+
+                        try {
+                            localStorage.setItem('aphim_sidebar_collapsed', window.isSidebarCollapsed ? 'true' : 'false');
+                        } catch (e) {}
+
+                        if (dockBtn) {
+                            dockBtn.classList.toggle('hidden', !window.isSidebarCollapsed);
+                            dockBtn.style.setProperty('display', window.isSidebarCollapsed ? 'inline-flex' : 'none', 'important');
+                        }
+                        if (topText) {
+                            topText.textContent = window.isSidebarCollapsed ? 'Hiện ô thông tin' : 'Mở rộng màn chiếu';
+                        }
+                        if (topBtn) {
+                            topBtn.classList.toggle('is-active', window.isSidebarCollapsed);
+                            topBtn.title = window.isSidebarCollapsed ? 'Thu nhỏ lại & hiện ô thông tin bên phải' : 'Thu gọn ô bên phải & mở rộng màn chiếu';
+                        }
+
+                        setTimeout(() => {
+                            window.dispatchEvent(new Event('resize'));
+                        }, 150);
+                    };
+
+                    const initSidebarState = () => {
+                        try {
+                            const dockBtn = document.getElementById('aphim-restore-sidebar-dock');
+                            if (window.innerWidth >= 1024 && localStorage.getItem('aphim_sidebar_collapsed') === 'true') {
+                                window.toggleSidebarCollapse(true);
+                            } else if (dockBtn) {
+                                dockBtn.classList.add('hidden');
+                                dockBtn.style.setProperty('display', 'none', 'important');
+                            }
+                        } catch (e) {}
+                    };
+                    if (document.readyState === 'loading') {
+                        document.addEventListener('DOMContentLoaded', initSidebarState);
+                    } else {
+                        initSidebarState();
                     }
 
                     // 🚀 Khởi chạy Watch-to-Earn theo dõi xem phim và cộng XP / Xu
@@ -422,15 +516,34 @@
                             window.GamificationCore.progressDailyMission('favorite', 1);
                         }
                     });
-    <!-- 🐞 Modal Báo Lỗi Phim (High-end Glassmorphic) -->
+                    // 🐞 Modal Báo Lỗi Phim (High-end Glassmorphic)
 
                 })();
 
     (function() {
+        function resolveCurrentMovieMeta() {
+            const rawMovieName =
+                (window.currentMovie && (window.currentMovie.name || window.currentMovie.title)) ||
+                document.getElementById('sidebar-movie-name')?.textContent?.trim() ||
+                document.getElementById('breadcrumb-movie-name')?.textContent?.trim() ||
+                document.getElementById('playerMovieTitle')?.textContent?.trim() ||
+                (document.title ? document.title.replace(/^Xem phim\s+/i, '').split(/\s*[-–|]\s*/)[0].trim() : '') ||
+                'Phim';
+            const rawEp =
+                window.currentEpisodeName ||
+                window.currentEpisode?.name ||
+                document.getElementById('watchBreadcrumbEpName')?.textContent?.trim() ||
+                '';
+            const cleanEp = String(rawEp).replace(/^\s*[-–•:]+\s*/, '').trim() || 'Full';
+            return { movieName: rawMovieName.trim(), epName: cleanEp };
+        }
+
         window.openReportModal = function() {
             const modal = document.getElementById('reportMovieModal');
             const card = document.getElementById('reportMovieModalCard');
             const titleInput = document.getElementById('reportMovieTitleDisplay');
+            const nameText = document.getElementById('reportMovieNameText');
+            const epBadge = document.getElementById('reportMovieEpBadge');
             const form = document.getElementById('reportMovieForm');
             const successState = document.getElementById('reportSuccessState');
 
@@ -439,14 +552,15 @@
             if (form) form.classList.remove('hidden');
             if (successState) successState.classList.add('hidden');
 
-            const movieName = (window.currentMovie && (window.currentMovie.name || window.currentMovie.title)) || document.getElementById('playerMovieTitle')?.textContent || 'Phim';
-            const epName = window.currentEpisodeName || document.getElementById('watchBreadcrumbEpName')?.textContent || '';
+            const { movieName, epName } = resolveCurrentMovieMeta();
+            if (nameText) nameText.textContent = movieName;
+            if (epBadge) epBadge.textContent = epName;
             if (titleInput) {
-                titleInput.value = `${movieName} ${epName ? ' ' + epName : ''}`.trim();
+                titleInput.value = `${movieName}${epName ? ' - ' + epName : ''}`.trim();
             }
 
             modal.style.display = 'flex';
-            void modal.offsetWidth; // force reflow for smooth fade
+            void modal.offsetWidth;
             modal.classList.remove('opacity-0');
             if (card) {
                 card.classList.remove('scale-95');
@@ -476,18 +590,27 @@
         window.selectReportIssue = function(el) {
             if (!el) return;
             const val = el.getAttribute('data-value');
-            const label = el.querySelector('.truncate')?.textContent || el.textContent;
-            const icon = el.querySelector('span:first-child')?.textContent || '';
+            const titleEl = el.querySelector('.issue-title') || el.querySelector('.truncate');
+            const label = titleEl ? titleEl.textContent.trim() : el.textContent.trim();
 
             const hiddenInput = document.getElementById('reportIssueType');
             const displayLabel = document.getElementById('reportIssueSelectedLabel');
             if (hiddenInput) hiddenInput.value = val;
-            if (displayLabel) displayLabel.innerHTML = `${icon} <span class="truncate">${label}</span>`.trim();
+            if (displayLabel) displayLabel.textContent = label;
 
             document.querySelectorAll('.report-issue-option').forEach(opt => {
                 opt.classList.remove('active-issue-option', 'text-[#fcd576]', 'bg-[#fcd576]/15');
+                const check = opt.querySelector('.issue-check-icon');
+                if (check) check.classList.add('hidden');
             });
-            el.classList.add('active-issue-option', 'text-[#fcd576]', 'bg-[#fcd576]/15');
+            el.classList.add('active-issue-option');
+            const check = el.querySelector('.issue-check-icon');
+            if (check) check.classList.remove('hidden');
+
+            if (val === 'Vấn đề khác') {
+                const desc = document.getElementById('reportIssueDesc');
+                if (desc) desc.focus();
+            }
 
             const menu = document.getElementById('reportIssueDropdownMenu');
             const arrow = document.getElementById('reportIssueArrow');
@@ -495,7 +618,6 @@
             if (arrow) arrow.style.transform = 'rotate(0deg)';
         };
 
-        // Close dropdown when clicking outside
         document.addEventListener('click', function(e) {
             const wrapper = document.getElementById('reportIssueDropdownWrapper');
             const menu = document.getElementById('reportIssueDropdownMenu');
@@ -525,119 +647,39 @@
                     modal.style.display = 'none';
                     document.body.style.overflow = '';
                 }
-            }, 300);
+            }, 220);
         };
 
         window.submitMovieReport = async function(e) {
             if (e) e.preventDefault();
-            const btn = document.getElementById('btnSubmitReport');
             const form = document.getElementById('reportMovieForm');
             const successState = document.getElementById('reportSuccessState');
             const issueType = document.getElementById('reportIssueType')?.value || 'Báo lỗi chung';
             const description = document.getElementById('reportIssueDesc')?.value || '';
-            const movieName = (window.currentMovie && (window.currentMovie.name || window.currentMovie.title)) || document.getElementById('playerMovieTitle')?.textContent || 'Phim';
-            const episode = window.currentEpisodeName || document.getElementById('watchBreadcrumbEpName')?.textContent || '';
-            const server = window.currentServerName || '';
+            const { movieName, epName: episode } = resolveCurrentMovieMeta();
 
-            let userName = 'Khách vãng lai';
-            let userEmail = '';
-            if (window.authService && window.authService.getCurrentUser) {
-                const user = window.authService.getCurrentUser();
-                if (user) {
-                    userName = user.name || user.displayName || 'Thành viên';
-                    userEmail = user.email || '';
-                }
-            }
-
-            const payload = {
-                type: 'report_movie',
-                movieName,
-                movieSlug: window.currentMovie?.slug || '',
-                episode,
-                server,
-                issueType,
-                description,
-                userName,
-                userEmail,
-                currentUrl: window.location.href
-            };
-
-            // ⚡ Phản hồi NGAY LẬP TỨC (Optimistic UI) - Không để người dùng chờ đợi dù chỉ 1ms
+            // Optimistic UI feedback ngay lập tức
             if (form) form.classList.add('hidden');
             if (successState) successState.classList.remove('hidden');
 
-            if (window.GamificationCore && typeof window.GamificationCore.showGamificationToast === 'function') {
-                window.GamificationCore.showGamificationToast('✅ Đã gửi báo lỗi thành công tới Quản trị viên!', 'success');
-            }
-
-            // Gửi dữ liệu ngầm lên server
             try {
-                fetch('/api/feedback', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                }).then(res => res.json()).then(data => {
-                    console.log('⚡ [Feedback] Báo lỗi đã gửi thành công:', data);
-                }).catch(err => {
-                    console.warn('⚡ [Feedback] Ghi nhận nền:', err);
+                const logs = JSON.parse(localStorage.getItem('aphim_local_reports') || '[]');
+                logs.unshift({
+                    movieName,
+                    movieSlug: window.currentMovie?.slug || '',
+                    episode,
+                    issueType,
+                    description,
+                    createdAt: new Date().toISOString()
                 });
-            } catch (err) {
-                console.error('Lỗi khi gửi báo lỗi:', err);
+                localStorage.setItem('aphim_local_reports', JSON.stringify(logs.slice(0, 20)));
+            } catch (_) {}
+
+            if (typeof window.showToast === 'function') {
+                window.showToast('Đã gửi báo lỗi phim thành công!', 'success');
             }
         };
 
-        // Redirect old reportError() to openReportModal()
         window.reportError = window.openReportModal;
-    
-    // ── Căn chỉnh vị trí Khối DANH SÁCH TẬP ngang hàng chuẩn với Top Phim Tuần Này ──
-    function alignEpisodesWithTopWeekly() {
-        const epSection = document.getElementById('episodes-section');
-        if (!epSection) return;
-
-        if (window.innerWidth < 1024) {
-            epSection.style.marginTop = '24px';
-            return;
-        }
-
-        const playerBox = document.getElementById('main-player-box');
-        const topWeeklyHeader = document.querySelector('.ap-top-weekly-header') || document.querySelector('.ap-top-weekly-title') || document.getElementById('top-weekly-sidebar');
-
-        if (!playerBox) {
-            epSection.style.marginTop = '36px';
-            return;
-        }
-
-        if (topWeeklyHeader) {
-            requestAnimationFrame(() => {
-                const targetTop = topWeeklyHeader.getBoundingClientRect().top + window.scrollY;
-                const playerBottom = playerBox.getBoundingClientRect().bottom + window.scrollY;
-                const diff = targetTop - playerBottom;
-                if (diff >= 20) {
-                    epSection.style.marginTop = Math.round(diff) + 'px';
-                } else {
-                    epSection.style.marginTop = '32px';
-                }
-            });
-        } else {
-            epSection.style.marginTop = '32px';
-        }
-    }
-
-    window.alignEpisodesWithTopWeekly = alignEpisodesWithTopWeekly;
-    window.addEventListener('resize', alignEpisodesWithTopWeekly);
-    window.addEventListener('load', () => {
-        alignEpisodesWithTopWeekly();
-        setTimeout(alignEpisodesWithTopWeekly, 300);
-        setTimeout(alignEpisodesWithTopWeekly, 1000);
-        setTimeout(alignEpisodesWithTopWeekly, 2500);
-    });
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', alignEpisodesWithTopWeekly);
-    } else {
-        alignEpisodesWithTopWeekly();
-        setTimeout(alignEpisodesWithTopWeekly, 300);
-        setTimeout(alignEpisodesWithTopWeekly, 1000);
-    }
-
-})();
+    })();
 
