@@ -86,8 +86,8 @@
                     label: '78w — Nhà Cái Uy Tín Châu Á'
                 },
                 {
-                    img: '/quangcao/f8/300x300.webp',
-                    fallbackImg: '/quangcao/f8/300x300.gif?v=3',
+                    img: '/quangcao/f8/300x300.webp?v=20261210',
+                    fallbackImg: '/quangcao/f8/300x300.gif?v=20261210',
                     url: 'https://bit.ly/BOOKING1A119-aphim-taydau',
                     label: 'F8 — Hoàn Trả Không Giới Hạn'
                 },
@@ -131,8 +131,8 @@
                     label: '78w — Nạp Rút Cực Nhanh'
                 },
                 {
-                    img: '/quangcao/f8/728x90.webp',
-                    fallbackImg: '/quangcao/f8/728x90.gif',
+                    img: '/quangcao/f8/728x90.webp?v=20261210',
+                    fallbackImg: '/quangcao/f8/728x90.gif?v=20261210',
                     url: 'https://bit.ly/BOOKING1A119-aphim-taydau',
                     label: 'F8 — Tặng 100% Nạp Đầu'
                 }
@@ -173,8 +173,8 @@
                     label: '78w — Uy Tín Hàng Đầu'
                 },
                 {
-                    img: '/quangcao/f8/728x90.webp',
-                    fallbackImg: '/quangcao/f8/728x90.gif',
+                    img: '/quangcao/f8/728x90.webp?v=20261210',
+                    fallbackImg: '/quangcao/f8/728x90.gif?v=20261210',
                     url: 'https://bit.ly/BOOKING1A119-aphim-taydau',
                     label: 'F8 — Khuyến Mãi Siêu Khủng'
                 }
