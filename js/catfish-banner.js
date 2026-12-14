@@ -80,8 +80,8 @@
             excludePaths: ['/admin'],
             banners: [
                 {
-                    img: '/quangcao/78w/banner_gif_78win_2307_B.webp',
-                    fallbackImg: '/quangcao/78w/banner_gif_78win_2307_B.gif',
+                    img: '/quangcao/78w/300x300.webp?v=20261214',
+                    fallbackImg: '/quangcao/78w/300x300.gif?v=20261214',
                     url: 'https://bit.ly/78win106',
                     label: '78w — Nhà Cái Uy Tín Châu Á'
                 },
@@ -125,8 +125,8 @@
                     label: 'SC88 — Cược Đỉnh Thắng Lớn'
                 },
                 {
-                    img: '/quangcao/78w/728x90.webp',
-                    fallbackImg: '/quangcao/78w/728x90.gif',
+                    img: '/quangcao/78w/728x90.webp?v=20261214',
+                    fallbackImg: '/quangcao/78w/728x90.gif?v=20261214',
                     url: 'https://bit.ly/78win106',
                     label: '78w — Nạp Rút Cực Nhanh'
                 },
@@ -167,8 +167,8 @@
                     label: 'SC88 — Thể Thao & Casino'
                 },
                 {
-                    img: '/quangcao/78w/728x90.webp',
-                    fallbackImg: '/quangcao/78w/728x90.gif',
+                    img: '/quangcao/78w/728x90.webp?v=20261214',
+                    fallbackImg: '/quangcao/78w/728x90.gif?v=20261214',
                     url: 'https://bit.ly/78win106',
                     label: '78w — Uy Tín Hàng Đầu'
                 },
