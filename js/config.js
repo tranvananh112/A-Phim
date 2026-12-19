@@ -79,76 +79,84 @@ const API_CONFIG = {
     },
     HERO_THUMBNAILS: [
         {
-                "movieSlug": "cong-su-hoan-hao-phan-2",
-                "name": "Cộng Sự Hoàn Hảo (Phần 2)",
-                "originName": "Good Partner (Season 2)",
-                "thumbUrl": "https://image.tmdb.org/t/p/original/vQiOE0Ig0sL1uvLiPLfo2aG6vRL.jpg",
-                "posterUrl": "https://phimimg.com/uploads/movies/20261121/cong-su-hoan-hao-phan-2-poster.webp",
-                "year": "2026"
+            "movieSlug": "avengers-ngay-tan-the",
+            "name": "Avengers: Ngày Tận Thế",
+            "originName": "Avengers: Doomsday",
+            "thumbUrl": "https://image.tmdb.org/t/p/original/tXNt66khUBZcusc22INKCeGRr4l.jpg",
+            "posterUrl": "https://image-fworker.momocdn.net/momo-external/c2653c30ed7a51c3374521fac5667c595be21abb1e8327cbdcb569d6c22de344",
+            "year": "2026"
         },
         {
-                "movieSlug": "trai-giam-hanh-phuc",
-                "name": "Trại Giam Hạnh Phúc",
-                "originName": "Trại Giam Hạnh Phúc",
-                "thumbUrl": "https://image.tmdb.org/t/p/original/j9zPNBRahc9Iis73hyOuygg9U6v.jpg",
-                "posterUrl": "https://image-fworker.momocdn.net/momo-external/379a536eda2fe4619921b89cfe9dc1daa45d0cee66da4581c958592b58091f7b",
-                "year": "2026"
+            "movieSlug": "cong-anh-ma-chay",
+            "name": "Cõng Anh Mà Chạy",
+            "originName": "Lovely Runner",
+            "thumbUrl": "https://image.tmdb.org/t/p/original/gh3DcCkB2TFdrWvOcwWmk6TFrpA.jpg",
+            "posterUrl": "https://phimimg.com/upload/vod/20260509-1/ca355fb74afa0dbfa2717e91fd7be5c4.jpg",
+            "year": "2024"
         },
         {
-                "movieSlug": "new-group",
-                "name": "NEW GROUP",
-                "originName": "New Group",
-                "thumbUrl": "https://image.tmdb.org/t/p/original/MFtG8fq30J7rh1OXbdFOpD4ah9.jpg",
-                "posterUrl": "https://phimimg.com/uploads/movies/20261205/new-group-poster-2.webp",
-                "year": "2026"
+            "movieSlug": "tantara",
+            "name": "Tantara: Chậm Mà Mãnh Liệt",
+            "originName": "Tantara",
+            "thumbUrl": "https://image.tmdb.org/t/p/original/x4C4gKZ442X0uODUSPR3SxCDRLy.jpg",
+            "posterUrl": "https://phimimg.com/uploads/movies/20261212/tantara-poster-2.webp",
+            "year": "2026"
         },
         {
-                "movieSlug": "godzilla-tru-khong",
-                "name": "Godzilla Trừ Không",
-                "originName": "Godzilla Minus 0",
-                "thumbUrl": "https://image.tmdb.org/t/p/original/81Ic9ESXRrTsgIULWlu3tHWRPA4.jpg",
-                "posterUrl": "https://cinema.momocdn.net/img/2404819473541948-godzzzzz.jpg",
-                "year": "2026"
+            "movieSlug": "me-min",
+            "name": "Mẹ Mìn",
+            "originName": "Mẹ Mìn",
+            "thumbUrl": "https://image-fworker.momocdn.net/momo-external/3338305f3dab112b763ac3712e6c0b11279c3ac674e4a0bbdcfacb3952481ee9",
+            "posterUrl": "https://cinema.momocdn.net/img/9326682372995574-me_min_02-12_1200x1600.png",
+            "year": "2026"
         },
         {
-                "movieSlug": "yeu-mot-ke-ngoc",
-                "name": "Yêu Một Kẻ Ngốc",
-                "originName": "Fool in Love",
-                "thumbUrl": "https://image.tmdb.org/t/p/original/og09XyCKi1XKPgcD9OfSrObIbxW.jpg",
-                "posterUrl": "https://phimimg.com/uploads/movies/20261010/yeu-mot-ke-ngoc-poster.webp",
-                "year": "2026"
+            "movieSlug": "cong-su-hoan-hao-phan-2",
+            "name": "Cộng Sự Hoàn Hảo (Phần 2)",
+            "originName": "Good Partner (Season 2)",
+            "thumbUrl": "https://image.tmdb.org/t/p/original/vQiOE0Ig0sL1uvLiPLfo2aG6vRL.jpg",
+            "posterUrl": "https://phimimg.com/uploads/movies/20261121/cong-su-hoan-hao-phan-2-poster.webp",
+            "year": "2026"
         },
         {
-                "movieSlug": "hoang-hau-tai-hon",
-                "name": "Hoàng Hậu Tái Hôn",
-                "originName": "The Remarried Empress",
-                "thumbUrl": "https://image.tmdb.org/t/p/original/fNcpHmuZLKoyhNMBEzdqzX8iIvg.jpg",
-                "posterUrl": "https://phimimg.com/uploads/movies/20261105/hoang-hau-tai-hon-poster.webp",
-                "year": "2026"
+            "movieSlug": "trai-giam-hanh-phuc",
+            "name": "Trại Giam Hạnh Phúc",
+            "originName": "Trại Giam Hạnh Phúc",
+            "thumbUrl": "https://image.tmdb.org/t/p/original/j9zPNBRahc9Iis73hyOuygg9U6v.jpg",
+            "posterUrl": "https://image-fworker.momocdn.net/momo-external/379a536eda2fe4619921b89cfe9dc1daa45d0cee66da4581c958592b58091f7b",
+            "year": "2026"
         },
         {
-                "movieSlug": "tinh-yeu-trong-vo-boc-tinh-yeu-nguy-trang",
-                "name": "Tình Yêu Trong Vỏ Bọc / Tình Yêu Ngụy Trang",
-                "originName": "Love in Disguise",
-                "thumbUrl": "https://image.tmdb.org/t/p/original/32g5MD6eHPAZ5NAgkNAURb4eupm.jpg",
-                "posterUrl": "https://phimimg.com/uploads/movies/20261020/tinh-yeu-trong-vo-boc-tinh-yeu-nguy-trang-poster.webp",
-                "year": "2026"
+            "movieSlug": "yeu-mot-ke-ngoc",
+            "name": "Yêu Một Kẻ Ngốc",
+            "originName": "Fool in Love",
+            "thumbUrl": "https://image.tmdb.org/t/p/original/og09XyCKi1XKPgcD9OfSrObIbxW.jpg",
+            "posterUrl": "https://phimimg.com/uploads/movies/20261010/yeu-mot-ke-ngoc-poster.webp",
+            "year": "2026"
         },
         {
-                "movieSlug": "bac-si-x",
-                "name": "Bác Sĩ X",
-                "originName": "Doctor X: Mafia in White",
-                "thumbUrl": "https://image.tmdb.org/t/p/original/f0JkNBCO5WuCI63F0iM0Xs32k9C.jpg",
-                "posterUrl": "https://phimimg.com/uploads/movies/20261010/bac-si-x-poster.webp",
-                "year": "2026"
+            "movieSlug": "hoang-hau-tai-hon",
+            "name": "Hoàng Hậu Tái Hôn",
+            "originName": "The Remarried Empress",
+            "thumbUrl": "https://image.tmdb.org/t/p/original/fNcpHmuZLKoyhNMBEzdqzX8iIvg.jpg",
+            "posterUrl": "https://phimimg.com/uploads/movies/20261105/hoang-hau-tai-hon-poster.webp",
+            "year": "2026"
         },
         {
-                "movieSlug": "100-ngay-lua-doi",
-                "name": "100 Ngày Lừa Dối",
-                "originName": "100 Days Of Deception",
-                "thumbUrl": "https://image.tmdb.org/t/p/original/3SvKCITqMtjgPIhFBjRc4yTAc4H.jpg",
-                "posterUrl": "https://phimimg.com/uploads/movies/20261011/100-ngay-lua-doi-poster.webp",
-                "year": "2026"
+            "movieSlug": "bac-si-x",
+            "name": "Bác Sĩ X",
+            "originName": "Doctor X: Mafia in White",
+            "thumbUrl": "https://image.tmdb.org/t/p/original/f0JkNBCO5WuCI63F0iM0Xs32k9C.jpg",
+            "posterUrl": "https://phimimg.com/uploads/movies/20261010/bac-si-x-poster.webp",
+            "year": "2026"
+        },
+        {
+            "movieSlug": "100-ngay-lua-doi",
+            "name": "100 Ngày Lừa Dối",
+            "originName": "100 Days Of Deception",
+            "thumbUrl": "https://image.tmdb.org/t/p/original/3SvKCITqMtjgPIhFBjRc4yTAc4H.jpg",
+            "posterUrl": "https://phimimg.com/uploads/movies/20261011/100-ngay-lua-doi-poster.webp",
+            "year": "2026"
         }
     ]
 };

@@ -19,7 +19,8 @@
     var HI88_IMG_1090_FB   = '/quangcao/hi88/R-Hi88--giff-SN-bk-1090x66.gif';
     var HI88_IMG_1090_2    = '/quangcao/hi88/B-1090-66-hi88sn-3nd.webp';
     var HI88_IMG_1090_2_FB = '/quangcao/hi88/B-1090-66-hi88sn-3nd.gif';
-    var HI88_IMG_SQ        = '/quangcao/hi88/R-Hi88-giff--SN-bk-500x500.webp';
+    var HI88_IMG_SQ        = '/quangcao/hi88/y-gif-500x500-noel.webp?v=20261219';
+    var HI88_IMG_SQ_FB     = '/quangcao/hi88/y-gif-500x500-noel.gif?v=20261219';
     var QQ88_IMG_WIDE      = '/quangcao/q88/E-QQ88-728x90.webp';
     var QQ88_IMG_1090      = '/quangcao/q88/E-QQ88-1090x66.webp';
     var QQ88_IMG_1090_FB   = '/quangcao/q88/E-QQ88-1090x66.gif';
@@ -99,6 +100,7 @@
                 },
                 {
                     img: HI88_IMG_SQ,
+                    fallbackImg: HI88_IMG_SQ_FB,
                     url: HI88_URL,
                     booking: 'book1421',
                     label: 'HI88 — Nhà Cái Uy Tín Hàng Đầu'
