@@ -24,7 +24,8 @@
     var QQ88_IMG_WIDE      = '/quangcao/q88/E-QQ88-728x90.webp';
     var QQ88_IMG_1090      = '/quangcao/q88/E-QQ88-1090x66.webp';
     var QQ88_IMG_1090_FB   = '/quangcao/q88/E-QQ88-1090x66.gif';
-    var QQ88_IMG_SQ        = '/quangcao/q88/E-QQ88-500x500.webp';
+    var QQ88_IMG_SQ        = '/quangcao/q88/gif-R-500x500-qq88-noel.webp?v=20261219b';
+    var QQ88_IMG_SQ_FB     = '/quangcao/q88/gif-R-500x500-qq88-noel.gif?v=20261219b';
 
     /* ─────────────────────────────────────────────────────────
        CONFIG (WebP động tối ưu kèm fallback GIF tự động)
@@ -107,6 +108,7 @@
                 },
                 {
                     img: QQ88_IMG_SQ,
+                    fallbackImg: QQ88_IMG_SQ_FB,
                     url: QQ88_URL,
                     booking: 'booking473',
                     label: 'QQ88 — Giải Trí Đỉnh Cao'
