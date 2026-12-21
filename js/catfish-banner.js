@@ -1,12 +1,12 @@
 /**
- * APhim — Ad Management System: Catfish Bottom, Top Bar, Popup 5 Ô, Under Video
- * Version: 8.0 | 2026-12-08
+ * APhim — Ad Management System: Catfish Bottom, Top Bar, Popup 2 Ô, Under Video
+ * Version: 8.1 | 2026-12-21
  *
- * Đối tác HI88 (book1421) & QQ88 (booking473) gắn thêm cạnh đối tác hiện có:
- * 1. Top Bar: Hàng 1 gồm 3 cũ (SC88, 78w, F8) + Hàng 2 bên dưới gồm 2 banner dài 1090x66 (1 HI88 + 1 QQ88)
- * 2. Catfish Bottom: Hàng 1 gồm 2 banner dài 1090x66 (1 HI88 + 1 QQ88) + Hàng 2 gồm 3 cũ (VSBet, ColaTV, ColaScore)
- * 3. Popup: 3 cũ (78w, F8, SC88) + 2 mới (1 HI88 + 1 QQ88) — Desktop 5 ngang, Mobile 3 trên + 2 dưới bằng nhau bo sát
- * 4. Under Video (watch.html & movie-detail.html): 3 cũ (SC88, 78w, F8) + 2 mới (1 HI88 + 1 QQ88)
+ * Đã gỡ toàn bộ banner SC88, F8BET, 78WIN — chỉ giữ HI88 (book1421), QQ88 (booking473) & cụm Catfish đáy (VSBet, ColaTV, ColaScore):
+ * 1. Top Bar: 2 banner dài 1090x66 (1 HI88 + 1 QQ88)
+ * 2. Catfish Bottom: Hàng 1 gồm 2 banner dài 1090x66 (1 HI88 + 1 QQ88) + Hàng 2 gồm 3 banner (VSBet, ColaTV, ColaScore)
+ * 3. Popup: 2 banner vuông 1:1 (1 HI88 + 1 QQ88) — Desktop & Mobile 2 ô ngang cân đối bo sát
+ * 4. Under Video (watch.html & movie-detail.html): 2 banner ngang (1 HI88 + 1 QQ88)
  */
 
 (function () {
@@ -74,31 +74,13 @@
             ]
         },
 
-        // 2. 5 POPUP: 3 cũ (78w, F8, SC88) + 2 mới (1 HI88 + 1 QQ88 liền kề)
+        // 2. POPUP: 2 banner vuông 1:1 (HI88 + QQ88)
         popup: {
             enabled: true,
             showAfterMs: 120,
-            sessionKey: 'aphim_popup_session_v3',
+            sessionKey: 'aphim_popup_session_v4',
             excludePaths: ['/admin'],
             banners: [
-                {
-                    img: '/quangcao/78w/300x300.webp?v=20261214',
-                    fallbackImg: '/quangcao/78w/300x300.gif?v=20261214',
-                    url: 'https://bit.ly/78win106',
-                    label: '78w — Nhà Cái Uy Tín Châu Á'
-                },
-                {
-                    img: '/quangcao/f8/300x300.webp?v=20261210',
-                    fallbackImg: '/quangcao/f8/300x300.gif?v=20261210',
-                    url: 'https://bit.ly/BOOKING1A119-aphim-taydau',
-                    label: 'F8 — Hoàn Trả Không Giới Hạn'
-                },
-                {
-                    img: '/quangcao/sc88/400x400.webp?v=20261209',
-                    fallbackImg: '/quangcao/sc88/400x400.gif?v=20261209',
-                    url: 'https://bit.ly/SC88sex104a',
-                    label: 'SC88 — Tặng Thưởng Cực Khủng'
-                },
                 {
                     img: HI88_IMG_SQ,
                     fallbackImg: HI88_IMG_SQ_FB,
@@ -116,31 +98,12 @@
             ]
         },
 
-        // 3. TOP BAR: Hàng trên 3 cũ (SC88, 78w, F8) + Hàng dưới 2 banner dài 1090x66 (1 HI88 + 1 QQ88)
+        // 3. TOP BAR: 2 banner dài 1090x66 (1 HI88 + 1 QQ88)
         catfishTop: {
             enabled: true,
-            sessionKey: 'aphim_top_closed_v9',
+            sessionKey: 'aphim_top_closed_v10',
             excludePaths: ['/admin'],
-            banners: [
-                {
-                    img: '/quangcao/sc88/728x90.webp?v=20261209',
-                    fallbackImg: '/quangcao/sc88/728x90.gif?v=20261209',
-                    url: 'https://bit.ly/SC88sex104a',
-                    label: 'SC88 — Cược Đỉnh Thắng Lớn'
-                },
-                {
-                    img: '/quangcao/78w/728x90.webp?v=20261214',
-                    fallbackImg: '/quangcao/78w/728x90.gif?v=20261214',
-                    url: 'https://bit.ly/78win106',
-                    label: '78w — Nạp Rút Cực Nhanh'
-                },
-                {
-                    img: '/quangcao/f8/728x90.webp?v=20261210',
-                    fallbackImg: '/quangcao/f8/728x90.gif?v=20261210',
-                    url: 'https://bit.ly/BOOKING1A119-aphim-taydau',
-                    label: 'F8 — Tặng 100% Nạp Đầu'
-                }
-            ],
+            banners: [],
             extraBanners: [
                 {
                     img: HI88_IMG_1090,
@@ -159,30 +122,11 @@
             ]
         },
 
-        // 4. UNDER VIDEO: 3 cũ (SC88, 78w, F8) + 2 mới (1 HI88 + 1 QQ88)
+        // 4. UNDER VIDEO: 2 banner đối tác (1 HI88 + 1 QQ88)
         underAds: {
             enabled: true,
-            intervalMs: 1400, // Chuyển banner cũ mỗi 1.4s trên mobile
-            banners: [
-                {
-                    img: '/quangcao/sc88/728x90.webp?v=20261209',
-                    fallbackImg: '/quangcao/sc88/728x90.gif?v=20261209',
-                    url: 'https://bit.ly/SC88sex104a',
-                    label: 'SC88 — Thể Thao & Casino'
-                },
-                {
-                    img: '/quangcao/78w/728x90.webp?v=20261214',
-                    fallbackImg: '/quangcao/78w/728x90.gif?v=20261214',
-                    url: 'https://bit.ly/78win106',
-                    label: '78w — Uy Tín Hàng Đầu'
-                },
-                {
-                    img: '/quangcao/f8/728x90.webp?v=20261210',
-                    fallbackImg: '/quangcao/f8/728x90.gif?v=20261210',
-                    url: 'https://bit.ly/BOOKING1A119-aphim-taydau',
-                    label: 'F8 — Khuyến Mãi Siêu Khủng'
-                }
-            ],
+            intervalMs: 1400,
+            banners: [],
             partnerBanners: [
                 {
                     img: HI88_IMG_WIDE,
@@ -405,18 +349,23 @@
 
         var banners = CONFIG.catfishTop.banners || [];
         var extra = CONFIG.catfishTop.extraBanners || [];
+        if (!banners.length && !extra.length) return;
         var bar = document.createElement('div');
         bar.id = 'aphim-catfish-top';
         bar.setAttribute('role', 'complementary');
         bar.setAttribute('aria-label', 'Quảng cáo Top đối tác');
 
-        var itemsHTML = '';
-        for (var i = 0; i < banners.length; i++) {
-            var b = banners[i];
-            itemsHTML +=
-                '<a class="catfish-top-item" href="' + b.url + '"' + bookingAttr(b) + ' target="_blank" rel="noopener nofollow" aria-label="' + b.label + '">' +
-                    renderMedia(b) +
-                '</a>';
+        var topRowHTML = '';
+        if (banners.length) {
+            var itemsHTML = '';
+            for (var i = 0; i < banners.length; i++) {
+                var b = banners[i];
+                itemsHTML +=
+                    '<a class="catfish-top-item" href="' + b.url + '"' + bookingAttr(b) + ' target="_blank" rel="noopener nofollow" aria-label="' + b.label + '">' +
+                        renderMedia(b) +
+                    '</a>';
+            }
+            topRowHTML = '<div class="catfish-top-row">' + itemsHTML + '</div>';
         }
 
         var extraHTML = '';
@@ -435,9 +384,7 @@
         bar.innerHTML =
             '<div class="catfish-top-inner">' +
                 '<div class="catfish-top-stack">' +
-                    '<div class="catfish-top-row">' +
-                        itemsHTML +
-                    '</div>' +
+                    topRowHTML +
                     extraHTML +
                 '</div>' +
                 '<button id="aphim-catfish-top-close" title="Đóng quảng cáo" aria-label="Đóng">&#10005;</button>' +
@@ -483,6 +430,7 @@
         if (!shouldShowPopup()) return;
 
         var banners = CONFIG.popup.banners || [];
+        if (!banners.length) return;
         var buildBox = function (b) {
             return (
                 '<a class="aph-popup-box" href="' + b.url + '"' + bookingAttr(b) + ' target="_blank" rel="noopener nofollow" aria-label="' + b.label + '">' +
@@ -498,10 +446,11 @@
             else row2HTML += buildBox(banners[i]);
         }
 
-        var colsHTML = row2HTML
-            ? '<div class="aph-popup-group is-row-top"><div class="aph-popup-group-inner">' + row1HTML + '</div></div>' +
-              '<div class="aph-popup-group is-row-bot"><div class="aph-popup-group-inner">' + row2HTML + '</div></div>'
-            : row1HTML;
+        var colsHTML =
+            '<div class="aph-popup-group is-row-top"><div class="aph-popup-group-inner">' + row1HTML + '</div></div>' +
+            (row2HTML ? '<div class="aph-popup-group is-row-bot"><div class="aph-popup-group-inner">' + row2HTML + '</div></div>' : '');
+
+        var modeClass = banners.length <= 2 ? 'aph-popup-dual-mode' : 'aph-popup-triple-mode';
 
         var overlay = document.createElement('div');
         overlay.id = 'aphim-popup-overlay';
@@ -510,7 +459,7 @@
         overlay.setAttribute('aria-label', 'Quảng cáo đối tác');
 
         overlay.innerHTML =
-            '<div class="aph-popup-wrapper aph-popup-triple-mode">' +
+            '<div class="aph-popup-wrapper ' + modeClass + '">' +
                 '<button id="aphim-popup-close-btn" title="Đóng quảng cáo" aria-label="Đóng">&#10005;</button>' +
                 '<div id="aphim-popup" class="aph-popup-card">' +
                     '<div class="aph-popup-triple-row">' +
@@ -608,12 +557,8 @@
             var wrapper = document.createElement('div');
             wrapper.className = 'watch-ad-responsive-container';
             wrapper.innerHTML =
-                '<div class="watch-ad-desktop-row">' +
-                    desktopItemsHTML +
-                '</div>' +
-                '<div class="watch-ad-mobile-slider">' +
-                    mobileSlidesHTML +
-                '</div>' +
+                (n > 0 ? '<div class="watch-ad-desktop-row">' + desktopItemsHTML + '</div>' : '') +
+                (n > 0 ? '<div class="watch-ad-mobile-slider">' + mobileSlidesHTML + '</div>' : '') +
                 partnerHTML;
 
             var btn = container.querySelector('.watch-ad-close-btn, button');
@@ -639,12 +584,14 @@
             if (mobileSliderEl) {
                 var currentMobIdx = 0;
                 var mobSlides = mobileSliderEl.querySelectorAll('.watch-ad-mobile-slide');
-                setInterval(function () {
-                    if (document.hidden || !mobSlides || mobSlides.length <= 1) return;
-                    mobSlides[currentMobIdx].classList.remove('active');
-                    currentMobIdx = (currentMobIdx + 1) % mobSlides.length;
-                    mobSlides[currentMobIdx].classList.add('active');
-                }, CONFIG.underAds.intervalMs);
+                if (mobSlides && mobSlides.length > 1) {
+                    setInterval(function () {
+                        if (document.hidden) return;
+                        mobSlides[currentMobIdx].classList.remove('active');
+                        currentMobIdx = (currentMobIdx + 1) % mobSlides.length;
+                        mobSlides[currentMobIdx].classList.add('active');
+                    }, CONFIG.underAds.intervalMs);
+                }
             }
         });
     }

@@ -210,7 +210,7 @@
 }
 
 
-/* ─── 2. CATFISH TOP (HÀNG TRÊN: 3 CŨ SC88 · 78W · F8 | HÀNG DƯỚI: 2 BANNER DÀI 1090x66 HI88 · QQ88) ─── */
+/* ─── 2. CATFISH TOP (2 BANNER DÀI 1090x66 HI88 · QQ88) ─── */
 #aphim-catfish-top {
     position: fixed;
     top: 56px;
@@ -393,7 +393,8 @@
     pointer-events: all;
 }
 
-.aph-popup-wrapper.aph-popup-triple-mode {
+.aph-popup-wrapper.aph-popup-triple-mode,
+.aph-popup-wrapper.aph-popup-dual-mode {
     position: relative;
     display: flex;
     align-items: center;
@@ -405,7 +406,12 @@
     will-change: transform;
 }
 
-#aphim-popup-overlay.visible .aph-popup-wrapper.aph-popup-triple-mode {
+.aph-popup-wrapper.aph-popup-dual-mode {
+    width: min(580px, 92vw);
+}
+
+#aphim-popup-overlay.visible .aph-popup-wrapper.aph-popup-triple-mode,
+#aphim-popup-overlay.visible .aph-popup-wrapper.aph-popup-dual-mode {
     transform: scale(1) translateY(0);
 }
 
@@ -533,6 +539,11 @@
 @media (max-width: 768px) {
     .aph-popup-wrapper.aph-popup-triple-mode {
         --mob-tile: calc((min(378px, 100vw - 24px) - 20px) / 3);
+        width: fit-content;
+        max-width: calc(100vw - 16px);
+    }
+    .aph-popup-wrapper.aph-popup-dual-mode {
+        --mob-tile: calc((min(360px, 100vw - 28px) - 16px) / 2);
         width: fit-content;
         max-width: calc(100vw - 16px);
     }
