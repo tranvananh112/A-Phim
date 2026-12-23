@@ -19,7 +19,6 @@
         '.interests-wrapper',
         '#homeCommentsTrack',
         '.home-comments-track',
-        '#heroThumbnails',
         '.tc-featured-wrapper',
         '.overflow-x-auto',
         '.snap-x',

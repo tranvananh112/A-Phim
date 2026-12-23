@@ -121,6 +121,10 @@ document.addEventListener('DOMContentLoaded', async function () {
         slug = window.initialMovie.slug;
     }
 
+    if (slug && typeof window.resolveMovieSlugAlias === 'function') {
+        slug = window.resolveMovieSlugAlias(slug);
+    }
+
     if (!slug) {
         console.warn('[MovieDetail] No slug provided, staying on current page.');
         return;
@@ -236,24 +240,30 @@ async function loadMovieDetail(slug) {
     }
 }
 
-// 🔄 Helper fetch nguồn phụ thông minh: Thử proxy server-side trước, nếu fail thì gọi thẳng phimapi.com (có CORS)
+// 🔄 Helper fetch nguồn phụ thông minh: Thử proxy server-side trước, nếu fail thì gọi thẳng phimapi.com / vsmov.com / custom streams
 async function getSecondaryEpisodes(slug) {
-    let proxyUrl = `/api/vsmov/${encodeURIComponent(slug)}`;
+    const rawSlug = String(slug || '').trim();
+    const canonicalSlug = (typeof window.resolveMovieSlugAlias === 'function')
+        ? window.resolveMovieSlugAlias(rawSlug)
+        : rawSlug;
+    let proxyUrl = `/api/vsmov/${encodeURIComponent(canonicalSlug)}`;
 
-    try {
-        const res = await fetch(proxyUrl);
-        if (res.ok) {
-            const data = await res.json();
-            if (data.status && data.episodes && data.episodes.length > 0) {
-                return data;
+    if (window.location.port === '3000') {
+        try {
+            const res = await fetch(proxyUrl);
+            if (res.ok) {
+                const data = await res.json();
+                if (data.status && data.episodes && data.episodes.length > 0) {
+                    return data;
+                }
             }
+        } catch (e) {
+            console.warn('⚠️ Proxy fetch failed, trying direct phimapi.com:', e.message);
         }
-    } catch (e) {
-        console.warn('⚠️ Proxy fetch failed, trying direct phimapi.com:', e.message);
     }
 
     try {
-        const directUrl = `https://phimapi.com/phim/${encodeURIComponent(slug)}`;
+        const directUrl = `https://phimapi.com/phim/${encodeURIComponent(canonicalSlug)}`;
         const res = await fetch(directUrl);
         if (res.ok) {
             const json = await res.json();
@@ -269,7 +279,25 @@ async function getSecondaryEpisodes(slug) {
     } catch (e) { }
 
     try {
-        const nguonCUrl = `https://phim.nguonc.com/api/film/${encodeURIComponent(slug)}`;
+        const vsmovCandidates = Array.from(new Set([canonicalSlug, rawSlug].filter(Boolean)));
+        for (const s of vsmovCandidates) {
+            const res = await fetch(`https://vsmov.com/api/phim/${encodeURIComponent(s)}`).catch(() => null);
+            if (res && res.ok) {
+                const json = await res.json();
+                if (json && json.status && json.episodes && json.episodes.length > 0) {
+                    return {
+                        status: true,
+                        source: 'vsmov.com',
+                        episodes: json.episodes,
+                        movie: json.movie || null
+                    };
+                }
+            }
+        }
+    } catch (e) { }
+
+    try {
+        const nguonCUrl = `https://phim.nguonc.com/api/film/${encodeURIComponent(canonicalSlug)}`;
         const res = await fetch(nguonCUrl).catch(() => null);
         if (res && res.ok) {
             const json = await res.json();
@@ -301,6 +329,18 @@ async function getSecondaryEpisodes(slug) {
         }
     } catch (e) {
         console.warn('⚠️ Direct NguonC fetch failed:', e.message);
+    }
+
+    const customEntry = (typeof window.getCustomMovieEntry === 'function')
+        ? (window.getCustomMovieEntry(canonicalSlug) || window.getCustomMovieEntry(rawSlug))
+        : null;
+    if (customEntry && Array.isArray(customEntry.episodes) && customEntry.episodes.length > 0) {
+        return {
+            status: true,
+            source: 'custom-streams',
+            episodes: customEntry.episodes,
+            movie: { ...customEntry }
+        };
     }
 
     return null;
@@ -2124,41 +2164,99 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+// Direct TMDB helper for static GitHub Pages & local preview (bypasses dead /api/tmdb proxy)
+const _APHIM_TMDB_KEY = '5fb3c8d9ad2ca4cd2029836befcc3ab5';
+async function fetchTmdbJsonForDetail(endpoint, params) {
+    if (typeof window.fetchTmdbDirect === 'function') {
+        const direct = await window.fetchTmdbDirect(endpoint, params);
+        if (direct) return direct;
+    }
+    const cleanPath = String(endpoint || '').replace(/^\/+/, '');
+    const qs = new URLSearchParams();
+    if (params && typeof params === 'object') {
+        Object.keys(params).forEach((k) => {
+            if (params[k] !== undefined && params[k] !== null && params[k] !== '') {
+                qs.set(k, String(params[k]));
+            }
+        });
+    }
+    qs.set('api_key', _APHIM_TMDB_KEY);
+    const cacheKey = 'aphim_tmdb_detail_v1_' + cleanPath + '?' + qs.toString().replace(/api_key=[^&]+&?/, '');
+    try {
+        const cached = sessionStorage.getItem(cacheKey);
+        if (cached) return JSON.parse(cached);
+    } catch (_) { }
+    for (const base of ['https://api.tmdb.org/3', 'https://api.themoviedb.org/3']) {
+        try {
+            const res = await fetch(`${base}/${cleanPath}?${qs.toString()}`);
+            if (res.ok) {
+                const data = await res.json();
+                try { sessionStorage.setItem(cacheKey, JSON.stringify(data)); } catch (_) { }
+                return data;
+            }
+        } catch (_) { }
+    }
+    return null;
+}
+
+function normalizeCastNameForDetail(str) {
+    return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/^(nsut|nsnd|nghe si|dao dien|mc|dien vien)\s+/i, '')
+        .replace(/[-_.,'"]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
 // Helper to fetch complete cast data with photos & fallbacks
 async function fetchCastDataForMovie(movie) {
     let tmdbCast = [];
     let actorList = (movie.actor || []).filter(a => a && a.trim() !== '' && a !== 'Đang cập nhật');
 
-    // 1. Try existing tmdb.id
+    // 1. Try existing tmdb.id directly via TMDB API (works statically & locally)
     try {
         if (movie.tmdb && movie.tmdb.id) {
             const tmdbType = movie.tmdb.type === 'tv' ? 'tv' : 'movie';
-            const res = await fetch(`/api/tmdb/${tmdbType}/${movie.tmdb.id}/credits`);
-            if (res.ok) {
-                const cData = await res.json();
-                tmdbCast = cData.cast || [];
+            const cData = await fetchTmdbJsonForDetail(`${tmdbType}/${movie.tmdb.id}/credits`);
+            if (cData && Array.isArray(cData.cast)) {
+                tmdbCast = cData.cast;
             }
         }
     } catch (e) { }
 
     // 2. Fallback TMDB multi search if tmdbCast is empty
     if (tmdbCast.length === 0 && (movie.origin_name || movie.name)) {
-        try {
-            const queryName = movie.origin_name || movie.name;
-            const searchRes = await fetch(`/api/tmdb/search/multi?query=${encodeURIComponent(queryName)}`);
-            if (searchRes.ok) {
-                const sData = await searchRes.json();
-                if (sData.results && sData.results.length > 0) {
-                    const match = sData.results[0];
-                    const tmdbType = match.media_type === 'tv' ? 'tv' : 'movie';
-                    const credRes = await fetch(`/api/tmdb/${tmdbType}/${match.id}/credits`);
-                    if (credRes.ok) {
-                        const cData = await credRes.json();
-                        tmdbCast = cData.cast || [];
-                    }
+        const queries = [movie.origin_name, movie.name].filter(q => q && String(q).trim() !== '');
+        for (const queryName of queries) {
+            try {
+                const sData = await fetchTmdbJsonForDetail('search/multi', { query: queryName });
+                const match = sData && Array.isArray(sData.results)
+                    ? sData.results.find(item => item && (item.media_type === 'movie' || item.media_type === 'tv'))
+                    : null;
+                if (!match) continue;
+                const cData = await fetchTmdbJsonForDetail(`${match.media_type}/${match.id}/credits`);
+                const candidateCast = (cData && Array.isArray(cData.cast)) ? cData.cast : [];
+                if (candidateCast.length === 0) continue;
+                if (actorList.length > 0) {
+                    const hasMatch = candidateCast.some(c => {
+                        const cNorm = normalizeCastNameForDetail(c && c.name);
+                        const cOrig = normalizeCastNameForDetail(c && c.original_name);
+                        return actorList.some(a => {
+                            const aNorm = normalizeCastNameForDetail(a);
+                            if (!aNorm || aNorm.length < 2) return false;
+                            return (cNorm && (cNorm === aNorm || cNorm.includes(aNorm) || aNorm.includes(cNorm))) ||
+                                (cOrig && (cOrig === aNorm || cOrig.includes(aNorm) || aNorm.includes(cOrig)));
+                        });
+                    });
+                    if (!hasMatch) continue;
                 }
-            }
-        } catch (e) { }
+                tmdbCast = candidateCast;
+                break;
+            } catch (e) { }
+        }
     }
 
     // 3. Populate actorList if empty
@@ -2170,27 +2268,40 @@ async function fetchCastDataForMovie(movie) {
         }
     }
 
-    // 4. Map final cast with high quality photos & fallback avatars
+    // 4. Map final cast with high quality photos & fallback avatars (avoid duplicate matches)
     const targetActors = actorList.slice(0, 15);
-    const result = await Promise.all(targetActors.map(async (actorName, idx) => {
-        const matched = tmdbCast.find(c => c.name && (c.name.toLowerCase().includes(actorName.toLowerCase()) || actorName.toLowerCase().includes(c.name.toLowerCase()))) || (tmdbCast.length > idx ? tmdbCast[idx] : null);
+    const assignedCastIds = new Set();
+    const result = await Promise.all(targetActors.map(async (actorName) => {
+        const aNorm = normalizeCastNameForDetail(actorName);
+        const matched = aNorm
+            ? tmdbCast.find(c => {
+                if (!c || (c.id && assignedCastIds.has(c.id))) return false;
+                const cNorm = normalizeCastNameForDetail(c.name);
+                const cOrig = normalizeCastNameForDetail(c.original_name);
+                return (cNorm && (cNorm === aNorm || cNorm.includes(aNorm) || aNorm.includes(cNorm))) ||
+                    (cOrig && (cOrig === aNorm || cOrig.includes(aNorm) || aNorm.includes(cOrig)));
+            })
+            : null;
+        if (matched && matched.id) assignedCastIds.add(matched.id);
+
         let profileUrl = matched && matched.profile_path ? `https://image.tmdb.org/t/p/w300${matched.profile_path}` : '';
         const charName = matched && matched.character ? matched.character : 'Diễn viên';
         const fallbackUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(actorName)}&background=1e2130&color=fcd576&size=200&bold=true`;
 
-        // If no TMDB movie cast photo, fetch from cached actor avatar resolver
+        // If no TMDB movie cast photo, search actor directly on TMDB (no dead /api/actor-avatar)
         if (!profileUrl) {
             try {
                 if (typeof window.getActorAvatarClient === 'function') {
                     const cachedAvatar = await window.getActorAvatarClient(actorName);
                     if (cachedAvatar) profileUrl = cachedAvatar;
                 } else {
-                    const avatarRes = await fetch(`/api/actor-avatar?name=${encodeURIComponent(actorName)}`);
-                    if (avatarRes.ok) {
-                        const aData = await avatarRes.json();
-                        if (aData && aData.success && aData.url) {
-                            profileUrl = aData.url;
-                        }
+                    const pData = await fetchTmdbJsonForDetail('search/person', { query: actorName });
+                    const pMatch = pData && Array.isArray(pData.results)
+                        ? pData.results.find(p => p && p.profile_path && normalizeCastNameForDetail(p.name) === aNorm) ||
+                          pData.results.find(p => p && p.profile_path)
+                        : null;
+                    if (pMatch && pMatch.profile_path) {
+                        profileUrl = `https://image.tmdb.org/t/p/w300${pMatch.profile_path}`;
                     }
                 }
             } catch (e) { }
@@ -2220,7 +2331,7 @@ function renderCastPortraitCards(castData) {
             return `
                 <div class="ap-cast-tab-card flex flex-col group cursor-pointer transition-all duration-300 hover:-translate-y-1">
                     <div class="w-full aspect-[3/4] bg-[#0d0f1a] rounded-xl overflow-hidden shadow-md border border-white/10 group-hover:border-[#fcd576]/60 transition-all relative flex items-center justify-center">
-                        <img src="${actor.photoUrl}" alt="${safeName}" class="w-full h-full object-cover object-[center_18%] group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${safeFb}';" />
+                        <img src="${actor.photoUrl}" alt="${safeName}" referrerpolicy="no-referrer" class="w-full h-full object-cover object-[center_18%] group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${safeFb}';" />
                     </div>
                     <div class="pt-2 text-center flex flex-col justify-center px-0.5">
                         <h3 class="text-white font-semibold text-xs sm:text-[13px] line-clamp-2 leading-snug group-hover:text-[#fcd576] transition-colors" title="${safeName}">${actor.name}</h3>
@@ -2243,7 +2354,7 @@ function renderCastPortraitCards(castData) {
             return `
                 <div class="ap-cast-card group cursor-pointer flex-shrink-0">
                     <div class="ap-cast-photo">
-                        <img src="${actor.photoUrl}" alt="${safeName}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${safeFb}';" />
+                        <img src="${actor.photoUrl}" alt="${safeName}" referrerpolicy="no-referrer" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${safeFb}';" />
                     </div>
                     <h3 class="ap-cast-name" title="${safeName}">${actor.name}</h3>
                     ${actor.character && actor.character.trim().toLowerCase() !== 'diễn viên' ? `<p class="ap-cast-role" title="${safeChar}">${actor.character}</p>` : ''}
@@ -2296,10 +2407,9 @@ async function populateMovieTabContents(movie) {
             try {
                 if (movie.tmdb && movie.tmdb.id) {
                     const tmdbType = movie.tmdb.type === 'tv' ? 'tv' : 'movie';
-                    const res = await fetch(`/api/tmdb/${tmdbType}/${movie.tmdb.id}/images`);
-                    if (res.ok) {
-                        const imgData = await res.json();
-                        backdrops = imgData.backdrops || [];
+                    const imgData = await fetchTmdbJsonForDetail(`${tmdbType}/${movie.tmdb.id}/images`);
+                    if (imgData && Array.isArray(imgData.backdrops)) {
+                        backdrops = imgData.backdrops;
                     }
                 }
             } catch (e) { }
@@ -2308,17 +2418,14 @@ async function populateMovieTabContents(movie) {
         if (backdrops.length === 0 && (movie.origin_name || movie.name)) {
             try {
                 const queryName = movie.origin_name || movie.name;
-                const searchRes = await fetch(`/api/tmdb/search/multi?query=${encodeURIComponent(queryName)}`);
-                if (searchRes.ok) {
-                    const sData = await searchRes.json();
-                    if (sData.results && sData.results.length > 0) {
-                        const match = sData.results[0];
-                        const tmdbType = match.media_type === 'tv' ? 'tv' : 'movie';
-                        const imgRes = await fetch(`/api/tmdb/${tmdbType}/${match.id}/images`);
-                        if (imgRes.ok) {
-                            const imgData = await imgRes.json();
-                            backdrops = imgData.backdrops || [];
-                        }
+                const sData = await fetchTmdbJsonForDetail('search/multi', { query: queryName });
+                const match = sData && Array.isArray(sData.results)
+                    ? sData.results.find(item => item && (item.media_type === 'movie' || item.media_type === 'tv'))
+                    : null;
+                if (match) {
+                    const imgData = await fetchTmdbJsonForDetail(`${match.media_type}/${match.id}/images`);
+                    if (imgData && Array.isArray(imgData.backdrops)) {
+                        backdrops = imgData.backdrops;
                     }
                 }
             } catch (e) { }

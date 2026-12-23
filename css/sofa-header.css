@@ -373,7 +373,7 @@
         box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4) !important;
     }
 
-    /* 4. Reels Pill Button (Matching Image 1 Glowing Pill) */
+    /* 4. Reels Nav Item (Clean — no pill border/box) */
     .sofa-nav-item.reels-nav-pill,
     .reels-nav-pill {
         display: inline-flex !important;
@@ -381,13 +381,12 @@
         justify-content: center !important;
         gap: 5px !important;
         height: 30px !important;
-        padding: 0 11px 0 9px !important;
-        border-radius: 9999px !important;
-        border: 1.5px solid #f59e0b !important;
-        border-color: #f59e0b !important;
-        background: #fffbeb !important;
-        background-color: #fffbeb !important;
-        box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25) !important;
+        padding: 0 5px !important;
+        border-radius: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        box-shadow: none !important;
         margin: auto 4px !important;
         flex-shrink: 0 !important;
         text-decoration: none !important;
@@ -395,16 +394,15 @@
         color: #e11d48 !important;
         -webkit-text-fill-color: #e11d48 !important;
         font-weight: 700 !important;
-        transition: all 0.2s ease !important;
+        transition: color 0.2s ease, transform 0.2s ease !important;
     }
 
     html:not(.light-mode) .sofa-nav-item.reels-nav-pill,
     html:not(.light-mode) .reels-nav-pill {
-        background: rgba(255, 43, 84, 0.12) !important;
-        background-color: rgba(255, 43, 84, 0.12) !important;
-        border: 1.5px solid rgba(255, 43, 84, 0.5) !important;
-        border-color: rgba(255, 43, 84, 0.5) !important;
-        box-shadow: 0 2px 8px rgba(255, 43, 84, 0.18) !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
         color: #ff2b54 !important;
         -webkit-text-fill-color: #ff2b54 !important;
     }

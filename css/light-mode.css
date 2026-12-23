@@ -2992,80 +2992,12 @@ html.light-mode input#pageInput:focus {
 
 /* ==========================================================================
    MOBILE BOTTOM NAVIGATION BAR LIGHT MODE OVERRIDES
+   (Managed centrally in /css/bottom-nav.css so 3D SVG icons & borderless orb stay crisp)
    ========================================================================== */
 html.light-mode #bottom-nav-dock {
     background: transparent !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-}
-
-/* Curved Background Dock SVG - Clean top shadow without dark bleed inside notch dip */
-html.light-mode .bn-bg-svg {
-    filter: drop-shadow(0 -3px 8px rgba(78, 64, 45, 0.08)) !important;
-}
-
-html.light-mode .bn-bg-svg path {
-    fill: #faf7f2 !important;
-    stroke: #e7e0d3 !important;
-    stroke-width: 1px !important;
-}
-
-/* Tab Items (Labels & Side Icons) */
-html.light-mode .bn-tab {
-    color: #57534e !important;
-    text-shadow: none !important;
-}
-
-html.light-mode .bn-tab-label {
-    color: #57534e !important;
-    font-weight: 600 !important;
-}
-
-html.light-mode .bn-tab-icon {
-    color: #57534e !important;
-}
-
-html.light-mode .bn-tab-icon path,
-html.light-mode .bn-tab-icon circle {
-    stroke: #57534e !important;
-}
-
-html.light-mode .bn-tab-icon circle {
-    fill: #faf7f2 !important;
-}
-
-/* Active Tab Accent (Amber Gold #d97706) */
-html.light-mode .bn-tab.active,
-html.light-mode .bn-tab.active .bn-tab-label {
-    color: #d97706 !important;
-    font-weight: 800 !important;
-    text-shadow: none !important;
-}
-
-html.light-mode .bn-tab.active .bn-tab-icon {
-    color: #d97706 !important;
-}
-
-html.light-mode .bn-tab.active .bn-tab-icon path,
-html.light-mode .bn-tab.active .bn-tab-icon circle {
-    stroke: #d97706 !important;
-    stroke-width: 1.8 !important;
-}
-
-html.light-mode .bn-tab.active .bn-tab-icon circle {
-    fill: #fef8ee !important;
-}
-
-/* Center Floating Home Circle (Warm Gold & Pure White Border - No dark bottom shadow bleed) */
-html.light-mode .bn-center-circle {
-    background: linear-gradient(135deg, #FFEFA6 0%, #FCD576 45%, #D69F3D 100%) !important;
-    border: 2.5px solid #ffffff !important;
-    box-shadow: 0 4px 16px rgba(217, 119, 6, 0.45) !important;
-}
-
-html.light-mode .bn-center-icon path {
-    stroke: #1c1917 !important;
-    stroke-width: 2.4 !important;
 }
 
 html.light-mode #bn-tab-account {

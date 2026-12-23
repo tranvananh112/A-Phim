@@ -1,33 +1,32 @@
 /* ============================================================
-   A PHIM — Mobile Bottom Navigation Bar (Curved Notch Frame & Slender Icons)
-   5 Tabs: Khám phá — Lịch chiếu — [Trang chủ Floating Center] — Tài khoản — Thêm
-   Glassmorphism SVG Notch Curve + Glowing Gold Floating Center Home + Bottom Sheet Drawer
+   A PHIM — Mobile Bottom Navigation Bar (Synced from APhim Super)
+   5 Tabs: Khám phá — Thể loại — [Trang chủ Gold Medallion] — Lịch sử — Tài khoản
+   Concentric G1-tangent curved notch, 6 GPU Noel rim fairy lights,
+   pure borderless honey-gold Home orb, full Dark & Light mode.
    ============================================================ */
 
 @media (max-width: 1023px) {
-    html {
-        max-width: 100vw !important;
-        overflow-x: hidden !important;
-    }
     body {
         max-width: 100vw !important;
-        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+        overflow-x: clip !important;
+        padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
     }
 }
 
-/* ── 1. Bottom Nav Dock Container ── */
+/* ── Bottom Nav Dock Container ── */
 #bottom-nav-dock {
     display: none;
     position: fixed !important;
     top: auto !important;
-    bottom: 0 !important;
+    bottom: -1px !important;
     left: 0 !important;
     right: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
-    height: 68px !important;
+    height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 0 !important;
     box-sizing: border-box !important;
-    z-index: 9500 !important;
+    z-index: var(--z-bottom-nav, 9500) !important;
     background: transparent !important;
     overflow: visible !important;
     pointer-events: auto;
@@ -43,36 +42,125 @@
     }
 }
 
-/* ── 2. Background SVG Curved Notch (Khung lượn sóng) ── */
-.bn-bg-svg {
+/* ── Pixel-Exact Concentric Curved Notch SVG Surface ── */
+#bottom-nav-dock .bn-bg-svg {
     position: absolute;
-    bottom: 0;
+    top: 0;
     left: 0;
     width: 100% !important;
     max-width: 100% !important;
-    height: 68px;
+    height: 62px !important;
     pointer-events: none;
     z-index: 1;
-    filter: drop-shadow(0 -4px 14px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 12px rgba(252, 213, 118, 0.15));
+    filter: drop-shadow(0 -8px 20px rgba(0, 0, 0, 0.52));
 }
 
-/* ── 3. Five fixed columns keep every icon aligned with the centered notch ── */
-.bn-tabs-container {
-    position: relative;
+/* ── Dedicated 0-Repaint GPU Overlay for 6 Noel Rim Fairy Lights ── */
+#bottom-nav-dock .bn-noel-lights-wrap {
+    position: absolute;
+    top: -8px;
+    left: 0;
+    width: 100%;
+    height: 18px;
+    pointer-events: none;
     z-index: 2;
+    contain: layout style paint;
+}
+
+#bottom-nav-dock .bn-noel-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+}
+
+#bottom-nav-dock .bn-noel-shell {
+    stroke: #334155;
+    fill-opacity: 0.86;
+}
+
+#bottom-nav-dock .bn-noel-shell-red   { fill: #4a1c1c; }
+#bottom-nav-dock .bn-noel-shell-green { fill: #143d25; }
+#bottom-nav-dock .bn-noel-shell-gold  { fill: #473314; }
+#bottom-nav-dock .bn-noel-shell-blue  { fill: #183452; }
+
+#bottom-nav-dock .bn-noel-lit-layer {
+    will-change: opacity;
+    transform: translateZ(0);
+}
+
+#bottom-nav-dock .bn-noel-lit-odd {
+    animation: bnNoelOddSeq 10s linear infinite !important;
+}
+
+#bottom-nav-dock .bn-noel-lit-even {
+    animation: bnNoelEvenSeq 10s linear infinite !important;
+}
+
+@keyframes bnNoelOddSeq {
+    0%, 11%      { opacity: 1; }
+    13%, 24.5%   { opacity: 0; }
+    26%, 36.5%   { opacity: 1; }
+    38.5%, 49.5% { opacity: 0; }
+    51%, 62%     { opacity: 1; }
+    64%, 78.2%   { opacity: 0; }
+    79%, 83.2%   { opacity: 1; }
+    84%, 86.2%   { opacity: 0; }
+    87%, 91.2%   { opacity: 1; }
+    92%, 94.2%   { opacity: 0; }
+    95%, 98.4%   { opacity: 1; }
+    99.2%, 99.7% { opacity: 0; }
+    100%         { opacity: 1; }
+}
+
+@keyframes bnNoelEvenSeq {
+    0%, 12.2%    { opacity: 0; }
+    13.5%, 24%   { opacity: 1; }
+    25.5%, 37.5% { opacity: 0; }
+    39%, 49%     { opacity: 1; }
+    50.5%, 63%   { opacity: 0; }
+    64.5%, 75.5% { opacity: 1; }
+    76.5%, 78.2% { opacity: 0; }
+    79%, 83.2%   { opacity: 1; }
+    84%, 86.2%   { opacity: 0; }
+    87%, 91.2%   { opacity: 1; }
+    92%, 94.2%   { opacity: 0; }
+    95%, 98.4%   { opacity: 1; }
+    99.2%, 99.7% { opacity: 0; }
+    100%         { opacity: 0; }
+}
+
+/* Seamless Safe-Area Bottom Apron (iOS / Gesture Navigation Bar) */
+#bottom-nav-dock .bn-safe-apron {
+    position: absolute;
+    top: 60px;
+    left: -1px;
+    right: -1px;
+    bottom: -2px;
+    z-index: 1;
+    pointer-events: none;
+    background: #0d111b;
+}
+
+/* ── Five Symmetrical Grid Columns ── */
+#bottom-nav-dock .bn-tabs-container {
+    position: relative;
+    z-index: 3;
     display: grid !important;
-    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 82px minmax(0, 1fr) minmax(0, 1fr) !important;
     align-items: center;
     justify-items: center;
     width: 100% !important;
     max-width: 100% !important;
-    height: 68px;
+    height: 62px !important;
     box-sizing: border-box !important;
     padding: 0 max(6px, env(safe-area-inset-right, 0px)) 0 max(6px, env(safe-area-inset-left, 0px)) !important;
 }
 
-/* ── 4. Individual Tab Items (Khám phá, Lịch chiếu, Tài khoản, Thêm) ── */
-.bn-tab {
+/* ── Individual Tab Items ── */
+#bottom-nav-dock .bn-tab {
     flex: none;
     min-width: 0 !important;
     width: 100% !important;
@@ -82,522 +170,341 @@
     align-items: center;
     justify-content: center;
     gap: 4px;
-    height: 100%;
+    height: 62px;
     cursor: pointer;
     background: none;
     border: none;
-    color: rgba(255, 255, 255, 0.92);
+    color: rgba(255, 255, 255, 0.88);
     text-decoration: none;
-    transition: color 0.18s ease, transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: color 0.18s ease, transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
     -webkit-tap-highlight-color: transparent;
     position: relative;
     outline: none;
     padding: 6px 0;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    text-shadow: none;
     box-sizing: border-box !important;
-    overflow: hidden !important;
+    overflow: visible !important;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
-.bn-tab:active {
-    transform: scale(0.92);
+#bn-tab-account {
+    display: flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
 }
 
-.bn-tab-icon {
-    width: 24px;
-    height: 24px;
+#bottom-nav-dock .bn-tab:active,
+#bottom-nav-dock .bn-tab.bn-pressing {
+    transform: scale(0.91);
+}
+
+#bottom-nav-dock .bn-tab-icon {
+    width: 26px !important;
+    height: 26px !important;
     display: block;
-    transition: transform 0.2s ease, stroke 0.18s ease, color 0.18s ease;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.18s ease;
     color: inherit;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.36));
 }
 
-.bn-tab-label {
+#bottom-nav-dock .bn-tab-label {
     max-width: 100%;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 10px;
-    font-weight: 600;
-    line-height: 1.1;
+    font-size: 10.5px;
+    font-weight: 550;
+    line-height: 1.15;
     color: inherit;
     white-space: nowrap;
     text-align: center;
-    font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+    font-family: 'Be Vietnam Pro', sans-serif;
     transition: color 0.18s ease, font-weight 0.18s ease;
-    letter-spacing: 0;
+    letter-spacing: 0.1px;
 }
 
-/* Active State (Gold #fcd576 Accent) */
-.bn-tab.active {
+/* ── Active State — Dark Mode Main Cinema ── */
+#bottom-nav-dock .bn-tab.active {
     color: #fcd576 !important;
-    text-shadow: 0 0 12px rgba(252, 213, 118, 0.5);
 }
 
-.bn-tab.active .bn-tab-label {
+#bottom-nav-dock .bn-tab.active .bn-tab-label {
     color: #fcd576 !important;
-    font-weight: 700 !important;
+    font-weight: 650 !important;
 }
 
-.bn-tab.active .bn-tab-icon path,
-.bn-tab.active .bn-tab-icon circle,
-.bn-tab.active .bn-tab-icon rect,
-.bn-tab.active .bn-tab-icon line {
-    stroke: #fcd576 !important;
-    stroke-width: 1.8 !important;
+#bottom-nav-dock .bn-tab.active .bn-tab-icon {
+    transform: translateY(-2px) scale(1.1);
+    filter: brightness(1.12) saturate(1.12) drop-shadow(0 3px 8px rgba(252, 213, 118, 0.35));
 }
 
-/* ── 5. Center Floating Home Button (Glowing Gold #fcd576 Circle) ── */
-.bn-tab-center {
+#bottom-nav-dock .bn-tab::after {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 16px;
+    height: 2.5px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #fde047, #f59e0b);
+    opacity: 0;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+#bottom-nav-dock .bn-tab.active::after {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 1;
+}
+
+/* ── Center Floating Home Medallion (Pure Borderless Sunny Honey-Gold) ── */
+#bottom-nav-dock .bn-tab-center {
     flex: none;
     min-width: 0;
     width: 100%;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-end;
     position: relative;
-    height: 100%;
+    height: 62px;
+    padding-bottom: 7px;
+    box-sizing: border-box;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
+    overflow: visible !important;
 }
 
-.bn-center-circle {
-    width: 56px;
-    height: 56px;
+#bottom-nav-dock .bn-center-circle {
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #fff3b0 0%, #fcd576 45%, #f59e0b 100%);
+    box-sizing: border-box;
+    background: linear-gradient(150deg, #fef08a 0%, #facc15 48%, #f59e0b 100%);
     position: absolute;
-    top: -25px;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 0 25px rgba(252, 213, 118, 0.85), 0 0 12px rgba(252, 213, 118, 0.6);
-    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
-    border: 2.5px solid rgba(255, 255, 255, 0.85);
-}
-
-.bn-tab-center:active .bn-center-circle {
-    transform: scale(0.90);
-    box-shadow: 0 0 16px rgba(252, 213, 118, 0.6);
-}
-
-.bn-center-icon {
-    width: 28px;
-    height: 28px;
-    display: block;
-}
-
-/* Tab More special button */
-.bn-tab-more.sheet-open {
-    color: #fcd576 !important;
-}
-.bn-tab-more.sheet-open .bn-tab-icon path,
-.bn-tab-more.sheet-open .bn-tab-icon line {
-    stroke: #fcd576 !important;
-}
-
-/* ══════════════════════════════════════════════════════════
-   BOTTOM SHEET GRID MODAL (Drawer khi nhấn "Thêm")
-   ══════════════════════════════════════════════════════════ */
-
-#bn-sheet-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9400;
-    background: rgba(0, 0, 0, 0);
-    pointer-events: none;
-    transition: background 0.35s ease, visibility 0.35s;
-    visibility: hidden;
-}
-#bn-sheet-overlay.open {
-    background: rgba(0, 0, 0, 0.65);
-    pointer-events: auto;
-    visibility: visible;
-}
-
-#bn-sheet {
-    position: fixed;
-    left: 0;
-    right: 0;
-    margin: 0 auto;
-    bottom: 86px;
-    width: calc(100% - 24px);
-    max-width: 420px;
-    z-index: 9450;
-    max-height: calc(85dvh - 86px);
-    max-height: calc(85vh - 86px);
-    background: linear-gradient(180deg, rgba(30, 41, 65, 0.98) 0%, rgba(15, 22, 38, 1) 100%);
-    backdrop-filter: blur(32px) saturate(200%);
-    -webkit-backdrop-filter: blur(32px) saturate(200%);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 28px;
+    border: none !important;
     box-shadow:
-        0 12px 40px rgba(0, 0, 0, 0.6),
-        inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    transform: translateY(120%);
-    transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1), visibility 0.4s;
-    will-change: transform;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    padding-bottom: 12px;
-    visibility: hidden;
-}
-#bn-sheet.open {
-    transform: translateY(0);
-    visibility: visible;
+        0 6px 20px rgba(250, 204, 21, 0.36),
+        0 2px 8px rgba(0, 0, 0, 0.38),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.55);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease;
 }
 
-#bn-sheet::before {
-    content: '';
-    position: absolute;
-    top: -40px;
-    right: -30px;
-    width: 200px;
-    height: 200px;
-    background: radial-gradient(circle, rgba(252, 213, 118, 0.12) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
+#bottom-nav-dock .bn-tab-center.active .bn-center-circle {
+    transform: translateX(-50%) scale(1.035);
+    box-shadow:
+        0 8px 24px rgba(250, 204, 21, 0.50),
+        0 0 16px rgba(250, 204, 21, 0.28),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.68);
 }
 
-#bn-sheet-handle {
-    width: 40px;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.25);
-    border-radius: 4px;
-    margin: 14px auto 0;
-    flex-shrink: 0;
-    position: relative;
-    z-index: 1;
+#bottom-nav-dock .bn-tab-center:active .bn-center-circle,
+#bottom-nav-dock .bn-tab-center.bn-pressing .bn-center-circle {
+    transform: translateX(-50%) scale(0.90) !important;
+    box-shadow:
+        0 3px 12px rgba(250, 204, 21, 0.40),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45) !important;
 }
 
-/* Sheet scroll */
-#bn-sheet-scroll {
-    flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-    padding: 12px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    position: relative;
-    z-index: 1;
-}
-#bn-sheet-scroll::-webkit-scrollbar { width: 3px; }
-#bn-sheet-scroll::-webkit-scrollbar-track { background: transparent; }
-#bn-sheet-scroll::-webkit-scrollbar-thumb { background: rgba(252, 213, 118, 0.3); border-radius: 10px; }
-
-/* ══ SofaFlix Sheet Style ══ */
-.bn-sheet-sf-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 16px 20px 0;
-}
-.bn-sheet-sf-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #fcd576;
-    letter-spacing: 0.2px;
-}
-.bn-sheet-sf-close {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(255, 255, 255, 0.85);
-    border: none;
-    outline: none;
-    cursor: pointer;
-}
-
-/* Quick nav grid (5 buttons) */
-.bn-sf-quick-nav {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 6px;
-    padding: 16px 8px 20px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-.bn-sf-quick-btn {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    aspect-ratio: 1;
-    padding: 6px 2px;
-    gap: 4px;
-    color: rgba(255, 255, 255, 0.92);
-    text-decoration: none;
-    transition: background 0.2s;
-    min-width: 0;
-    -webkit-tap-highlight-color: transparent;
-}
-.bn-sf-quick-btn:active { background: rgba(255, 255, 255, 0.15); }
-.bn-sf-quick-btn .material-icons-round { font-size: 22px; }
-.bn-sf-quick-btn span:last-child {
-    font-size: 9px;
-    font-weight: 600;
-    text-align: center;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 100%;
-}
-
-/* Menu list */
-.bn-sf-menu-list {
-    display: flex;
-    flex-direction: column;
-    padding: 8px 0;
-}
-.bn-sf-list-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 16px;
-    text-decoration: none;
-    cursor: pointer;
-    background: transparent;
-    transition: background 0.2s;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-.bn-sf-list-item:active { background: rgba(255, 255, 255, 0.08); }
-.bn-sf-list-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    color: rgba(255, 255, 255, 0.95);
-    font-weight: 600;
-    font-size: 15px;
-}
-.bn-sf-icon-wrap {
-    background: rgba(252, 213, 118, 0.18);
-    border-radius: 50%;
-    width: 32px;
-    height: 32px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fcd576 !important;
-}
-.bn-sf-icon-wrap .material-icons-round { font-size: 18px !important; }
-.bn-sf-list-arrow {
-    color: rgba(255, 255, 255, 0.4) !important;
-    font-size: 20px;
-    transition: transform 0.3s ease;
-}
-
-/* Accordion */
-.bn-sf-accordion-body {
-    display: none;
-}
-.bn-sf-accordion.active .bn-sf-accordion-body {
+#bottom-nav-dock .bn-center-icon {
+    width: 25px;
+    height: 25px;
     display: block;
-    animation: bnFadeIn 0.2s ease;
+    color: #0f172a;
 }
-@keyframes bnFadeIn {
-    from { opacity: 0; transform: translateY(-4px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-.bn-sf-accordion.active .bn-sf-list-arrow { transform: rotate(90deg); }
-.bn-sf-sub-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    padding: 4px 16px 12px 50px;
-}
-.bn-sub-item {
-    display: flex;
-    align-items: center;
-    padding: 8px 0;
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.75);
-    text-decoration: none;
-    font-weight: 400;
-}
-.bn-sub-item:active { color: #fcd576; }
 
-/* VIP Banner */
-.bn-upgrade-card {
-    background: linear-gradient(135deg, #1f1a04 0%, #0d0b00 100%);
-    border: 1px solid rgba(252, 213, 118, 0.35);
-    border-radius: 18px;
-    padding: 18px;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 6px 24px rgba(252, 213, 118, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    flex-shrink: 0;
-    display: flex;
-    flex-direction: column;
-    margin-top: 10px;
-}
-.bn-upgrade-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at top right, rgba(252, 213, 118, 0.25) 0%, transparent 60%);
+/* Subtle Active Micro-Pill Beneath Center Notch Cradle */
+#bottom-nav-dock .bn-center-indicator {
+    width: 18px;
+    height: 3px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #fde047, #f59e0b);
+    box-shadow: 0 0 8px rgba(250, 204, 21, 0.55);
+    opacity: 0;
+    transform: scaleX(0.35);
+    transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     pointer-events: none;
 }
-.bn-upgrade-title {
-    font-size: 15px;
-    font-weight: 900;
-    font-style: italic;
-    color: #fff;
-    font-family: 'Epilogue', 'Be Vietnam Pro', sans-serif;
-    text-shadow: 0 2px 8px rgba(252, 213, 118, 0.3);
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 6px;
-}
-.bn-upgrade-desc {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.68);
-    line-height: 1.5;
-    position: relative;
-    z-index: 1;
-    margin-bottom: 14px;
-}
-.bn-upgrade-btn {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    padding: 12px;
-    background: linear-gradient(135deg, #f59e0b 0%, #d4af37 100%);
-    color: #3b2a00;
-    font-weight: 900;
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(252, 213, 118, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    position: relative;
-    z-index: 1;
-    font-family: 'Be Vietnam Pro', sans-serif;
+
+#bottom-nav-dock .bn-tab-center.active .bn-center-indicator {
+    opacity: 1;
+    transform: scaleX(1);
 }
 
-/* Auth Footer */
-.bn-auth-footer {
-    margin-top: 4px;
-    display: flex;
-    gap: 8px;
-    flex-shrink: 0;
-}
-.bn-auth-btn {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 12px;
-    border-radius: 12px;
-    font-size: 13px;
-    font-weight: 700;
-    font-family: 'Be Vietnam Pro', sans-serif;
-    cursor: pointer;
-    text-decoration: none;
-    border: none;
-    transition: all 0.18s;
-    -webkit-tap-highlight-color: transparent;
-}
-.bn-auth-btn.login {
-    background: rgba(252, 213, 118, 0.15);
-    border: 1px solid rgba(252, 213, 118, 0.35);
-    color: #fcd576;
-}
-.bn-auth-btn.logout {
-    background: rgba(255, 115, 81, 0.1);
-    border: 1px solid rgba(255, 115, 81, 0.25);
-    color: rgba(255, 115, 81, 0.9);
-}
-
-/* ══════════════════════════════════════════════════════════
-   MOBILE TOP HEADER ICONS (Clean 3-icon style)
-   ══════════════════════════════════════════════════════════ */
-
-@media (max-width: 1023px) {
-    #mobileMenuBtn,
-    .mm-burger-btn,
-    .mobile-inline-search {
-        display: none !important;
-    }
-}
-
-.mti-btn {
-    position: relative;
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background 0.18s, transform 0.15s;
-    -webkit-tap-highlight-color: transparent;
-    outline: none;
-    font-family: inherit;
-    border: none;
-    background: transparent;
-}
-.mti-btn:active {
-    transform: scale(0.9);
-}
-.mti-btn .material-icons-round {
-    font-size: 20px !important;
-    line-height: 1;
-}
-
-.mti-bell {
-    position: relative;
-}
-.mti-bell-dot {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    width: 7px;
-    height: 7px;
-    background: #ff4757;
-    border-radius: 50%;
-    border: 1.5px solid rgba(10, 10, 20, 0.95);
-    display: none;
-}
-.mti-bell-dot.visible { display: block; }
-
-/* ══ Desktop: ẩn tất cả mobile components ══ */
+/* ── Desktop Hide ── */
 @media (min-width: 1024px) {
-    #bottom-nav-dock,
-    #bn-sheet,
-    #bn-sheet-overlay,
-    .mti-mobile-only {
+    #bottom-nav-dock {
         display: none !important;
     }
 }
 
-/* 🎯 Proportional scaling for smaller mobile screens (< 400px) */
+/* ── Responsive Compact Mobile Scaling (< 391px & < 361px) ── */
 @media (max-width: 390px) {
-    .bn-center-circle { width: 50px; height: 50px; top: -22px; }
-    .bn-center-icon { width: 25px; height: 25px; }
-    .bn-tab-icon { width: 22px; height: 22px; }
-    .bn-tab-label { font-size: 9.5px; }
-    .bn-tab { padding: 4px 0; gap: 3px; }
-    .bn-tabs-container { padding: 0 6px !important; }
+    #bottom-nav-dock .bn-tabs-container {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 76px minmax(0, 1fr) minmax(0, 1fr) !important;
+        padding: 0 4px !important;
+    }
+    #bottom-nav-dock .bn-center-circle {
+        width: 50px;
+        height: 50px;
+        top: -20px;
+    }
+    #bottom-nav-dock .bn-center-icon {
+        width: 23px;
+        height: 23px;
+    }
+    #bottom-nav-dock .bn-tab-icon {
+        width: 24px !important;
+        height: 24px !important;
+    }
+    #bottom-nav-dock .bn-tab-label {
+        font-size: 9.8px;
+    }
+    #bottom-nav-dock .bn-tab {
+        padding: 4px 0;
+        gap: 3px;
+    }
 }
 
 @media (max-width: 360px) {
-    .bn-center-circle { width: 46px; height: 46px; top: -20px; }
-    .bn-center-icon { width: 23px; height: 23px; }
-    .bn-tab-icon { width: 20px; height: 20px; }
-    .bn-tab-label { font-size: 9px; }
-    .bn-tab { gap: 2px; }
-    .bn-tabs-container { padding: 0 4px !important; }
+    #bottom-nav-dock .bn-tabs-container {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 70px minmax(0, 1fr) minmax(0, 1fr) !important;
+        padding: 0 3px !important;
+    }
+    #bottom-nav-dock .bn-center-circle {
+        width: 46px;
+        height: 46px;
+        top: -18px;
+    }
+    #bottom-nav-dock .bn-center-icon {
+        width: 21px;
+        height: 21px;
+    }
+    #bottom-nav-dock .bn-tab-icon {
+        width: 22px !important;
+        height: 22px !important;
+    }
+    #bottom-nav-dock .bn-tab-label {
+        font-size: 9.2px;
+    }
+    #bottom-nav-dock .bn-tab {
+        gap: 2.5px;
+    }
+}
+
+/* ============================================================
+   LIGHT MODE — WARM SILK-IVORY PORCELAIN (Synced from Super)
+   ============================================================ */
+html.light-mode #bottom-nav-dock .bn-bg-svg {
+    filter: drop-shadow(0 -5px 16px rgba(55, 42, 22, 0.08)) drop-shadow(0 -1px 3px rgba(55, 42, 22, 0.04)) !important;
+}
+
+html.light-mode #bottom-nav-dock .bn-bg-svg .bn-bg-fill {
+    fill: #fffdf9 !important;
+    stroke: none !important;
+}
+
+html.light-mode #bottom-nav-dock .bn-bg-svg .bn-bg-rim {
+    fill: none !important;
+    stroke: #7c899c !important;
+    stroke-width: 1.35px !important;
+}
+
+html.light-mode #bottom-nav-dock .bn-noel-shell {
+    stroke: #5b524a !important;
+    fill-opacity: 0.44 !important;
+}
+
+html.light-mode #bottom-nav-dock .bn-noel-shell-red   { fill: #8f3a3a !important; }
+html.light-mode #bottom-nav-dock .bn-noel-shell-green { fill: #286943 !important; }
+html.light-mode #bottom-nav-dock .bn-noel-shell-gold  { fill: #8c6b2a !important; }
+html.light-mode #bottom-nav-dock .bn-noel-shell-blue  { fill: #305c8c !important; }
+
+html.light-mode #bottom-nav-dock .bn-noel-halo {
+    opacity: 0.55;
+}
+
+html.light-mode #bottom-nav-dock .bn-safe-apron {
+    background: #fffdf9 !important;
+}
+
+html.light-mode #bottom-nav-dock .bn-tab {
+    color: #57534e !important;
+    text-shadow: none !important;
+}
+
+html.light-mode #bottom-nav-dock .bn-tab-label {
+    color: #57534e !important;
+    font-weight: 600 !important;
+}
+
+html.light-mode #bottom-nav-dock .bn-tab .bn-tab-icon {
+    filter: drop-shadow(0 2px 3px rgba(60, 44, 24, 0.16));
+}
+
+/* Lock 3D SVG gradients in Light Mode against any stale cached overrides */
+html.light-mode #bottom-nav-dock .bn-icon-3d .bn3d-his-bg { fill: url(#bn3d-his-orb) !important; stroke: none !important; }
+html.light-mode #bottom-nav-dock .bn-icon-3d .bn3d-his-dial { fill: #064e3b !important; fill-opacity: 0.20 !important; stroke: none !important; }
+html.light-mode #bottom-nav-dock .bn-icon-3d .bn3d-his-pin { fill: #d1fae5 !important; stroke: none !important; }
+html.light-mode #bottom-nav-dock .bn-icon-3d .bn3d-acc-bg { fill: url(#bn3d-acc-orb) !important; stroke: none !important; }
+html.light-mode #bottom-nav-dock .bn-icon-3d .bn3d-acc-head,
+html.light-mode #bottom-nav-dock .bn-icon-3d .bn3d-acc-body { fill: url(#bn3d-acc-sil) !important; stroke: none !important; }
+html.light-mode #bottom-nav-dock .bn-icon-3d .bn3d-stripe { fill: #ffffff !important; fill-opacity: 0.78 !important; stroke: none !important; }
+html.light-mode #bottom-nav-dock .bn-icon-3d .bn3d-play { fill: #ffffff !important; stroke: none !important; }
+html.light-mode #bottom-nav-dock .bn-icon-3d .bn3d-white-stroke { stroke: #ffffff !important; fill: none !important; }
+
+html.light-mode #bottom-nav-dock .bn-tab.active,
+html.light-mode #bottom-nav-dock .bn-tab.active .bn-tab-label {
+    color: #b45309 !important;
+    font-weight: 700 !important;
+}
+
+html.light-mode #bottom-nav-dock .bn-tab.active .bn-tab-icon {
+    filter: brightness(1.04) saturate(1.1) drop-shadow(0 3px 6px rgba(217, 119, 6, 0.25));
+}
+
+html.light-mode #bottom-nav-dock .bn-tab::after {
+    background: linear-gradient(90deg, #f59e0b, #d97706);
+}
+
+/* Light Mode — Center Orb */
+html.light-mode #bottom-nav-dock .bn-center-circle {
+    background: linear-gradient(150deg, #fef08a 0%, #facc15 48%, #f59e0b 100%) !important;
+    border: none !important;
+    box-shadow:
+        0 6px 18px rgba(217, 119, 6, 0.34),
+        0 2px 6px rgba(146, 64, 14, 0.16),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.65) !important;
+}
+
+html.light-mode #bottom-nav-dock .bn-tab-center.active .bn-center-circle {
+    box-shadow:
+        0 8px 22px rgba(217, 119, 6, 0.44),
+        0 2px 8px rgba(180, 83, 9, 0.22),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.72) !important;
+}
+
+html.light-mode #bottom-nav-dock .bn-center-icon {
+    color: #0f172a !important;
+}
+
+html.light-mode #bottom-nav-dock .bn-center-indicator {
+    background: linear-gradient(90deg, #f59e0b, #d97706) !important;
+    box-shadow: 0 1px 6px rgba(217, 119, 6, 0.35) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #bottom-nav-dock .bn-noel-layer,
+    #bottom-nav-dock .bn-pn-dot,
+    #bottom-nav-dock .bn-tab.active .bn-tab-icon {
+        animation: none !important;
+    }
 }

@@ -13,7 +13,7 @@ const DEFAULT_HERO_SLIDES = [
         },
         "lang": "Vietsub Full",
         "name": "Avengers: Ngày Tận Thế",
-        "slug": "avengers-ngay-tan-the",
+        "slug": "biet-doi-sieu-anh-hung-5-ngay-tan-the",
         "tmdb": {
             "vote_average": 9.8
         },
@@ -35,7 +35,7 @@ const DEFAULT_HERO_SLIDES = [
         "imageUrl": "https://image.tmdb.org/t/p/original/tXNt66khUBZcusc22INKCeGRr4l.jpg",
         "thumbUrl": "https://image.tmdb.org/t/p/original/tXNt66khUBZcusc22INKCeGRr4l.jpg",
         "chieu_rap": true,
-        "movieSlug": "avengers-ngay-tan-the",
+        "movieSlug": "biet-doi-sieu-anh-hung-5-ngay-tan-the",
         "posterUrl": "https://image-fworker.momocdn.net/momo-external/c2653c30ed7a51c3374521fac5667c595be21abb1e8327cbdcb569d6c22de344",
         "thumb_url": "https://image.tmdb.org/t/p/original/tXNt66khUBZcusc22INKCeGRr4l.jpg",
         "originName": "Avengers: Doomsday",
@@ -422,10 +422,10 @@ async function loadHeroBanner() {
     // 2. Kiểm tra cache LocalStorage nếu có cấu hình Admin tùy chỉnh hợp lệ
     try {
         const cacheVersion = localStorage.getItem('aphim_hero_version');
-        if (cacheVersion !== 'v20261219_hero_v1') {
+        if (cacheVersion !== 'v20261223_hero_v2') {
             localStorage.removeItem('aphim_hero_autoslide_config');
             localStorage.removeItem('aphim_hero_desktop_config');
-            localStorage.setItem('aphim_hero_version', 'v20261219_hero_v1');
+            localStorage.setItem('aphim_hero_version', 'v20261223_hero_v2');
         }
         const desktopHeroConfig = localStorage.getItem('aphim_hero_desktop_config');
         if (desktopHeroConfig) {
@@ -476,8 +476,12 @@ function convertBannerToMovie(banner) {
     if (!banner) return null;
     const landscape = banner.imageUrl || banner.bannerUrl || banner.image || banner.thumb_url || banner.thumbUrl || '';
     const portrait = banner.posterUrl || banner.poster_url || banner.thumbUrl || banner.thumb_url || landscape;
+    const rawSlug = banner.movieSlug || banner.slug || '';
+    const resolvedSlug = (typeof window.resolveMovieSlugAlias === 'function')
+        ? window.resolveMovieSlugAlias(rawSlug)
+        : rawSlug;
     return {
-        slug: banner.movieSlug || banner.slug || '',
+        slug: resolvedSlug,
         name: banner.name || '',
         origin_name: banner.originName || banner.origin_name || '',
         thumb_url: landscape,
@@ -917,6 +921,36 @@ function renderThumbnails(movies) {
                 ? imageOptimizer.optimizeImageUrl(rawUrl, 300, 75)
                 : (typeof buildImageUrl === 'function' ? buildImageUrl(rawUrl, 300) : rawUrl));
 
+        const santaHtml = i === 0 ? `
+            <span class="noel-thumb-santa" aria-hidden="true">
+                <svg class="noel-thumb-santa-svg" viewBox="0 0 88 46" fill="none">
+                    <defs>
+                        <linearGradient id="noelSantaSuitHero" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#ef4444"/>
+                            <stop offset="100%" stop-color="#c81e2b"/>
+                        </linearGradient>
+                    </defs>
+                    <g class="noel-santa-leg">
+                        <path d="M26 34.5 L12.5 27.5 C10.5 26.5 10.5 23.2 12.8 22.5 L27 27.8 Z" fill="#dc2626" stroke="#3b1c12" stroke-width="2.2" stroke-linejoin="round"/>
+                        <ellipse cx="10.2" cy="23.8" rx="4.2" ry="5.6" transform="rotate(52 10.2 23.8)" fill="#2b1b15" stroke="#3b1c12" stroke-width="2.2"/>
+                        <ellipse cx="10.2" cy="23.8" rx="2.1" ry="3.2" transform="rotate(52 10.2 23.8)" fill="#140d0a"/>
+                    </g>
+                    <path d="M20.5 37 C20 26 28 20.5 37 20.5 C46 20.5 53.5 26 53 37 Z" fill="url(#noelSantaSuitHero)" stroke="#3b1c12" stroke-width="2.3" stroke-linejoin="round"/>
+                    <path d="M33.2 20.8 Q35.7 20.4 38.2 20.8 L38.2 36.8 L33.2 36.8 Z" fill="#231916"/>
+                    <rect x="31.8" y="29" width="7.6" height="6.2" rx="1.6" fill="#facc15" stroke="#3b1c12" stroke-width="1.9"/>
+                    <circle cx="58.5" cy="24.5" r="8.6" fill="#fed7aa" stroke="#3b1c12" stroke-width="2.3"/>
+                    <path d="M49.9 24.8 C50.3 32.8 54.4 35.8 58.6 35.8 C62.8 35.8 66.8 32.8 67.1 24.8 Q62.8 27.6 58.5 26.4 Q54.2 27.6 49.9 24.8 Z" fill="#ffffff" stroke="#3b1c12" stroke-width="2.1" stroke-linejoin="round"/>
+                    <circle cx="55.6" cy="22.8" r="1.45" fill="#2b1610"/>
+                    <circle cx="61.4" cy="22.8" r="1.45" fill="#2b1610"/>
+                    <circle cx="58.5" cy="25.2" r="2.05" fill="#fb7185"/>
+                    <path d="M49.2 15.8 C51 5.2 64.5 3.6 70.6 12.2 L68.8 15.8 Z" fill="#dc2626" stroke="#3b1c12" stroke-width="2.3" stroke-linejoin="round"/>
+                    <circle cx="73.2" cy="11.8" r="3.4" fill="#ffffff" stroke="#3b1c12" stroke-width="2.1"/>
+                    <rect x="47.2" y="13.5" width="22.2" height="5.2" rx="2.6" fill="#ffffff" stroke="#3b1c12" stroke-width="2.1"/>
+                    <rect x="24.5" y="33.2" width="12.6" height="9.2" rx="4.6" fill="#dc2626" stroke="#3b1c12" stroke-width="2.3"/>
+                    <rect x="53.6" y="33.2" width="12.6" height="9.2" rx="4.6" fill="#dc2626" stroke="#3b1c12" stroke-width="2.3"/>
+                </svg>
+            </span>` : '';
+
         return `
         <div class="hero-thumb-item flex-shrink-0 snap-start ${i === currentSlideIndex ? 'active hero-thumb-active' : ''}"
              data-slide-index="${i}"
@@ -924,6 +958,7 @@ function renderThumbnails(movies) {
              tabindex="0"
              title="${(movie.name || '').replace(/"/g, '&quot;')}"
              onclick="selectHeroThumbnail(${i})">
+            ${santaHtml}
             <div class="hero-thumb-poster responsive-thumb-width aspect-video rounded-md overflow-hidden bg-gray-900">
                 <img
                     alt="${(movie.name || '').replace(/"/g, '&quot;')}"

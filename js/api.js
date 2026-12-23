@@ -398,20 +398,76 @@ class MovieAPI {
                 // The backend should handle the format
                 return data;
                         } else {
-                const response = await this.fetchWithFallback(`/phim/${slug}`, {
-                    headers: { 'accept': 'application/json' }
-                });
-                const ophimData = await response.json();
-                
+                const rawSlug = String(slug || '').trim();
+                const canonicalSlug = (typeof window.resolveMovieSlugAlias === 'function')
+                    ? window.resolveMovieSlugAlias(rawSlug)
+                    : rawSlug;
+                const customEntry = (typeof window.getCustomMovieEntry === 'function')
+                    ? (window.getCustomMovieEntry(canonicalSlug) || window.getCustomMovieEntry(rawSlug))
+                    : null;
+
+                let ophimData = null;
+                try {
+                    const response = await this.fetchWithFallback(`/phim/${canonicalSlug}`, {
+                        headers: { 'accept': 'application/json' }
+                    });
+                    ophimData = await response.json();
+                } catch (primaryErr) {
+                    console.warn(`⚠️ [API] Primary lookup failed for ${canonicalSlug}:`, primaryErr.message);
+                }
+
                 // --- LẤY DỮ LIỆU TỪ NGUỒN PHỤ (SONG SONG ĐỂ TĂNG TỐC) ---
                 try {
-                    const fetchNguonC = this.fetchWithTimeout(`https://phim.nguonc.com/api/film/${slug}`, { timeout: 8000 })
+                    const vsmovCandidates = Array.from(new Set([canonicalSlug, rawSlug].filter(Boolean)));
+                    const fetchNguonC = this.fetchWithTimeout(`https://phim.nguonc.com/api/film/${canonicalSlug}`, { timeout: 8000 })
                         .then(res => res.ok ? res.json() : Promise.reject('NguonC error'));
                         
-                    const fetchVSMov = this.fetchWithTimeout(`https://vsmov.com/api/phim/${slug}`, { timeout: 8000 })
-                        .then(res => res.ok ? res.json() : Promise.reject('VSMov error'));
+                    const fetchVSMov = Promise.any(
+                        vsmovCandidates.map(s =>
+                            this.fetchWithTimeout(`https://vsmov.com/api/phim/${encodeURIComponent(s)}`, { timeout: 8000 })
+                                .then(async res => {
+                                    if (!res.ok) throw new Error('VSMov HTTP ' + res.status);
+                                    const json = await res.json();
+                                    if (json && json.status && Array.isArray(json.episodes) && json.episodes.length > 0) return json;
+                                    throw new Error('VSMov empty');
+                                })
+                        )
+                    );
 
                     const [ncResult, vsResult] = await Promise.allSettled([fetchNguonC, fetchVSMov]);
+
+                    if (!ophimData && customEntry) {
+                        ophimData = {
+                            status: true,
+                            msg: '',
+                            movie: { ...customEntry },
+                            episodes: Array.isArray(customEntry.episodes) ? customEntry.episodes.map(s => ({ ...s, server_data: (s.server_data || []).map(ep => ({ ...ep })) })) : []
+                        };
+                    }
+
+                    const appendUniqueServers = (targetArr, servers) => {
+                        if (!Array.isArray(targetArr) || !Array.isArray(servers)) return;
+                        const seenLinks = new Set();
+                        targetArr.forEach(s => (s.server_data || []).forEach(ep => {
+                            if (ep.link_m3u8) seenLinks.add(ep.link_m3u8);
+                            if (ep.link_embed) seenLinks.add(ep.link_embed);
+                        }));
+                        servers.forEach(srv => {
+                            const data = Array.isArray(srv.server_data) ? srv.server_data : [];
+                            if (data.length === 0) return;
+                            const isDup = data.every(ep =>
+                                (ep.link_m3u8 && seenLinks.has(ep.link_m3u8)) ||
+                                (!ep.link_m3u8 && ep.link_embed && seenLinks.has(ep.link_embed))
+                            );
+                            if (!isDup) {
+                                targetArr.push(srv);
+                                data.forEach(ep => {
+                                    if (ep.link_m3u8) seenLinks.add(ep.link_m3u8);
+                                    if (ep.link_embed) seenLinks.add(ep.link_embed);
+                                });
+                            }
+                        });
+                    };
 
                     // Xử lý dữ liệu NguonC (Nguồn 2, Nguồn 3)
                     if (ncResult.status === 'fulfilled' && ncResult.value && ncResult.value.status === 'success' && ncResult.value.movie && ncResult.value.movie.episodes) {
@@ -425,46 +481,85 @@ class MovieAPI {
                                 link_m3u8: it.m3u8 || ''
                             }))
                         }));
-                        mappedEps.forEach(ncServer => {
-                            if (ophimData.data && ophimData.data.item) {
-                                if (!ophimData.data.item.episodes) ophimData.data.item.episodes = [];
-                                ophimData.data.item.episodes.push(ncServer);
-                            } else if (ophimData.movie) {
-                                if (!ophimData.episodes) ophimData.episodes = [];
-                                ophimData.episodes.push(ncServer);
-                            }
-                        });
+                        if (!ophimData) {
+                            ophimData = {
+                                status: true,
+                                msg: '',
+                                movie: {
+                                    name: ncData.movie.name,
+                                    origin_name: ncData.movie.original_name,
+                                    slug: canonicalSlug,
+                                    thumb_url: ncData.movie.thumb_url,
+                                    poster_url: ncData.movie.poster_url,
+                                    content: ncData.movie.description,
+                                    quality: ncData.movie.quality,
+                                    lang: ncData.movie.language
+                                },
+                                episodes: mappedEps
+                            };
+                        } else if (ophimData.data && ophimData.data.item) {
+                            if (!ophimData.data.item.episodes) ophimData.data.item.episodes = [];
+                            appendUniqueServers(ophimData.data.item.episodes, mappedEps);
+                        } else if (ophimData.movie) {
+                            if (!ophimData.episodes) ophimData.episodes = [];
+                            appendUniqueServers(ophimData.episodes, mappedEps);
+                        }
                     }
 
                     // Xử lý dữ liệu VSMov (Nguồn 4, Nguồn 5...)
                     if (vsResult.status === 'fulfilled' && vsResult.value && vsResult.value.status && vsResult.value.episodes && vsResult.value.episodes.length > 0) {
                         const vsData = vsResult.value;
-                        if (ophimData.data && ophimData.data.item) {
+                        const cleanedVsServers = vsData.episodes
+                            .filter(s => s.server_data && s.server_data.length > 0)
+                            .map(s => ({
+                                ...s,
+                                server_name: s.server_name ? s.server_name.replace(/ #\d+/g, '').trim() : 'Vietsub'
+                            }));
+                        if (!ophimData) {
+                            ophimData = {
+                                status: true,
+                                msg: '',
+                                movie: { ...(vsData.movie || {}), slug: (vsData.movie && vsData.movie.slug) || canonicalSlug },
+                                episodes: cleanedVsServers
+                            };
+                        } else if (ophimData.data && ophimData.data.item) {
                             if (!ophimData.data.item.episodes) ophimData.data.item.episodes = [];
                             ophimData.data.item.episodes.forEach(s => {
                                 if (s.server_name) s.server_name = s.server_name.replace(/ #\d+/g, '').trim();
                             });
-                            vsData.episodes.forEach(vsServer => {
-                                if (vsServer.server_data && vsServer.server_data.length > 0) {
-                                    if (vsServer.server_name) vsServer.server_name = vsServer.server_name.replace(/ #\d+/g, '').trim();
-                                    ophimData.data.item.episodes.push(vsServer);
-                                }
-                            });
+                            appendUniqueServers(ophimData.data.item.episodes, cleanedVsServers);
                         } else if (ophimData.movie) {
                             if (!ophimData.episodes) ophimData.episodes = [];
                             ophimData.episodes.forEach(s => {
                                 if (s.server_name) s.server_name = s.server_name.replace(/ #\d+/g, '').trim();
                             });
-                            vsData.episodes.forEach(vsServer => {
-                                if (vsServer.server_data && vsServer.server_data.length > 0) {
-                                    if (vsServer.server_name) vsServer.server_name = vsServer.server_name.replace(/ #\d+/g, '').trim();
-                                    ophimData.episodes.push(vsServer);
-                                }
-                            });
+                            appendUniqueServers(ophimData.episodes, cleanedVsServers);
+                        }
+                    }
+
+                    // Merge backup servers from Custom Streams catalog when PhimAPI already had the movie
+                    if (ophimData && customEntry && Array.isArray(customEntry.episodes) && customEntry.episodes.length > 0) {
+                        if (ophimData.data && ophimData.data.item) {
+                            if (!ophimData.data.item.episodes) ophimData.data.item.episodes = [];
+                            appendUniqueServers(ophimData.data.item.episodes, customEntry.episodes);
+                        } else if (ophimData.movie) {
+                            if (!ophimData.episodes) ophimData.episodes = [];
+                            appendUniqueServers(ophimData.episodes, customEntry.episodes);
                         }
                     }
                 } catch (e) {
                     console.warn('⚠️ Lỗi gọi nguồn phụ song song:', e.message);
+                }
+
+                // Ensure watch.js (expects data.item.episodes) works directly without duplicate 404 fallback
+                if (ophimData && ophimData.movie && !ophimData.data) {
+                    const eps = Array.isArray(ophimData.episodes) ? ophimData.episodes : [];
+                    ophimData.data = {
+                        item: {
+                            ...ophimData.movie,
+                            episodes: eps
+                        }
+                    };
                 }
                 
                 return ophimData;

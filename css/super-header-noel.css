@@ -1,0 +1,588 @@
+/* ==========================================================================
+   APhim Super Synced Header (Noel + Borderless Reels) -> F:\Wesite Xem Phim
+   Applied consistently across all 9 #sofa-header pages (Dark + Light, Desktop + Mobile)
+   ========================================================================== */
+
+/* 1. Mini Santa Hat on Header Logo */
+#sofa-header .sofa-logo-link {
+    position: relative !important;
+    overflow: visible !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+#sofa-header .sofa-logo-link::after {
+    content: "" !important;
+    position: absolute !important;
+    top: -4px !important;
+    left: 4px !important;
+    width: 23px !important;
+    height: 19px !important;
+    transform: rotate(-10deg) !important;
+    transform-origin: 40% 80% !important;
+    pointer-events: none !important;
+    z-index: 20 !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 30' fill='none'%3E%3Cpath d='M5 21c2-9 9-14 16-11 4.5 1.8 7 5.5 8 9l-3.5 2.5H5z' fill='%23dc2626' stroke='%233b2219' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='19' r='3' fill='%23ffffff' stroke='%233b2219' stroke-width='1.8'/%3E%3Crect x='3' y='19' width='21' height='5' rx='2.5' fill='%23ffffff' stroke='%233b2219' stroke-width='2'/%3E%3C/svg%3E") !important;
+}
+
+/* 2. Red Velvet Gift-Box Login Button */
+html #sofa-header #authContainer .sofa-login-rect-btn,
+html.light-mode #sofa-header #authContainer .sofa-login-rect-btn {
+    position: relative !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    height: 40px !important;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 52%, #b91c1c 100%) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1.5px solid #ef4444 !important;
+    box-shadow: 0 2px 10px rgba(220, 38, 38, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    padding: 0 15px 0 25px !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+    border-radius: 10px !important;
+    white-space: nowrap !important;
+}
+
+html #sofa-header #authContainer .sofa-login-rect-btn:hover,
+html.light-mode #sofa-header #authContainer .sofa-login-rect-btn:hover {
+    background: linear-gradient(135deg, #f24d4d 0%, #df2929 52%, #bf1d1d 100%) !important;
+    border-color: #f05252 !important;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+    transform: translateY(-1px) !important;
+}
+
+html #sofa-header #authContainer .sofa-login-rect-btn::before,
+html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::before {
+    content: "" !important;
+    position: absolute !important;
+    top: -1px !important;
+    bottom: -1px !important;
+    left: 9px !important;
+    width: 6.5px !important;
+    background: linear-gradient(180deg, #fef08a 0%, #fbbf24 45%, #d97706 100%) !important;
+    border-left: 1px solid #fef9c3 !important;
+    border-right: 1px solid #b45309 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+html #sofa-header #authContainer .sofa-login-rect-btn::after,
+html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::after {
+    content: "" !important;
+    position: absolute !important;
+    top: -8.5px !important;
+    left: 1.5px !important;
+    width: 22px !important;
+    height: 15px !important;
+    pointer-events: none !important;
+    z-index: 20 !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24' fill='none'%3E%3Cpath d='M18 12.5c-4.2-5.4-10.2-5.4-10.2-2.1 0 3.3 5.5 3.9 10.2 2.1 4.7 1.8 10.2 1.2 10.2-2.1 0-3.3-6-3.3-10.2 2.1z' fill='%23fcd34d' stroke='%233b2219' stroke-width='1.9' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='12.5' r='2.9' fill='%23f59e0b' stroke='%233b2219' stroke-width='1.6'/%3E%3Ccircle cx='17.2' cy='11.6' r='0.9' fill='%23fef9c3'/%3E%3C/svg%3E") !important;
+}
+
+@media (max-width: 1023px) {
+    html #sofa-header #authContainer .sofa-login-rect-btn,
+    html.light-mode #sofa-header #authContainer .sofa-login-rect-btn {
+        height: 36px !important;
+        padding: 0 10px 0 22px !important;
+    }
+    html #sofa-header #authContainer .sofa-login-rect-btn::before,
+    html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::before {
+        left: 13px !important;
+        width: 5.5px !important;
+        top: 0 !important;
+        bottom: 0 !important;
+    }
+    html #sofa-header #authContainer .sofa-login-rect-btn::after,
+    html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::after {
+        top: -7.5px !important;
+        left: 6px !important;
+        width: 20px !important;
+        height: 13px !important;
+    }
+}
+
+/* 3. Borderless Animated Reels Nav Item (overrides any old red pill border across all pages) */
+html #sofa-header a.sofa-nav-item.reels-nav-pill,
+html #sofa-header.scrolled a.sofa-nav-item.reels-nav-pill,
+html.light-mode #sofa-header a.sofa-nav-item.reels-nav-pill,
+html.light-mode #sofa-header.scrolled a.sofa-nav-item.reels-nav-pill,
+html:not(.light-mode) #sofa-header a.sofa-nav-item.reels-nav-pill,
+html #sofa-header a.sofa-nav-item.reels-nav-pill:hover,
+html.light-mode #sofa-header a.sofa-nav-item.reels-nav-pill:hover,
+html #sofa-header a.sofa-nav-item.reels-nav-pill:focus,
+html #sofa-header a.sofa-nav-item.reels-nav-pill:active,
+#sofa-header .reels-nav-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 5px !important;
+    border-radius: 0 !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+}
+
+#sofa-header .reels-shimmer-text {
+    display: inline-flex !important;
+    align-items: center !important;
+    font-weight: 850 !important;
+    font-size: 13.5px !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1 !important;
+    user-select: none !important;
+}
+
+#sofa-header .reels-shimmer-text .reels-char {
+    display: inline-block !important;
+    color: #ff2b54 !important;
+    transform: translateZ(0) !important;
+    will-change: transform, color !important;
+    animation: reelsSilkyWave 2s cubic-bezier(0.4, 0, 0.2, 1) infinite !important;
+    animation-delay: calc(var(--char-index) * 0.12s) !important;
+}
+
+html.light-mode #sofa-header .reels-shimmer-text .reels-char {
+    color: #e11d48 !important;
+}
+
+@keyframes reelsSilkyWave {
+    0%, 100% {
+        color: #ff2b54;
+        transform: translateY(0) translateZ(0);
+    }
+    25% {
+        color: #ff6b8b;
+        transform: translateY(-1.5px) translateZ(0);
+    }
+    50% {
+        color: #ff2b54;
+        transform: translateY(0) translateZ(0);
+    }
+}
+
+#sofa-header .reels-flame-icon {
+    width: 15px !important;
+    height: 15px !important;
+    min-width: 15px !important;
+    vertical-align: middle !important;
+    display: inline-block !important;
+    flex-shrink: 0 !important;
+    filter: drop-shadow(0 1px 3px rgba(255, 43, 84, 0.3)) !important;
+    transform-origin: bottom center !important;
+    transform: translateZ(0) !important;
+    animation: reelsFlameSilky 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite alternate !important;
+}
+
+@keyframes reelsFlameSilky {
+    0% { transform: scale(0.95) rotate(-3deg) translateZ(0); }
+    100% { transform: scale(1.08) rotate(3deg) translateZ(0); }
+}
+
+/* Keep header links cleanly aligned on one row across subpages */
+#sofa-header .sofa-nav-links {
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+}
+#sofa-header .sofa-nav-item {
+    white-space: nowrap !important;
+}
+
+/* 4. Mobile Top Seamless Header (no divider bar/shadow until scrolled down) */
+@media (max-width: 1023px) {
+    body.has-desktop-hero #sofa-header:not(.scrolled),
+    html.light-mode body.has-desktop-hero #sofa-header:not(.scrolled) {
+        background: transparent !important;
+        background-color: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        border: none !important;
+        border-bottom: none !important;
+        box-shadow: none !important;
+        transition: background 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                    background-color 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                    backdrop-filter 0.28s ease,
+                    -webkit-backdrop-filter 0.28s ease,
+                    border-color 0.28s ease,
+                    box-shadow 0.28s ease !important;
+    }
+
+    body.has-desktop-hero #sofa-header.scrolled {
+        background: rgba(13, 18, 30, 0.92) !important;
+        background-color: rgba(13, 18, 30, 0.92) !important;
+        backdrop-filter: blur(18px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.52) !important;
+    }
+
+    html.light-mode body.has-desktop-hero #sofa-header.scrolled {
+        background: rgba(245, 240, 230, 0.95) !important;
+        background-color: rgba(245, 240, 230, 0.95) !important;
+        backdrop-filter: blur(18px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
+        border-bottom: 1px solid #e7e0d3 !important;
+        box-shadow: 0 4px 18px rgba(78, 64, 45, 0.09) !important;
+    }
+}
+
+/* 5. Canonical Desktop & Tablet Header Geometry Lock (pixel-identical to index.html across all 9 pages) */
+html:not(.ap-scroll-locked) {
+    overflow-y: scroll !important;
+    scrollbar-gutter: stable !important;
+}
+
+/* Unify scrollbar width (6px) across ALL 9 pages (fixes 9px shift between index.html 15px vs design-tokens.css 6px) */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track {
+    background: #141622;
+}
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 9999px;
+}
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+    background: #fcd576;
+}
+html.light-mode::-webkit-scrollbar-track,
+html.light-mode body::-webkit-scrollbar-track {
+    background: #efe8da;
+}
+html.light-mode::-webkit-scrollbar-thumb,
+html.light-mode body::-webkit-scrollbar-thumb {
+    background: rgba(120, 100, 72, 0.28);
+}
+
+/* 6. Seamless Header Blend ("hòa trộn") Matching Homepage Across Subpages */
+html:not(.light-mode) body:not(.has-desktop-hero):not(.page-phim-detail) #sofa-header:not(.scrolled),
+html:not(.light-mode) body:not(.has-desktop-hero):not(.page-phim-detail) header#sofa-header:not(.scrolled),
+html.light-mode body:not(.has-desktop-hero):not(.page-phim-detail) #sofa-header:not(.scrolled),
+html.light-mode body:not(.has-desktop-hero):not(.page-phim-detail) header#sofa-header:not(.scrolled) {
+    background: transparent !important;
+    background-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: none !important;
+    border-bottom: none !important;
+    box-shadow: none !important;
+    transition: background 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                backdrop-filter 0.28s ease,
+                -webkit-backdrop-filter 0.28s ease,
+                box-shadow 0.28s ease !important;
+}
+
+html:not(.light-mode) body:not(.has-desktop-hero):not(.page-phim-detail) #sofa-header.scrolled,
+html:not(.light-mode) body:not(.has-desktop-hero):not(.page-phim-detail) header#sofa-header.scrolled {
+    background: rgba(20, 24, 36, 0.88) !important;
+    background-color: rgba(20, 24, 36, 0.88) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    border-bottom: none !important;
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+html.light-mode body:not(.has-desktop-hero):not(.page-phim-detail) #sofa-header.scrolled,
+html.light-mode body:not(.has-desktop-hero):not(.page-phim-detail) header#sofa-header.scrolled {
+    background: rgba(245, 240, 230, 0.92) !important;
+    background-color: rgba(245, 240, 230, 0.92) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    border-bottom: none !important;
+    box-shadow: inset 0 -1px 0 rgba(220, 205, 185, 0.65) !important;
+}
+
+/* Soft blended glass pills (Search Bar, Inner Filter Pill, Bell Circle) in Dark Mode */
+html:not(.light-mode) #sofa-header .sofa-desktop-search-form {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+html:not(.light-mode) #sofa-header .sofa-desktop-search-form:focus-within {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: #fcd576 !important;
+    box-shadow: 0 0 14px rgba(252, 213, 118, 0.25) !important;
+}
+html:not(.light-mode) #sofa-header .sofa-desktop-search-icon {
+    color: rgba(255, 255, 255, 0.65) !important;
+}
+html:not(.light-mode) #sofa-header .sofa-desktop-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.55) !important;
+}
+html:not(.light-mode) #sofa-header .sofa-inner-filter-btn {
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: rgba(255, 255, 255, 0.90) !important;
+}
+html:not(.light-mode) #sofa-header .sofa-inner-filter-btn:hover {
+    background: #fcd576 !important;
+    border-color: #fcd576 !important;
+    color: #0d0f1a !important;
+}
+html:not(.light-mode) #sofa-header .sofa-icon-circle-btn {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    color: #ffffff !important;
+}
+html:not(.light-mode) #sofa-header .sofa-icon-circle-btn:hover {
+    background-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+html #sofa-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 64px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 9999 !important;
+    box-sizing: border-box !important;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+html #sofa-header .sofa-header-container {
+    max-width: 1540px !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 24px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 16px !important;
+    box-sizing: border-box !important;
+}
+
+html #sofa-header .sofa-header-left-group {
+    display: flex !important;
+    align-items: center !important;
+    gap: 18px !important;
+    flex-shrink: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+}
+
+html #sofa-header .sofa-left-section {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+}
+
+html #sofa-header .sofa-menu-btn {
+    padding: 4px !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+html #sofa-header .sofa-menu-btn svg {
+    width: 28px !important;
+    height: 28px !important;
+    stroke-width: 2.5 !important;
+}
+
+html #sofa-header .sofa-logo-img {
+    height: 40px !important;
+    width: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+html #sofa-header .sofa-nav-links {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin: 0 0 0 4px !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+    flex-wrap: nowrap !important;
+    white-space: nowrap !important;
+}
+
+html #sofa-header .sofa-nav-item {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    height: 64px !important;
+    line-height: 64px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+}
+
+html #sofa-header a.sofa-nav-item.reels-nav-pill {
+    height: 30px !important;
+    line-height: 1 !important;
+    margin: auto 2px !important;
+    padding: 0 5px !important;
+}
+
+html #sofa-header .sofa-dropdown {
+    position: relative !important;
+    height: 64px !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+}
+
+html #sofa-header .sofa-dropdown-arrow {
+    width: 22px !important;
+    height: 22px !important;
+    flex-shrink: 0 !important;
+}
+
+html #sofa-header .sofa-right-section {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+}
+
+html #sofa-header .sofa-desktop-search-form {
+    height: 40px !important;
+    width: 360px !important;
+    max-width: 360px !important;
+    min-width: 180px !important;
+    padding: 0 4px 0 14px !important;
+    margin: 0 !important;
+    border-radius: 20px !important;
+    box-sizing: border-box !important;
+    flex-shrink: 1 !important;
+}
+
+html #sofa-header .sofa-icon-circle-btn {
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+html #sofa-header #authContainer {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+}
+
+@media (max-width: 1536px) {
+    html #sofa-header .sofa-header-left-group {
+        gap: 14px !important;
+    }
+    html #sofa-header .sofa-nav-links {
+        gap: 10px !important;
+        margin-left: 0 !important;
+    }
+    html #sofa-header .sofa-nav-item {
+        font-size: 13px !important;
+    }
+    html #sofa-header .sofa-desktop-search-form {
+        width: 250px !important;
+        max-width: 250px !important;
+        padding: 0 3px 0 10px !important;
+    }
+}
+
+@media (max-width: 1440px) {
+    html #sofa-header .sofa-header-left-group {
+        gap: 10px !important;
+    }
+    html #sofa-header .sofa-nav-links {
+        gap: 6px !important;
+    }
+    html #sofa-header .sofa-nav-item {
+        font-size: 12.5px !important;
+    }
+    html #sofa-header .sofa-desktop-search-form {
+        width: 210px !important;
+        max-width: 210px !important;
+        padding: 0 3px 0 10px !important;
+    }
+}
+
+@media (max-width: 1380px) {
+    html #sofa-header .sofa-header-container {
+        padding: 0 16px !important;
+        height: 100% !important;
+    }
+    html #sofa-header .sofa-header-left-group {
+        flex: none !important;
+        gap: 8px !important;
+    }
+    html #sofa-header .sofa-nav-links {
+        display: none !important;
+    }
+    html #sofa-header .sofa-logo-img {
+        height: 32px !important;
+    }
+    html #sofa-header .sofa-right-section {
+        gap: 8px !important;
+    }
+    html #sofa-header .sofa-icon-circle-btn {
+        width: 38px !important;
+        height: 38px !important;
+    }
+    html #sofa-header .sofa-desktop-search-form,
+    html #sofa-header .sofa-filter-btn {
+        display: none !important;
+    }
+    html #sofa-header .sofa-mobile-search-btn {
+        display: flex !important;
+    }
+    html #sofa-header #authContainer .sofa-login-rect-btn,
+    html.light-mode #sofa-header #authContainer .sofa-login-rect-btn {
+        height: 36px !important;
+        padding: 0 12px 0 23px !important;
+        font-size: 13px !important;
+    }
+    html #sofa-header #authContainer .sofa-login-rect-btn::before,
+    html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::before {
+        left: 9px !important;
+        width: 5.5px !important;
+        top: 0 !important;
+        bottom: 0 !important;
+    }
+    html #sofa-header #authContainer .sofa-login-rect-btn::after,
+    html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::after {
+        top: -7.5px !important;
+        left: 2px !important;
+        width: 20px !important;
+        height: 13px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    html #sofa-header .sofa-header-container {
+        padding: 0 12px !important;
+    }
+}

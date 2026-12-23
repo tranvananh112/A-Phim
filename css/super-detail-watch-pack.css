@@ -1,0 +1,967 @@
+/* ==========================================================================
+   APhim Super Detail & Watch Pack -> F:\Wesite Xem Phim
+   Synced across /movie-detail.html & /watch.html (Desktop + Mobile, Dark + Light)
+   ========================================================================== */
+
+/* 1. HEADER NOEL SYNC: Mũ Noel trên Logo APhim + Nút Đăng nhập hộp quà đỏ + Bỏ viền đỏ Reels */
+#sofa-header .sofa-logo-link {
+    position: relative !important;
+    overflow: visible !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+#sofa-header .sofa-logo-link::after {
+    content: "" !important;
+    position: absolute !important;
+    top: -4px !important;
+    left: 4px !important;
+    width: 23px !important;
+    height: 19px !important;
+    transform: rotate(-10deg) !important;
+    transform-origin: 40% 80% !important;
+    pointer-events: none !important;
+    z-index: 20 !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 30' fill='none'%3E%3Cpath d='M5 21c2-9 9-14 16-11 4.5 1.8 7 5.5 8 9l-3.5 2.5H5z' fill='%23dc2626' stroke='%233b2219' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='19' r='3' fill='%23ffffff' stroke='%233b2219' stroke-width='1.8'/%3E%3Crect x='3' y='19' width='21' height='5' rx='2.5' fill='%23ffffff' stroke='%233b2219' stroke-width='2'/%3E%3C/svg%3E") !important;
+}
+
+html #sofa-header #authContainer .sofa-login-rect-btn,
+html.light-mode #sofa-header #authContainer .sofa-login-rect-btn {
+    position: relative !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    height: 40px !important;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 52%, #b91c1c 100%) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1.5px solid #ef4444 !important;
+    box-shadow: 0 2px 10px rgba(220, 38, 38, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    padding: 0 15px 0 25px !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+html #sofa-header #authContainer .sofa-login-rect-btn:hover,
+html.light-mode #sofa-header #authContainer .sofa-login-rect-btn:hover {
+    background: linear-gradient(135deg, #f24d4d 0%, #df2929 52%, #bf1d1d 100%) !important;
+    border-color: #f05252 !important;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+    transform: translateY(-1px) !important;
+}
+
+html #sofa-header #authContainer .sofa-login-rect-btn::before,
+html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::before {
+    content: "" !important;
+    position: absolute !important;
+    top: -1px !important;
+    bottom: -1px !important;
+    left: 9px !important;
+    width: 6.5px !important;
+    background: linear-gradient(180deg, #fef08a 0%, #fbbf24 45%, #d97706 100%) !important;
+    border-left: 1px solid #fef9c3 !important;
+    border-right: 1px solid #b45309 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+html #sofa-header #authContainer .sofa-login-rect-btn::after,
+html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::after {
+    content: "" !important;
+    position: absolute !important;
+    top: -8.5px !important;
+    left: 1.5px !important;
+    width: 22px !important;
+    height: 15px !important;
+    pointer-events: none !important;
+    z-index: 20 !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24' fill='none'%3E%3Cpath d='M18 12.5c-4.2-5.4-10.2-5.4-10.2-2.1 0 3.3 5.5 3.9 10.2 2.1 4.7 1.8 10.2 1.2 10.2-2.1 0-3.3-6-3.3-10.2 2.1z' fill='%23fcd34d' stroke='%233b2219' stroke-width='1.9' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='12.5' r='2.9' fill='%23f59e0b' stroke='%233b2219' stroke-width='1.6'/%3E%3Ccircle cx='17.2' cy='11.6' r='0.9' fill='%23fef9c3'/%3E%3C/svg%3E") !important;
+}
+
+@media (max-width: 1023px) {
+    html #sofa-header #authContainer .sofa-login-rect-btn,
+    html.light-mode #sofa-header #authContainer .sofa-login-rect-btn {
+        height: 36px !important;
+        padding: 0 10px 0 22px !important;
+    }
+    html #sofa-header #authContainer .sofa-login-rect-btn::before,
+    html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::before {
+        left: 13px !important;
+        width: 5.5px !important;
+        top: 0 !important;
+        bottom: 0 !important;
+    }
+    html #sofa-header #authContainer .sofa-login-rect-btn::after,
+    html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::after {
+        top: -7.5px !important;
+        left: 6px !important;
+        width: 20px !important;
+        height: 13px !important;
+    }
+}
+
+html #sofa-header a.sofa-nav-item.reels-nav-pill,
+html #sofa-header.scrolled a.sofa-nav-item.reels-nav-pill,
+html.light-mode #sofa-header a.sofa-nav-item.reels-nav-pill:not(.sofa-login-rect-btn):not(.nav-auth-btn),
+html #sofa-header a.sofa-nav-item.reels-nav-pill:hover,
+html.light-mode #sofa-header a.sofa-nav-item.reels-nav-pill:not(.sofa-login-rect-btn):not(.nav-auth-btn):hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 5px !important;
+    border-radius: 0 !important;
+}
+
+/* 2. /movie-detail.html: Nút "Xem ngay" đỏ nhung tuyết trắng đồng bộ nút Play Hero */
+body.page-phim-detail .movie-actions-container a#watchNowBtn,
+html.light-mode body.page-phim-detail .movie-actions-container a#watchNowBtn,
+html:not(.light-mode) body.page-phim-detail .movie-actions-container a#watchNowBtn {
+    position: relative !important;
+    overflow: hidden !important;
+    height: 44px !important;
+    padding: 3px 26px 0 !important;
+    gap: 8px !important;
+    border-radius: 9999px !important;
+    border: 2px solid rgba(255, 255, 255, 0.9) !important;
+    background-color: #dc2626 !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 44' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L220,0 L220,9.5 C196,12 172,11.5 148,7.4 C126,4.2 106,12 84,11.2 C62,10.5 46,4.5 26,8.4 C12,10.8 4,9.8 0,9 Z' fill='%23ffffff' fill-opacity='0.94'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #f87171 0%, #ef4444 30%, #dc2626 70%, #b91c1c 100%) !important;
+    box-shadow: 0 8px 22px -4px rgba(220, 38, 38, 0.56), 0 0 18px rgba(239, 68, 68, 0.34), inset 0 -2px 5px rgba(127, 29, 29, 0.28) !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+body.page-phim-detail .movie-actions-container a#watchNowBtn:hover,
+html.light-mode body.page-phim-detail .movie-actions-container a#watchNowBtn:hover,
+html:not(.light-mode) body.page-phim-detail .movie-actions-container a#watchNowBtn:hover {
+    transform: translateY(-1.5px) scale(1.02) !important;
+    filter: brightness(1.05) !important;
+    box-shadow: 0 12px 26px -4px rgba(220, 38, 38, 0.68), 0 0 24px rgba(248, 113, 113, 0.48) !important;
+}
+
+body.page-phim-detail .movie-actions-container a#watchNowBtn span,
+html.light-mode body.page-phim-detail .movie-actions-container a#watchNowBtn span,
+html:not(.light-mode) body.page-phim-detail .movie-actions-container a#watchNowBtn span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    font-size: 14.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.01em !important;
+    text-shadow: 0 1px 3px rgba(127, 29, 29, 0.55) !important;
+    position: relative !important;
+    z-index: 2 !important;
+}
+
+body.page-phim-detail .movie-actions-container a#watchNowBtn svg,
+body.page-phim-detail .movie-actions-container a#watchNowBtn svg path,
+html.light-mode body.page-phim-detail .movie-actions-container a#watchNowBtn svg,
+html.light-mode body.page-phim-detail .movie-actions-container a#watchNowBtn svg path,
+html:not(.light-mode) body.page-phim-detail .movie-actions-container a#watchNowBtn svg,
+html:not(.light-mode) body.page-phim-detail .movie-actions-container a#watchNowBtn svg path {
+    fill: #ffffff !important;
+    color: #ffffff !important;
+    stroke: none !important;
+    width: 16px !important;
+    height: 16px !important;
+    position: relative !important;
+    z-index: 2 !important;
+    filter: drop-shadow(0 1px 2px rgba(127, 29, 29, 0.48)) !important;
+}
+
+/* Mobile action buttons polish (synced from APhim Super phim-detail-extracted.css) */
+@media (max-width: 767px) {
+    body.page-phim-detail .movie-actions-container #watchNowBtn,
+    body.page-phim-detail .movie-actions-container #headerRatingBtn {
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+    html:not(.light-mode) body.page-phim-detail .movie-actions-container button:not(#watchNowBtn):not(#headerRatingBtn),
+    html:not(.light-mode) body.page-phim-detail .movie-actions-container a:not(#watchNowBtn):not(#headerRatingBtn) {
+        background: rgba(15, 23, 42, 0.68) !important;
+        border: 1px solid rgba(255, 255, 255, 0.16) !important;
+        color: #f8fafc !important;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.36) !important;
+    }
+    html.light-mode body.page-phim-detail .movie-actions-container button:not(#watchNowBtn):not(#headerRatingBtn),
+    html.light-mode body.page-phim-detail .movie-actions-container a:not(#watchNowBtn):not(#headerRatingBtn) {
+        background-color: rgba(255, 255, 255, 0.92) !important;
+        border: 1px solid rgba(190, 176, 154, 0.55) !important;
+        color: #292524 !important;
+        box-shadow: 0 2px 8px rgba(45, 35, 20, 0.08) !important;
+    }
+}
+
+/* 3. Nhãn FULL HD trên poster lớn (/movie-detail.html) & Song Ngữ sidebar (/watch.html) */
+body #posterQualityBadge.cinematic-gold-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 24px !important;
+    min-height: 24px !important;
+    line-height: 1 !important;
+    padding: 5.5px 10px 2px !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.7px !important;
+    border-radius: 6px !important;
+    border: none !important;
+    box-sizing: border-box !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.32) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='sr' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.93'/%3E%3Cstop offset='100%25' stop-color='%23ffe4e6' stop-opacity='0.8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,0 L100,0 L100,19 Q75,30 50,14 Q25,30 0,19 Z' fill='url(%23sr)'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #f87171 0%, #ef4444 26%, #dc2626 68%, #b91c1c 100%) !important;
+    box-shadow: 0 3px 10px rgba(185, 28, 28, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+}
+
+@media (max-width: 639.98px) {
+    body #posterQualityBadge.cinematic-gold-badge {
+        top: 10px !important;
+        left: 10px !important;
+        height: 21px !important;
+        min-height: 21px !important;
+        padding: 4.5px 8.5px 1.5px !important;
+        font-size: 9.5px !important;
+        border-radius: 5px !important;
+    }
+}
+
+body #sidebar-poster-badge {
+    border: none !important;
+    padding: 4px 6.5px 1.5px !important;
+    border-radius: 4.5px !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 1.5px rgba(46, 16, 101, 0.4) !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='sv' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='0.92'/%3E%3Cstop offset='100%25' stop-color='%23f3e8ff' stop-opacity='0.78'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,0 L100,0 L100,18 Q75,28 50,13 Q25,28 0,18 Z' fill='url(%23sv)'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #c084fc 0%, #a855f7 26%, #9333ea 68%, #7e22ce 100%) !important;
+    box-shadow: 0 2px 7px rgba(126, 34, 206, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+}
+
+/* 4. Dây đèn nháy Noel mini trên mép trên thẻ "Các Bản Chiếu" (/movie-detail.html) */
+#versions-container .ap-version-card::before,
+#versions-container .ap-version-card::after {
+    content: "" !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 11px !important;
+    pointer-events: none !important;
+    z-index: 12 !important;
+    background-repeat: repeat-x !important;
+    background-position: left top !important;
+    background-size: 200px 11px !important;
+    will-change: opacity;
+}
+
+#versions-container .ap-version-card::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='11' viewBox='0 0 200 11'%3E%3Cdefs%3E%3CradialGradient id='gr' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23ff5a5f' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%23ef4444' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='gg' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%2334d399' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%2322c55e' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M0,1.2 Q28,6.2 58,1.0 T124,1.0 T190,1.0 L200,1.6' fill='none' stroke='%239ec5fe' stroke-opacity='0.58' stroke-width='1.05'/%3E%3Cellipse cx='29' cy='4.3' rx='7' ry='4.2' fill='url(%23gr)'/%3E%3Cellipse cx='29' cy='4.1' rx='3.1' ry='2.0' fill='%23ef4444'/%3E%3Cellipse cx='28.3' cy='3.6' rx='1.0' ry='0.6' fill='%23fecaca'/%3E%3Cellipse cx='124' cy='4.3' rx='7' ry='4.2' fill='url(%23gg)'/%3E%3Cellipse cx='124' cy='4.1' rx='3.1' ry='2.0' fill='%2322c55e'/%3E%3Cellipse cx='123.3' cy='3.6' rx='1.0' ry='0.6' fill='%23bbf7d0'/%3E%3C/svg%3E") !important;
+    animation: noelMiniCardTwinkleA 2.4s ease-in-out infinite !important;
+}
+
+#versions-container .ap-version-card::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='11' viewBox='0 0 200 11'%3E%3Cdefs%3E%3CradialGradient id='gy' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23fde047' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%23eab308' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='gb' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%2360a5fa' stop-opacity='0.85'/%3E%3Cstop offset='100%25' stop-color='%233b82f6' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cellipse cx='76' cy='4.3' rx='7' ry='4.2' fill='url(%23gy)'/%3E%3Cellipse cx='76' cy='4.1' rx='3.1' ry='2.0' fill='%23f59e0b'/%3E%3Cellipse cx='75.3' cy='3.6' rx='1.0' ry='0.6' fill='%23fef08a'/%3E%3Cellipse cx='172' cy='4.3' rx='7' ry='4.2' fill='url(%23gb)'/%3E%3Cellipse cx='172' cy='4.1' rx='3.1' ry='2.0' fill='%233b82f6'/%3E%3Cellipse cx='171.3' cy='3.6' rx='1.0' ry='0.6' fill='%23bfdbfe'/%3E%3C/svg%3E") !important;
+    animation: noelMiniCardTwinkleB 2.4s ease-in-out infinite !important;
+}
+
+#versions-container .ap-version-card:nth-child(even)::before,
+#versions-container .ap-version-card:nth-child(even)::after {
+    animation-delay: -1.2s !important;
+}
+
+@keyframes noelMiniCardTwinkleA { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes noelMiniCardTwinkleB { 0%, 100% { opacity: 0.42; } 50% { opacity: 1; } }
+
+/* 5. Ô Chọn Tập & Tập FULL phủ tuyết gợn sóng (Đồng bộ cả /movie-detail.html & /watch.html, Desktop + Mobile, Dark + Light) */
+html body #episodes-desktop a,
+html body #episodes-mobile a,
+html body #episode-list button,
+html body #episode-list a,
+html body .ep-btn,
+html body .ep-grid-btn,
+html body a.server-episode-item {
+    position: relative !important;
+    overflow: hidden !important;
+    height: 33px !important;
+    min-height: 33px !important;
+    border-radius: 8px !important;
+    padding: 7px 9px 5px !important;
+    font-size: 12px !important;
+    line-height: 1.15 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    background-color: #1f2436 !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L200,0 L200,7 Q168,11.5 136,6 Q102,11.5 74,5 Q40,11.5 0,7 Z' fill='%23ffffff' fill-opacity='0.22'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #272d44 0%, #1f2436 55%, #181c2b 100%) !important;
+    color: #f1f5f9 !important;
+    -webkit-text-fill-color: #f1f5f9 !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+}
+
+@media (max-width: 639px) {
+    html body #episodes-mobile a,
+    html body #episode-list button,
+    html body #episode-list a,
+    html body .ep-btn,
+    html body .ep-grid-btn {
+        height: 30px !important;
+        min-height: 30px !important;
+        font-size: 11.5px !important;
+        padding: 6px 8px 4px !important;
+        border-radius: 8px !important;
+    }
+}
+
+html.light-mode body #episodes-desktop a,
+html.light-mode body #episodes-mobile a,
+html.light-mode body #episode-list button,
+html.light-mode body #episode-list button:not(.active),
+html.light-mode body #episode-list a,
+html.light-mode body .ep-btn,
+html.light-mode body .ep-grid-btn,
+html.light-mode body a.server-episode-item {
+    border: 1px solid #dfd3c0 !important;
+    background-color: #f4ece0 !important;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L200,0 L200,7 Q168,11.5 136,6 Q102,11.5 74,5 Q40,11.5 0,7 Z' fill='%23ffffff'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #ffffff 0%, #ffffff 10%, #f6efe3 13%, #eee4d4 68%, #e6dac6 100%) !important;
+    color: #1c1917 !important;
+    -webkit-text-fill-color: #1c1917 !important;
+    box-shadow: 0 1px 4px rgba(78, 64, 45, 0.07) !important;
+}
+
+html body #episodes-desktop a:hover,
+html body #episodes-mobile a:hover,
+html body #episodes-desktop a.active,
+html body #episodes-mobile a.active,
+html body #episodes-desktop a[href*="tap-full"],
+html body #episodes-mobile a[href*="tap-full"],
+html body #episode-list button:hover,
+html body #episode-list button:not(.active):hover,
+html body #episode-list button.active,
+html body #episode-list a:hover,
+html body #episode-list a.active,
+html body .ep-btn:hover,
+html body .ep-btn.active,
+html body .ep-grid-btn:hover,
+html body .ep-grid-btn.active,
+html body a.server-episode-item:hover,
+html body a.server-episode-item.active,
+html.light-mode body #episodes-desktop a:hover,
+html.light-mode body #episodes-mobile a:hover,
+html.light-mode body #episodes-desktop a.active,
+html.light-mode body #episodes-mobile a.active,
+html.light-mode body #episodes-desktop a[href*="tap-full"],
+html.light-mode body #episodes-mobile a[href*="tap-full"],
+html.light-mode body #episode-list button:hover,
+html.light-mode body #episode-list button:not(.active):hover,
+html.light-mode body #episode-list button.active,
+html.light-mode body #episode-list a:hover,
+html.light-mode body #episode-list a.active,
+html.light-mode body .ep-btn:hover,
+html.light-mode body .ep-btn.active,
+html.light-mode body .ep-grid-btn:hover,
+html.light-mode body .ep-grid-btn.active,
+html.light-mode body a.server-episode-item:hover,
+html.light-mode body a.server-episode-item.active {
+    border: 1px solid #f59e0b !important;
+    background-color: #f59e0b !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L200,0 L200,7 Q168,11.5 136,6 Q102,11.5 74,5 Q40,11.5 0,7 Z' fill='%23fffbf2'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #fffbf2 0%, #fffbf2 10%, #fbbf24 13%, #f59e0b 68%, #ea9305 100%) !important;
+    color: #1c1917 !important;
+    -webkit-text-fill-color: #1c1917 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.26) !important;
+}
+
+html body #episodes-desktop a:hover svg,
+html body #episodes-mobile a:hover svg,
+html body #episodes-desktop a.active svg,
+html body #episodes-mobile a.active svg,
+html body #episode-list button.active svg,
+html.light-mode body #episodes-desktop a.active svg,
+html.light-mode body #episodes-mobile a.active svg,
+html.light-mode body #episode-list button.active svg {
+    fill: #1c1917 !important;
+    color: #1c1917 !important;
+}
+
+/* 6. Nhãn poster phim liên quan / đề xuất đồng bộ Noel */
+body .card-bottom-pills-center {
+    bottom: 0 !important;
+    border-top-left-radius: 5px !important;
+    border-top-right-radius: 5px !important;
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    border: none !important;
+    height: 17px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    box-shadow: 0 -1.5px 6px rgba(0, 0, 0, 0.3) !important;
+    background: transparent !important;
+}
+
+body .card-bottom-pills-center .badge-seg-sub,
+body .card-bottom-pills-center .badge-seg-tm,
+body .card-bottom-pills-center .badge-seg-lt {
+    height: 100% !important;
+    line-height: 1 !important;
+    padding: 3px 7.5px 1px !important;
+    font-size: 9px !important;
+    font-weight: 800 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.3) !important;
+    border: none !important;
+    background-repeat: no-repeat !important;
+    background-size: 100% 100% !important;
+}
+
+body .card-bottom-pills-center .badge-seg-sub {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L100,0 L100,17 Q75,27 50,12 Q25,27 0,17 Z' fill='%23ffffff' fill-opacity='0.9'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #f87171 0%, #ef4444 26%, #dc2626 68%, #b91c1c 100%) !important;
+}
+
+body .card-bottom-pills-center .badge-seg-tm {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L100,0 L100,17 Q75,27 50,12 Q25,27 0,17 Z' fill='%23ffffff' fill-opacity='0.9'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #4ade80 0%, #22c55e 26%, #16a34a 68%, #15803d 100%) !important;
+}
+
+body .card-bottom-pills-center .badge-seg-lt {
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L100,0 L100,17 Q75,27 50,12 Q25,27 0,17 Z' fill='%23ffffff' fill-opacity='0.9'/%3E%3C/svg%3E"),
+        linear-gradient(180deg, #38bdf8 0%, #0ea5e9 26%, #0284c7 68%, #0369a1 100%) !important;
+}
+
+/* 7. /watch.html: Đồng bộ ô thông tin phim bên phải & Player khung điện ảnh (từ APhim Super watch-page.css) */
+#aphim-player-wrapper {
+    border-radius: 14px 14px 0 0;
+    overflow: hidden;
+    box-shadow: none;
+}
+
+@media (max-width: 767px) {
+    #aphim-player-wrapper {
+        border-radius: 0;
+        box-shadow: none;
+    }
+    #main-movie-info-card {
+        border-radius: 14px !important;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1399px) {
+    #main-movie-info-card.is-height-synced {
+        padding: 16px 16px 14px !important;
+        scrollbar-width: thin !important;
+        scrollbar-color: rgba(148, 163, 184, 0.35) transparent !important;
+        overscroll-behavior: contain !important;
+    }
+    #main-movie-info-card.is-height-synced::-webkit-scrollbar { width: 5px !important; }
+    #main-movie-info-card.is-height-synced::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35) !important; border-radius: 999px !important; }
+    #main-movie-info-card.is-height-synced::-webkit-scrollbar-track { background: transparent !important; }
+    #main-movie-info-card.is-height-synced > div.flex.gap-4 { gap: 12px !important; }
+    #main-movie-info-card.is-height-synced > div.flex.gap-4 > div:first-child { width: 82px !important; }
+    #main-movie-info-card.is-height-synced .ap-watch-genres-row {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        scrollbar-width: none !important;
+        gap: 4px !important;
+        max-width: 100% !important;
+    }
+    #main-movie-info-card.is-height-synced .ap-watch-genres-row::-webkit-scrollbar { display: none !important; }
+    #main-movie-info-card.is-height-synced .ap-watch-genre-tag { white-space: nowrap !important; flex-shrink: 0 !important; }
+    #main-movie-info-card.is-height-synced #sidebar-description-text {
+        -webkit-line-clamp: 3 !important;
+        line-height: 1.45 !important;
+        font-size: 12.5px !important;
+    }
+    #main-movie-info-card.is-height-synced > div.space-y-2 { margin-top: 10px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #versions-container .ap-version-card::before,
+    #versions-container .ap-version-card::after {
+        animation: none !important;
+    }
+}
+
+/* 8. /watch.html: Đồng bộ đầy đủ thanh điều khiển dưới Player (Bespoke Cinema Action Toolbar từ APhim Super) */
+#main-player-box .player-ctrl-bar,
+html.light-mode #main-player-box .player-ctrl-bar {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-top: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+}
+
+#main-player-box .player-ctrl-bar-container,
+html.light-mode #main-player-box .player-ctrl-bar-container {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+}
+#main-player-box .player-ctrl-bar-container::-webkit-scrollbar {
+    display: none !important;
+}
+
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item,
+html.light-mode #main-player-box .player-ctrl-bar-actions-row button.player-ctrl-item,
+html.light-mode #main-player-box .player-ctrl-bar-toggles-row button.player-ctrl-item,
+#main-player-box .player-ctrl-bar .player-ctrl-item {
+    color: #e2e8f0 !important;
+    border: 1px solid transparent !important;
+    border-radius: 9px !important;
+    background: transparent !important;
+    transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.14s ease,
+                border-color 0.14s ease,
+                color 0.12s ease,
+                box-shadow 0.16s ease !important;
+    will-change: transform;
+}
+
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item > span:not(.badge-status-on):not(.badge-status-off):not(.server-count-badge),
+#main-player-box .player-ctrl-bar .player-ctrl-item > span:not(.badge-status-on):not(.badge-status-off):not(.server-count-badge) {
+    color: #e2e8f0 !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    transition: color 0.12s ease !important;
+}
+
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item svg,
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item svg.server-icon-svg,
+#main-player-box .player-ctrl-bar .player-ctrl-item svg.player-item-svg,
+#main-player-box .player-ctrl-bar .player-ctrl-item svg.server-icon-svg {
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    max-width: 18px !important;
+    color: #cbd5e1 !important;
+    stroke: currentColor !important;
+    fill: none !important;
+    transition: color 0.14s ease, stroke 0.14s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.16s ease !important;
+}
+
+#main-player-box .player-ctrl-bar .player-ctrl-item svg .pctrl-duotone {
+    fill: currentColor !important;
+    fill-opacity: 0.15 !important;
+    transition: fill-opacity 0.16s ease, fill 0.16s ease !important;
+}
+#main-player-box .player-ctrl-bar .player-ctrl-item svg .pctrl-solid-bar,
+#main-player-box .player-ctrl-bar .player-ctrl-item svg .pctrl-solid-dot {
+    fill: currentColor !important;
+    stroke: none !important;
+}
+
+@media (min-width: 640px) {
+    html.light-mode #main-player-box .player-ctrl-bar,
+    #main-player-box .player-ctrl-bar {
+        padding: 7px 12px !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar-container,
+    #main-player-box .player-ctrl-bar-container {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        flex-wrap: nowrap !important;
+        width: 100% !important;
+        gap: 4px !important;
+        padding: 0 !important;
+        overflow-x: auto !important;
+    }
+    #main-player-box .player-ctrl-bar-actions-row,
+    #main-player-box .player-ctrl-bar-toggles-row {
+        display: contents !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item,
+    html.light-mode #main-player-box .player-ctrl-bar-actions-row button.player-ctrl-item,
+    html.light-mode #main-player-box .player-ctrl-bar-toggles-row button.player-ctrl-item,
+    #main-player-box .player-ctrl-bar .player-ctrl-item {
+        padding: 0 6px !important;
+        gap: 5px !important;
+        height: 32px !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item > span:not(.badge-status-on):not(.badge-status-off):not(.server-count-badge),
+    html.light-mode #main-player-box .player-ctrl-bar-actions-row button > span:not(.badge-status-on):not(.badge-status-off):not(.server-count-badge),
+    html.light-mode #main-player-box .player-ctrl-bar-toggles-row button > span:not(.badge-status-on):not(.badge-status-off):not(.server-count-badge),
+    #main-player-box .player-ctrl-bar .player-ctrl-item > span:not(.badge-status-on):not(.badge-status-off):not(.server-count-badge) {
+        font-size: 12.5px !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item.player-ctrl-report-btn,
+    #main-player-box .player-ctrl-bar .player-ctrl-item.player-ctrl-report-btn {
+        margin-left: auto !important;
+        margin-right: 0 !important;
+        padding: 0 7px !important;
+        gap: 5px !important;
+        flex-shrink: 0 !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-help-btn,
+    html.light-mode #main-player-box .player-ctrl-bar-toggles-row button.player-ctrl-help-btn,
+    #main-player-box .player-ctrl-bar .player-ctrl-help-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin-left: 0 !important;
+        padding: 0 5px !important;
+        min-width: 28px !important;
+        flex-shrink: 0 !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item:hover,
+    html.light-mode #main-player-box .player-ctrl-bar-actions-row button.player-ctrl-item:hover,
+    html.light-mode #main-player-box .player-ctrl-bar-toggles-row button.player-ctrl-item:hover,
+    #main-player-box .player-ctrl-bar .player-ctrl-item:hover {
+        background: rgba(255, 255, 255, 0.09) !important;
+        border-color: rgba(255, 255, 255, 0.11) !important;
+        color: #ffffff !important;
+        transform: translateY(-1px) translateZ(0) !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36) !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item:hover > span:not(.badge-status-on):not(.badge-status-off):not(.server-count-badge),
+    #main-player-box .player-ctrl-bar .player-ctrl-item:hover > span:not(.badge-status-on):not(.badge-status-off):not(.server-count-badge) {
+        color: #ffffff !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item:hover svg,
+    #main-player-box .player-ctrl-bar .player-ctrl-item:hover svg {
+        color: #fcd576 !important;
+        stroke: #fcd576 !important;
+    }
+    #main-player-box .player-ctrl-bar .player-ctrl-item:hover svg .pctrl-duotone {
+        fill-opacity: 0.26 !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .pctrl-fav-btn:hover,
+    #main-player-box .player-ctrl-bar .pctrl-fav-btn:hover {
+        background: rgba(244, 63, 94, 0.13) !important;
+        border-color: rgba(244, 63, 94, 0.25) !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .pctrl-fav-btn:hover svg,
+    #main-player-box .player-ctrl-bar .pctrl-fav-btn:hover svg {
+        color: #fb7185 !important;
+        stroke: #fb7185 !important;
+        transform: scale(1.14) !important;
+        filter: drop-shadow(0 0 6px rgba(251, 113, 133, 0.45)) !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .pctrl-fav-btn:hover > span,
+    #main-player-box .player-ctrl-bar .pctrl-fav-btn:hover > span {
+        color: #fda4af !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .pctrl-report-btn:hover,
+    #main-player-box .player-ctrl-bar .pctrl-report-btn:hover {
+        background: rgba(239, 68, 68, 0.14) !important;
+        border-color: rgba(239, 68, 68, 0.26) !important;
+        box-shadow: 0 4px 14px rgba(239, 68, 68, 0.22) !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .pctrl-report-btn:hover > span,
+    #main-player-box .player-ctrl-bar .pctrl-report-btn:hover > span {
+        color: #fca5a5 !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .pctrl-report-btn:hover svg,
+    #main-player-box .player-ctrl-bar .pctrl-report-btn:hover svg {
+        color: #f87171 !important;
+        stroke: #f87171 !important;
+    }
+}
+
+@media (min-width: 640px) and (max-width: 1380px) {
+    html.light-mode #main-player-box .player-ctrl-bar,
+    #main-player-box .player-ctrl-bar {
+        padding: 7px 10px !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar-container,
+    #main-player-box .player-ctrl-bar-container {
+        gap: 2px !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item,
+    #main-player-box .player-ctrl-bar .player-ctrl-item {
+        padding: 0 4.5px !important;
+        gap: 4px !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item > span:not(.badge-status-on):not(.badge-status-off):not(.server-count-badge),
+    #main-player-box .player-ctrl-bar .player-ctrl-item > span:not(.badge-status-on):not(.badge-status-off):not(.server-count-badge) {
+        font-size: 11.5px !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item svg,
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item svg.server-icon-svg,
+    #main-player-box .player-ctrl-bar .player-ctrl-item svg.player-item-svg,
+    #main-player-box .player-ctrl-bar .player-ctrl-item svg.server-icon-svg {
+        width: 16.5px !important;
+        height: 16.5px !important;
+        min-width: 16.5px !important;
+        max-width: 16.5px !important;
+    }
+}
+
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item:active,
+#main-player-box .player-ctrl-bar .player-ctrl-item:active {
+    transform: scale(0.93) translateZ(0) !important;
+    background: rgba(252, 213, 118, 0.16) !important;
+    transition: transform 0.03s ease-out, background-color 0.03s ease-out !important;
+}
+
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item.is-active,
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item.active,
+#main-player-box .player-ctrl-bar .player-ctrl-item.is-active,
+#main-player-box .player-ctrl-bar .player-ctrl-item.active {
+    color: #fde68a !important;
+}
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item.is-active > span:not(.badge-status-on):not(.badge-status-off),
+#main-player-box .player-ctrl-bar .player-ctrl-item.is-active > span:not(.badge-status-on):not(.badge-status-off) {
+    color: #fef3c7 !important;
+}
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item.is-active svg,
+#main-player-box .player-ctrl-bar .player-ctrl-item.is-active svg {
+    color: #f0c96b !important;
+    stroke: #f0c96b !important;
+    filter: none !important;
+}
+#main-player-box .player-ctrl-bar .player-ctrl-item.is-active svg .pctrl-duotone {
+    fill-opacity: 0.22 !important;
+}
+
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item.is-favorite-active > span,
+#main-player-box .player-ctrl-bar .player-ctrl-item.is-favorite-active > span {
+    color: #fda4af !important;
+}
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item.is-favorite-active svg,
+#main-player-box .player-ctrl-bar .player-ctrl-item.is-favorite-active svg {
+    color: #fb7185 !important;
+    stroke: #fb7185 !important;
+    filter: drop-shadow(0 0 6px rgba(244, 63, 94, 0.45)) !important;
+}
+#main-player-box .player-ctrl-bar .player-ctrl-item.is-favorite-active svg .pctrl-duotone {
+    fill: #ef4444 !important;
+    fill-opacity: 1 !important;
+    stroke: #ef4444 !important;
+}
+
+#main-player-box .pctrl-svg-add .pctrl-plus-cross {
+    transform-origin: 12px 12px !important;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#main-player-box .pctrl-add-btn:hover .pctrl-svg-add .pctrl-plus-cross {
+    transform: rotate(90deg) !important;
+}
+#main-player-box .pctrl-svg-next .pctrl-next-tri {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#main-player-box .pctrl-next-btn:hover .pctrl-svg-next .pctrl-next-tri {
+    transform: translateX(1.4px) !important;
+}
+#main-player-box .pctrl-svg-skip .pctrl-skip-arrows {
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#main-player-box .pctrl-skip-btn:hover .pctrl-svg-skip .pctrl-skip-arrows {
+    transform: translateX(1.6px) !important;
+}
+#main-player-box .pctrl-svg-cinema .pctrl-clap-top {
+    transform-origin: 4px 10.6px !important;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#main-player-box .pctrl-cinema-btn:hover .pctrl-svg-cinema .pctrl-clap-top {
+    transform: rotate(-12deg) !important;
+}
+#main-player-box .pctrl-svg-server .pctrl-wave-1,
+#main-player-box .pctrl-svg-server .pctrl-wave-2 {
+    transform-origin: 12px 13px !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
+}
+#main-player-box .pctrl-server-btn:hover .pctrl-svg-server .pctrl-wave-1 {
+    transform: scale(1.07) translateY(-0.4px) !important;
+}
+#main-player-box .pctrl-server-btn:hover .pctrl-svg-server .pctrl-wave-2 {
+    transform: scale(1.1) translateY(-0.8px) !important;
+}
+#main-player-box .pctrl-svg-bug {
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#main-player-box .pctrl-report-btn:hover .pctrl-svg-bug {
+    transform: rotate(-10deg) scale(1.08) !important;
+}
+#main-player-box .pctrl-help-btn:hover .pctrl-svg-help {
+    transform: scale(1.12) rotate(8deg) !important;
+}
+
+html.light-mode #main-player-box .player-ctrl-bar-toggles-row button span.badge-status-on,
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item span.badge-status-on,
+#main-player-box .player-ctrl-bar .player-ctrl-item span.badge-status-on,
+#main-player-box .player-ctrl-bar .badge-status-on {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    height: 17px !important;
+    padding: 0 5px !important;
+    margin-left: 1.5px !important;
+    border-radius: 5px !important;
+    font-size: 9.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.03em !important;
+    line-height: 1 !important;
+    color: #fde68a !important;
+    background: linear-gradient(180deg, rgba(252, 213, 118, 0.22) 0%, rgba(245, 158, 11, 0.13) 100%) !important;
+    border: 1px solid rgba(252, 213, 118, 0.52) !important;
+    box-shadow: 0 0 8px rgba(252, 213, 118, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+}
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item span.badge-status-on::before,
+#main-player-box .player-ctrl-bar .badge-status-on::before {
+    content: "" !important;
+    width: 4px !important;
+    height: 4px !important;
+    border-radius: 50% !important;
+    background: #fcd576 !important;
+    box-shadow: 0 0 5px #fcd576 !important;
+    flex-shrink: 0 !important;
+}
+html.light-mode #main-player-box .player-ctrl-bar-toggles-row button span.badge-status-off,
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item span.badge-status-off,
+#main-player-box .player-ctrl-bar .player-ctrl-item span.badge-status-off,
+#main-player-box .player-ctrl-bar .badge-status-off {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 17px !important;
+    padding: 0 5px !important;
+    margin-left: 1.5px !important;
+    border-radius: 5px !important;
+    font-size: 9.5px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1 !important;
+    color: #94a3b8 !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+html.light-mode #main-player-box .player-ctrl-bar-toggles-row button:hover span.badge-status-off,
+#main-player-box .player-ctrl-bar .player-ctrl-item:hover span.badge-status-off {
+    color: #e2e8f0 !important;
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: rgba(255, 255, 255, 0.24) !important;
+}
+html.light-mode #main-player-box .player-ctrl-bar-toggles-row button span.server-count-badge,
+html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item span.server-count-badge,
+#main-player-box .player-ctrl-bar .player-ctrl-item span.server-count-badge,
+#main-player-box .player-ctrl-bar .server-count-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 17px !important;
+    height: 17px !important;
+    padding: 0 4.5px !important;
+    margin-left: 1.5px !important;
+    border-radius: 5px !important;
+    font-size: 10px !important;
+    font-weight: 800 !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1 !important;
+    color: #f1f5f9 !important;
+    background: rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+}
+html.light-mode #main-player-box .player-ctrl-bar-toggles-row button:hover span.server-count-badge,
+#main-player-box .player-ctrl-bar .pctrl-server-btn:hover span.server-count-badge {
+    color: #fde68a !important;
+    background: rgba(252, 213, 118, 0.18) !important;
+    border-color: rgba(252, 213, 118, 0.48) !important;
+}
+
+@media (max-width: 639px) {
+    html.light-mode #main-player-box .player-ctrl-bar,
+    #main-player-box .player-ctrl-bar {
+        padding: 4px 10px 5px 10px !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar-container,
+    #main-player-box .player-ctrl-bar-container {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 0 !important;
+        gap: 0 !important;
+    }
+    #main-player-box .player-ctrl-bar-actions-row,
+    #main-player-box .player-ctrl-bar-toggles-row {
+        display: flex !important;
+        align-items: center !important;
+        gap: 3.5px !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item,
+    #main-player-box .player-ctrl-bar .player-ctrl-item {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+        padding: 0 !important;
+        justify-content: center !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item svg,
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item svg.server-icon-svg,
+    #main-player-box .player-ctrl-bar .player-ctrl-item svg.player-item-svg,
+    #main-player-box .player-ctrl-bar .player-ctrl-item svg.server-icon-svg {
+        width: 19.5px !important;
+        height: 19.5px !important;
+        min-width: 19.5px !important;
+        max-width: 19.5px !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item span,
+    html.light-mode #main-player-box .player-ctrl-bar .badge-status-on,
+    html.light-mode #main-player-box .player-ctrl-bar .badge-status-off,
+    html.light-mode #main-player-box .player-ctrl-bar .server-count-badge,
+    #main-player-box .player-ctrl-bar .player-ctrl-item span,
+    #main-player-box .player-ctrl-bar .badge-status-on,
+    #main-player-box .player-ctrl-bar .badge-status-off,
+    #main-player-box .player-ctrl-bar .server-count-badge {
+        display: none !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item.is-active,
+    #main-player-box .player-ctrl-bar .player-ctrl-item.is-active {
+        background: transparent !important;
+        border-color: transparent !important;
+        box-shadow: none !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-help-btn,
+    #main-player-box .player-ctrl-bar .player-ctrl-help-btn {
+        display: inline-flex !important;
+        color: #fcd576 !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-help-btn svg,
+    #main-player-box .player-ctrl-bar .player-ctrl-help-btn svg {
+        color: #fcd576 !important;
+        stroke: #fcd576 !important;
+    }
+}

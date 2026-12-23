@@ -79,7 +79,7 @@ const API_CONFIG = {
     },
     HERO_THUMBNAILS: [
         {
-            "movieSlug": "avengers-ngay-tan-the",
+            "movieSlug": "biet-doi-sieu-anh-hung-5-ngay-tan-the",
             "name": "Avengers: Ngày Tận Thế",
             "originName": "Avengers: Doomsday",
             "thumbUrl": "https://image.tmdb.org/t/p/original/tXNt66khUBZcusc22INKCeGRr4l.jpg",
@@ -159,6 +159,186 @@ const API_CONFIG = {
             "year": "2026"
         }
     ]
+};
+
+// ─── Custom Stream Catalog & Slug Aliases (Synced from APhim Super R2) ───
+// Ensures hero cinema titles play reliably on static hosting (aphim1.io.vn)
+const CUSTOM_STREAM_ALIASES = {
+    'avengers-ngay-tan-the': 'biet-doi-sieu-anh-hung-5-ngay-tan-the'
+};
+
+const CUSTOM_STREAMS_CATALOG = {
+    'biet-doi-sieu-anh-hung-5-ngay-tan-the': {
+        slug: 'biet-doi-sieu-anh-hung-5-ngay-tan-the',
+        name: 'Avengers: Ngày Tận Thế',
+        origin_name: 'Avengers: Doomsday',
+        year: 2026,
+        quality: 'CAM',
+        lang: 'Vietsub Full',
+        type: 'single',
+        status: 'completed',
+        time: '165 phút',
+        episode_current: 'Full',
+        episode_total: 1,
+        chieurap: true,
+        thumb_url: 'https://image.tmdb.org/t/p/w1280/tXNt66khUBZcusc22INKCeGRr4l.jpg',
+        poster_url: 'https://image-fworker.momocdn.net/momo-external/4805a84b9709066a4fd2cf533f3abccf98ef14ff778282e25b843ee758c8c177',
+        content: 'Avengers: Doomsday theo chân những người hùng được yêu mến đến từ ba vũ trụ khác nhau, khi họ bị cuốn vào một hành trình va chạm sinh tử và phải đối mặt với một mối đe dọa mang tính sống còn chưa từng có trong lịch sử.',
+        category: [
+            { name: 'Phim Chiếu Rạp', slug: 'phim-chieu-rap' },
+            { name: 'Hành Động', slug: 'hanh-dong' },
+            { name: 'Khoa Học', slug: 'khoa-hoc' },
+            { name: 'Viễn Tưởng', slug: 'vien-tuong' }
+        ],
+        country: [{ name: 'Mỹ', slug: 'my' }],
+        tmdb: { id: '1003596', type: 'movie', vote_average: 9.8 },
+        imdb: { id: 'tt21357150', vote_average: 9.8 },
+        episodes: [
+            {
+                server_name: 'Vietsub (HLS dự phòng)',
+                server_data: [
+                    {
+                        name: 'Full',
+                        slug: 'tap-full',
+                        link_m3u8: 'https://a.kvp1202.com/20261217/S3W2ouOd/3500kb/hls/index.m3u8',
+                        link_embed: ''
+                    }
+                ]
+            },
+            {
+                server_name: 'Vietsub (MP4 dự phòng)',
+                server_data: [
+                    {
+                        name: 'Full',
+                        slug: 'tap-full',
+                        link_m3u8: 'https://media.gettr.com/group5/getter/2026/12/17/04/45917ba7-c87c-f1c2-f0cb-5f2fc1d6fe81/e32b606414f71780841b7629b61c62a7.mp4',
+                        link_embed: ''
+                    }
+                ]
+            }
+        ]
+    },
+    'me-min': {
+        slug: 'me-min',
+        name: 'Mẹ Mìn',
+        origin_name: 'Mẹ Mìn',
+        year: 2026,
+        quality: 'Bản Đẹp Rạp (Full HD)',
+        lang: 'Vietsub Full',
+        type: 'single',
+        status: 'completed',
+        time: 'Chiếu Rạp',
+        episode_current: 'Full',
+        episode_total: 1,
+        chieurap: true,
+        thumb_url: 'https://image-fworker.momocdn.net/momo-external/3338305f3dab112b763ac3712e6c0b11279c3ac674e4a0bbdcfacb3952481ee9',
+        poster_url: 'https://cinema.momocdn.net/img/9326682372995574-me_min_02-12_1200x1600.png',
+        content: 'MẸ MÌN – một nhân vật bí ẩn – có khả năng ban phát điều ước cho mọi người, nhưng điều ước nào cũng sẽ đi kèm điều kiện của nó.',
+        category: [{ name: 'Phim Chiếu Rạp', slug: 'phim-chieu-rap' }],
+        country: [{ name: 'Việt Nam', slug: 'viet-nam' }],
+        imdb: { vote_average: 8.6 },
+        tmdb: { vote_average: 8.6 },
+        episodes: [
+            {
+                server_name: 'Vietsub #1 (MP4 Full)',
+                server_data: [
+                    {
+                        name: 'Full',
+                        slug: 'tap-full',
+                        link_m3u8: 'https://media.gettr.com/group5/getter/2026/12/07/05/ba42d65a-9d17-b3c0-bfc5-7a8e7b80400e/b20c7b6295f5d3f85edc92d0ec67c80d.mp4',
+                        link_embed: ''
+                    }
+                ]
+            },
+            {
+                server_name: 'Vietsub #2 (HLS Dự Phòng)',
+                server_data: [
+                    {
+                        name: 'Full',
+                        slug: 'tap-full',
+                        link_m3u8: 'https://video.twimg.com/ext_tw_video/2129813408908455936/pr/pl/08NgWqwOtYcsjW8F.m3u8',
+                        link_embed: ''
+                    }
+                ]
+            }
+        ]
+    },
+    'trai-giam-hanh-phuc': {
+        slug: 'trai-giam-hanh-phuc',
+        name: 'Trại Giam Hạnh Phúc',
+        origin_name: 'Trại Giam Hạnh Phúc',
+        year: 2026,
+        quality: 'Bản Đẹp Rạp (Full HD)',
+        lang: 'Vietsub Full',
+        type: 'single',
+        status: 'completed',
+        time: '2 giờ 3 phút',
+        episode_current: 'Full',
+        episode_total: 1,
+        chieurap: true,
+        trailer_url: 'https://www.youtube.com/watch?v=rG3MuGSBY5k',
+        thumb_url: 'https://image.tmdb.org/t/p/w1280/j9zPNBRahc9Iis73hyOuygg9U6v.jpg',
+        poster_url: 'https://cinema.momocdn.net/img/3867294930842850-tghp.jpg',
+        content: 'Phúc (Tuấn Trần) vốn là một thầy giáo hiền lành, nhưng phải ngồi tù sau khi gây ra án mạng để bảo vệ em gái mình (Sally Hồng Anh). Trong trại giam, lòng tốt của Phúc dần cảm hóa các bạn tù và cả Tú (Ma Ran Đô), người quản giáo luôn làm đúng nguyên tắc. Trong khi em gái Phúc phải một mình đối mặt với khó khăn ở bên ngoài, Long (Lương Thế Thành), một phạm nhân sừng sỏ, vẫn nuôi ý định trả thù anh.',
+        category: [
+            { name: 'Phim Chiếu Rạp', slug: 'phim-chieu-rap' },
+            { name: 'Hài', slug: 'hai' },
+            { name: 'Chính Kịch', slug: 'chinh-kich' }
+        ],
+        country: [{ name: 'Việt Nam', slug: 'viet-nam' }],
+        imdb: { vote_average: 9.6 },
+        tmdb: { vote_average: 9.6 },
+        episodes: [
+            {
+                server_name: 'Vietsub #1 (Nhanh • Chuẩn Mobile/iOS)',
+                server_data: [
+                    {
+                        name: 'Full',
+                        slug: 'tap-full',
+                        link_m3u8: 'https://pub-8f3b918d77aa4174a8b7af09fda29a8a.r2.dev/cam-phu-sv2.mp4',
+                        link_embed: ''
+                    }
+                ]
+            },
+            {
+                server_name: 'Vietsub #2 (CAM Full R2 • PC)',
+                server_data: [
+                    {
+                        name: 'Full',
+                        slug: 'tap-full',
+                        link_m3u8: 'https://pub-8f3b918d77aa4174a8b7af09fda29a8a.r2.dev/cam-full.mp4',
+                        link_embed: ''
+                    }
+                ]
+            },
+            {
+                server_name: 'Vietsub #3 (CAM Bản Gốc R2)',
+                server_data: [
+                    {
+                        name: 'Full',
+                        slug: 'tap-full',
+                        link_m3u8: 'https://pub-8f3b918d77aa4174a8b7af09fda29a8a.r2.dev/cam-phu-goc.mp4',
+                        link_embed: ''
+                    }
+                ]
+            }
+        ]
+    }
+};
+
+window.CUSTOM_STREAM_ALIASES = CUSTOM_STREAM_ALIASES;
+window.CUSTOM_STREAMS_CATALOG = CUSTOM_STREAMS_CATALOG;
+window.resolveMovieSlugAlias = function (slug) {
+    if (!slug) return slug;
+    const key = String(slug).trim().toLowerCase();
+    return CUSTOM_STREAM_ALIASES[key] || slug;
+};
+window.getCustomMovieEntry = function (slug) {
+    if (!slug) return null;
+    const key = String(slug).trim().toLowerCase();
+    const resolved = CUSTOM_STREAM_ALIASES[key] || key;
+    const entry = CUSTOM_STREAMS_CATALOG[resolved] || CUSTOM_STREAMS_CATALOG[key];
+    return entry ? JSON.parse(JSON.stringify(entry)) : null;
 };
 
 // ─ ─Dynamic Configuration Override ─ 

@@ -68,6 +68,14 @@
             }
         }
 
+        // Stage 2.5: Try alternate thumb/poster fallback URL before external search
+        const altFallback = imgEl.dataset.fallback || '';
+        if (altFallback && stage < 3 && imgEl.dataset.triedAlt !== '1' && currentSrc !== altFallback) {
+            imgEl.dataset.triedAlt = '1';
+            imgEl.src = altFallback;
+            return;
+        }
+
         // Stage 3: Try TMDB Poster API
         const slug = imgEl.dataset.tmdbSlug;
         if (slug && stage < 3) {
@@ -188,17 +196,22 @@
         return { topBadgesHTML, bottomBadgesHTML };
     };
 
-    // 🎯 6. UNIVERSAL MOVIE CARD RENDERER MATCHING HOMEPAGE INDEX.EJS (INSTANT DIRECT SRC LOADING)
+    // 🎯 6. UNIVERSAL MOVIE CARD RENDERER MATCHING HOMEPAGE & SUPER (VERTICAL 2:3 POSTER PRIORITY)
     window.APhimCore.createGridCardHTML = function(movie) {
-        const imgUrl = window.APhimCore.getImgUrl(movie.thumb_url || movie.poster_url);
+        const rawPoster = movie.poster_url || movie.thumb_url || '';
+        const rawFallback = movie.thumb_url || movie.poster_url || '';
+        const imgUrl = window.APhimCore.getImgUrl(rawPoster);
+        const fallbackUrl = rawFallback ? window.APhimCore.getImgUrl(rawFallback) : '';
+        const safeName = String(movie.name || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const safeOrigin = String(movie.origin_name || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         const { topBadgesHTML, bottomBadgesHTML } = window.APhimCore.renderBadges(movie);
         const detailUrl = window.APhimCore.getMovieDetailUrl ? window.APhimCore.getMovieDetailUrl(movie.slug) : ('movie-detail.html?slug=' + encodeURIComponent(movie.slug));
 
         return `
-            <a href="${detailUrl}" title="${movie.name}" class="grid-movie-card">
+            <a href="${detailUrl}" title="${safeName}" class="grid-movie-card">
                 <div class="grid-poster-wrap">
                     ${topBadgesHTML ? `<div class="grid-top-badges">${topBadgesHTML}</div>` : ''}
-                    <img src="${imgUrl}" alt="${movie.name}" loading="lazy" decoding="async" fetchpriority="high" onerror="window.APhimCore.handleImgError(this)" />
+                    <img src="${imgUrl}" data-fallback="${fallbackUrl}" alt="${safeName}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="window.APhimCore.handleImgError(this)" />
                     <div class="phimmoi-play-overlay">
                         <div class="phimmoi-play-btn">
                             <svg viewBox="0 0 24 24"><polygon points="7,4 19,12 7,20"/></svg>
@@ -207,8 +220,8 @@
                     ${bottomBadgesHTML ? `<div class="grid-bottom-badges">${bottomBadgesHTML}</div>` : ''}
                 </div>
                 <div class="grid-title-wrap">
-                    <div class="grid-title-vi">${movie.name}</div>
-                    <div class="grid-title-en">${movie.origin_name || ''}</div>
+                    <div class="grid-title-vi">${safeName}</div>
+                    <div class="grid-title-en">${safeOrigin}</div>
                 </div>
             </a>
         `;

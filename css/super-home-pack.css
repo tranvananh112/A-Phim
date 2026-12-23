@@ -1,0 +1,899 @@
+/* ==========================================================================
+   APhim Super Home Pack -> F:\Wesite Xem Phim
+   Ported cleanly: Header Noel, Hero Play Liquid-Wave + Antlers,
+   Thumbnail #1 Santa, Noel Garland Divider, Cinema Showcase (.rap-showcase),
+   Trending Keywords (.trending-keywords-section) — Dark & Light Mode
+   ========================================================================== */
+
+/* 1. Mũ Noel mini đội trên Logo APhim */
+#sofa-header .sofa-logo-link {
+    position: relative !important;
+    overflow: visible !important;
+    display: inline-flex !important;
+    align-items: center !important;
+}
+
+#sofa-header .sofa-logo-link::after {
+    content: "" !important;
+    position: absolute !important;
+    top: -4px !important;
+    left: 4px !important;
+    width: 23px !important;
+    height: 19px !important;
+    transform: rotate(-10deg) !important;
+    transform-origin: 40% 80% !important;
+    pointer-events: none !important;
+    z-index: 20 !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 30' fill='none'%3E%3Cpath d='M5 21c2-9 9-14 16-11 4.5 1.8 7 5.5 8 9l-3.5 2.5H5z' fill='%23dc2626' stroke='%233b2219' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='19' r='3' fill='%23ffffff' stroke='%233b2219' stroke-width='1.8'/%3E%3Crect x='3' y='19' width='21' height='5' rx='2.5' fill='%23ffffff' stroke='%233b2219' stroke-width='2'/%3E%3C/svg%3E") !important;
+}
+
+/* 2. Nút Đăng nhập Đỏ Nhung + Ruy-băng & Nơ vàng */
+html #sofa-header #authContainer .sofa-login-rect-btn,
+html.light-mode #sofa-header #authContainer .sofa-login-rect-btn {
+    position: relative !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    height: 40px !important;
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 52%, #b91c1c 100%) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: 1.5px solid #ef4444 !important;
+    box-shadow: 0 2px 10px rgba(220, 38, 38, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+    padding: 0 15px 0 25px !important;
+    font-weight: 700 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+}
+
+html #sofa-header #authContainer .sofa-login-rect-btn:hover,
+html.light-mode #sofa-header #authContainer .sofa-login-rect-btn:hover {
+    background: linear-gradient(135deg, #f24d4d 0%, #df2929 52%, #bf1d1d 100%) !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border-color: #f05252 !important;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+    transform: translateY(-1px) !important;
+}
+
+html #sofa-header #authContainer .sofa-login-rect-btn::before,
+html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::before {
+    content: "" !important;
+    position: absolute !important;
+    top: -1px !important;
+    bottom: -1px !important;
+    left: 9px !important;
+    width: 6.5px !important;
+    background: linear-gradient(180deg, #fef08a 0%, #fbbf24 45%, #d97706 100%) !important;
+    border-left: 1px solid #fef9c3 !important;
+    border-right: 1px solid #b45309 !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+
+html #sofa-header #authContainer .sofa-login-rect-btn::after,
+html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::after {
+    content: "" !important;
+    position: absolute !important;
+    top: -8.5px !important;
+    left: 1.5px !important;
+    width: 22px !important;
+    height: 15px !important;
+    pointer-events: none !important;
+    z-index: 20 !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 24' fill='none'%3E%3Cpath d='M18 12.5c-4.2-5.4-10.2-5.4-10.2-2.1 0 3.3 5.5 3.9 10.2 2.1 4.7 1.8 10.2 1.2 10.2-2.1 0-3.3-6-3.3-10.2 2.1z' fill='%23fcd34d' stroke='%233b2219' stroke-width='1.9' stroke-linejoin='round'/%3E%3Ccircle cx='18' cy='12.5' r='2.9' fill='%23f59e0b' stroke='%233b2219' stroke-width='1.6'/%3E%3Ccircle cx='17.2' cy='11.6' r='0.9' fill='%23fef9c3'/%3E%3C/svg%3E") !important;
+}
+
+@media (max-width: 1023px) {
+    html #sofa-header #authContainer .sofa-login-rect-btn,
+    html.light-mode #sofa-header #authContainer .sofa-login-rect-btn {
+        height: 36px !important;
+        padding: 0 10px 0 22px !important;
+    }
+    html #sofa-header #authContainer .sofa-login-rect-btn::before,
+    html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::before {
+        left: 13px !important;
+        width: 5.5px !important;
+        top: 0 !important;
+        bottom: 0 !important;
+    }
+    html #sofa-header #authContainer .sofa-login-rect-btn::after,
+    html.light-mode #sofa-header #authContainer .sofa-login-rect-btn::after {
+        top: -7.5px !important;
+        left: 6px !important;
+        width: 20px !important;
+        height: 13px !important;
+    }
+}
+
+/* 3. Nút Play tròn Hero (Noel Deluxe): Sừng tuần lộc + Sóng đỏ nhung tuyết trắng */
+#desktopHeroShowcase #heroPlayBtn.hero-play-circle-btn {
+    position: relative !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+    width: 64px !important;
+    height: 64px !important;
+    border-radius: 50% !important;
+    background: #dc2626 !important;
+    border: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow:
+        0 8px 20px -4px rgba(220, 38, 38, 0.56),
+        0 0 18px rgba(239, 68, 68, 0.48),
+        0 2px 6px rgba(0, 0, 0, 0.25) !important;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease !important;
+}
+
+#desktopHeroShowcase #heroPlayBtn.hero-play-circle-btn:hover {
+    transform: scale(1.07) !important;
+    filter: brightness(1.06) !important;
+    box-shadow:
+        0 12px 24px -4px rgba(220, 38, 38, 0.68),
+        0 0 26px rgba(248, 113, 113, 0.60),
+        0 4px 10px rgba(0, 0, 0, 0.28) !important;
+}
+
+#desktopHeroShowcase #heroPlayBtn.hero-play-circle-btn::after {
+    content: "" !important;
+    position: absolute !important;
+    top: -21.5px !important;
+    left: 50% !important;
+    width: 78px !important;
+    height: 32px !important;
+    transform: translateX(-50%) !important;
+    pointer-events: none !important;
+    z-index: 6 !important;
+    background-repeat: no-repeat !important;
+    background-position: center bottom !important;
+    background-size: contain !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 40' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='ant' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='55%25' stop-color='%23b45309'/%3E%3Cstop offset='100%25' stop-color='%2378350f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='%233b2219' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M29 35C24 28 17 20 14 11c-0.7-2.2 1.8-3.6 3.2-1.8 1.4 1.8 2.6 4.4 4.1 6.7 0.2-3.4 0.8-6.8 2.4-9.8 1-1.9 3.6-1 3.3 1.2-0.5 3.6-0.5 7.2 0.2 10.6 1.8-2.4 3.5-4.4 5.5-6.1 1.6-1.3 3.7 0.7 2.4 2.4-2.1 2.7-3.8 5.6-4.4 9.1 1.1 2.9 2.3 5.5 3.6 7.8z' fill='url(%23ant)'/%3E%3Cpath d='M67 35c5-7 12-15 15-24 0.7-2.2-1.8-3.6-3.2-1.8-1.4 1.8-2.6 4.4-4.1 6.7-0.2-3.4-0.8-6.8-2.4-9.8-1-1.9-3.6-1-3.3 1.2 0.5 3.6 0.5 7.2-0.2 10.6-1.8-2.4-3.5-4.4-5.5-6.1-1.6-1.3-3.7 0.7-2.4 2.4 2.1 2.7 3.8 5.6 4.4 9.1-1.1 2.9-2.3 5.5-3.6 7.8z' fill='url(%23ant)'/%3E%3C/g%3E%3Cpath d='M16.5 11.5c1.5 3.5 3.3 7 6 10.5M79.5 11.5c-1.5 3.5-3.3 7-6 10.5' stroke='%23fef3c7' stroke-width='1.1' stroke-linecap='round' stroke-opacity='0.65'/%3E%3Cellipse cx='42.2' cy='27.2' rx='5.2' ry='2.4' transform='rotate(-18 42.2 27.2)' fill='%2322c55e' stroke='%233b2219' stroke-width='1.5'/%3E%3Cellipse cx='53.8' cy='27.2' rx='5.2' ry='2.4' transform='rotate(18 53.8 27.2)' fill='%2316a34a' stroke='%233b2219' stroke-width='1.5'/%3E%3Ccircle cx='48' cy='27.4' r='2.9' fill='%23ef4444' stroke='%233b2219' stroke-width='1.5'/%3E%3Ccircle cx='47' cy='26.4' r='0.9' fill='%23ffffff' fill-opacity='0.85'/%3E%3C/svg%3E") !important;
+}
+
+#desktopHeroShowcase #heroPlayBtn .noel-play-globe {
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    z-index: 1 !important;
+    background: linear-gradient(180deg, #ffffff 0%, #fff5f5 34%, #ef4444 62%, #b91c1c 100%) !important;
+    contain: layout paint !important;
+}
+
+#desktopHeroShowcase #heroPlayBtn .noel-play-wave-wrap {
+    position: absolute !important;
+    inset: 0 !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#desktopHeroShowcase #heroPlayBtn:hover .noel-play-wave-wrap {
+    transform: translate3d(0, -3px, 0) !important;
+}
+
+#desktopHeroShowcase #heroPlayBtn .noel-play-wave {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 200% !important;
+    height: 100% !important;
+    background-repeat: repeat-x !important;
+    background-position: 0 0 !important;
+    background-size: 50% 100% !important;
+}
+
+#desktopHeroShowcase #heroPlayBtn .noel-play-wave-back {
+    animation: apNoelWaveBack 3.6s linear infinite !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0,25 C17,14 33,14 50,25 C67,36 83,36 100,25 L100,100 L0,100 Z' fill='%23fca5a5' fill-opacity='0.82'/%3E%3C/svg%3E") !important;
+}
+
+#desktopHeroShowcase #heroPlayBtn .noel-play-wave-front {
+    animation: apNoelWaveFront 2.4s linear infinite !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='rw' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f87171'/%3E%3Cstop offset='48%25' stop-color='%23ef4444'/%3E%3Cstop offset='100%25' stop-color='%23b91c1c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0,24 C17,35 33,35 50,24 C67,13 83,13 100,24 L100,100 L0,100 Z' fill='url(%23rw)'/%3E%3Cpath d='M0,24 C17,35 33,35 50,24 C67,13 83,13 100,24' fill='none' stroke='%23ffffff' stroke-opacity='0.82' stroke-width='1.8'/%3E%3C/svg%3E") !important;
+}
+
+#desktopHeroShowcase #heroPlayBtn .noel-play-gloss {
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: 50% !important;
+    box-shadow:
+        inset 0 1.5px 3px rgba(255, 255, 255, 0.55),
+        inset 0 -3px 6px rgba(127, 29, 29, 0.28) !important;
+    pointer-events: none !important;
+    z-index: 3 !important;
+}
+
+#desktopHeroShowcase #heroPlayBtn svg.noel-play-tri {
+    position: relative !important;
+    z-index: 5 !important;
+    width: 28px !important;
+    height: 28px !important;
+    fill: #ffffff !important;
+    color: #ffffff !important;
+    transform: translate3d(1px, 1px, 0) !important;
+    filter: drop-shadow(0 2px 4px rgba(127, 29, 29, 0.55)) !important;
+}
+
+#desktopHeroShowcase #heroPlayBtn svg.noel-play-tri path {
+    fill: #ffffff !important;
+}
+
+@keyframes apNoelWaveFront {
+    0% { transform: translate3d(0%, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes apNoelWaveBack {
+    0% { transform: translate3d(-50%, 0, 0); }
+    100% { transform: translate3d(0%, 0, 0); }
+}
+
+/* 4. Ông già Noel vắt ngang trên thumbnail ô đầu tiên */
+.noel-thumb-santa {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    #desktopHeroShowcase .hero-thumbnails-right-col {
+        height: auto !important;
+        width: auto !important;
+        max-width: none !important;
+        margin-top: 0 !important;
+        margin-bottom: 12px !important;
+        margin-left: auto !important;
+        justify-content: flex-end !important;
+        align-self: flex-end !important;
+        overflow: visible !important;
+        flex-shrink: 0 !important;
+    }
+
+    #desktopHeroShowcase #heroThumbnails {
+        height: auto !important;
+        width: auto !important;
+        max-width: none !important;
+        align-items: flex-end !important;
+        justify-content: flex-end !important;
+        gap: 8px !important;
+        padding: 30px 2px 0 !important;
+        box-sizing: border-box !important;
+        overflow: visible !important;
+        cursor: default !important;
+    }
+
+    #desktopHeroShowcase #heroThumbnails:active,
+    #desktopHeroShowcase #heroThumbnails.is-dragging {
+        cursor: default !important;
+    }
+
+    #desktopHeroShowcase #heroThumbnails .hero-thumb-item:nth-child(n+9) {
+        display: none !important;
+    }
+
+    #desktopHeroShowcase #heroThumbnails .hero-thumb-item:first-child {
+        overflow: visible !important;
+        z-index: 4;
+    }
+
+    #desktopHeroShowcase #heroThumbnails .hero-thumb-item:first-child > img,
+    #desktopHeroShowcase #heroThumbnails .hero-thumb-item:first-child .hero-thumb-poster {
+        border-radius: 5.5px !important;
+    }
+
+    #desktopHeroShowcase #heroThumbnails .hero-thumb-item:first-child .noel-thumb-santa {
+        display: block !important;
+        position: absolute !important;
+        top: -25.5px !important;
+        left: 5px !important;
+        width: 58px !important;
+        height: 30.5px !important;
+        pointer-events: none !important;
+        user-select: none !important;
+        z-index: 6 !important;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    }
+
+    #desktopHeroShowcase .noel-thumb-santa-svg {
+        width: 100% !important;
+        height: 100% !important;
+        display: block !important;
+        overflow: visible !important;
+    }
+
+    #desktopHeroShowcase .noel-santa-leg {
+        transform-box: view-box;
+        transform-origin: 25px 31px;
+        will-change: transform;
+        animation: apNoelSantaLegKick 2.2s ease-in-out infinite !important;
+    }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+    #desktopHeroShowcase #heroThumbnails {
+        gap: 6px !important;
+    }
+    #desktopHeroShowcase .hero-thumb-item {
+        width: 56px !important;
+        min-width: 56px !important;
+        max-width: 56px !important;
+        height: 33px !important;
+    }
+    #desktopHeroShowcase #heroThumbnails .hero-thumb-item:first-child .noel-thumb-santa {
+        width: 48px !important;
+        height: 25px !important;
+        top: -21px !important;
+        left: 4px !important;
+    }
+}
+
+@keyframes apNoelSantaLegKick {
+    0%, 100% { transform: rotate(0deg); }
+    30%      { transform: rotate(10deg); }
+    62%      { transform: rotate(-6deg); }
+}
+
+/* 5. Dải dây thông & 10 icon Noel đung đưa dưới "Bạn đang quan tâm gì?" */
+#noel-section-divider.noel-section-divider {
+    position: relative !important;
+    width: 100% !important;
+    height: 34px !important;
+    margin: -2px 0 6px 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    user-select: none !important;
+    contain: layout style !important;
+    z-index: 20 !important;
+}
+
+#noel-section-divider .noel-divider-garland {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 13px !important;
+    pointer-events: none !important;
+    background-repeat: repeat-x !important;
+    background-position: center top !important;
+    background-size: 160px 13px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='13' viewBox='0 0 160 13'%3E%3Cpath d='M0,6.5 Q20,1.5 40,6.5 T80,6.5 T120,6.5 T160,6.5' fill='none' stroke='%2322c55e' stroke-width='2.1' stroke-linecap='round'/%3E%3Cpath d='M0,6.5 Q20,1.5 40,6.5 T80,6.5 T120,6.5 T160,6.5' fill='none' stroke='%2386efac' stroke-width='0.75' stroke-dasharray='3 6' stroke-opacity='0.65'/%3E%3Cellipse cx='16' cy='4' rx='3.2' ry='1.4' transform='rotate(-22 16 4)' fill='%234ade80'/%3E%3Cellipse cx='24' cy='4' rx='3.2' ry='1.4' transform='rotate(22 24 4)' fill='%2322c55e'/%3E%3Ccircle cx='20' cy='3.6' r='1.45' fill='%23f87171'/%3E%3Cellipse cx='96' cy='4' rx='3.2' ry='1.4' transform='rotate(-22 96 4)' fill='%234ade80'/%3E%3Cellipse cx='104' cy='4' rx='3.2' ry='1.4' transform='rotate(22 104 4)' fill='%2322c55e'/%3E%3Ccircle cx='100' cy='3.6' r='1.45' fill='%23f87171'/%3E%3C/svg%3E") !important;
+}
+
+html.light-mode #noel-section-divider .noel-divider-garland {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='13' viewBox='0 0 160 13'%3E%3Cpath d='M0,6.5 Q20,1.5 40,6.5 T80,6.5 T120,6.5 T160,6.5' fill='none' stroke='%2315803d' stroke-width='2.1' stroke-linecap='round'/%3E%3Cpath d='M0,6.5 Q20,1.5 40,6.5 T80,6.5 T120,6.5 T160,6.5' fill='none' stroke='%234ade80' stroke-width='0.7' stroke-dasharray='3 6' stroke-opacity='0.55'/%3E%3Cellipse cx='16' cy='4' rx='3.2' ry='1.4' transform='rotate(-22 16 4)' fill='%2322c55e'/%3E%3Cellipse cx='24' cy='4' rx='3.2' ry='1.4' transform='rotate(22 24 4)' fill='%2316a34a'/%3E%3Ccircle cx='20' cy='3.6' r='1.45' fill='%23ef4444'/%3E%3Cellipse cx='96' cy='4' rx='3.2' ry='1.4' transform='rotate(-22 96 4)' fill='%2322c55e'/%3E%3Cellipse cx='104' cy='4' rx='3.2' ry='1.4' transform='rotate(22 104 4)' fill='%2316a34a'/%3E%3Ccircle cx='100' cy='3.6' r='1.45' fill='%23ef4444'/%3E%3C/svg%3E") !important;
+}
+
+#noel-section-divider .noel-divider-charms {
+    position: relative !important;
+    z-index: 2 !important;
+    display: flex !important;
+    align-items: flex-start !important;
+    justify-content: space-around !important;
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 12px !important;
+    box-sizing: border-box !important;
+}
+
+#noel-section-divider .noel-charm {
+    position: relative !important;
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding-top: 7px !important;
+    transform-origin: 50% 6px !important;
+    will-change: transform !important;
+    backface-visibility: hidden !important;
+    -webkit-backface-visibility: hidden !important;
+    animation: apNoelCharmSway 2s ease-in-out infinite !important;
+    cursor: default !important;
+}
+
+#noel-section-divider .noel-charm:nth-child(2n) { animation-delay: -0.55s !important; animation-duration: 2.25s !important; }
+#noel-section-divider .noel-charm:nth-child(3n) { animation-delay: -1.15s !important; animation-duration: 1.85s !important; }
+#noel-section-divider .noel-charm:nth-child(4n) { animation-delay: -1.65s !important; }
+
+#noel-section-divider .noel-charm::before {
+    content: "" !important;
+    width: 1.5px !important;
+    height: 4px !important;
+    border-radius: 2px !important;
+    background: #eab308 !important;
+    margin-bottom: 1px !important;
+    flex-shrink: 0 !important;
+}
+
+#noel-section-divider .noel-charm svg {
+    width: 21px !important;
+    height: 21px !important;
+    display: block !important;
+    flex-shrink: 0 !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#noel-section-divider .noel-charm:hover svg {
+    transform: scale(1.22) !important;
+}
+
+@keyframes apNoelCharmSway {
+    0%, 100% { transform: rotate(-11deg); }
+    50% { transform: rotate(11deg); }
+}
+
+@media (max-width: 768px) {
+    #noel-section-divider.noel-section-divider { height: 28px !important; margin: 4px 0 !important; }
+    #noel-section-divider .noel-divider-garland { height: 11px !important; background-size: 132px 11px !important; }
+    #noel-section-divider .noel-divider-charms { padding: 0 4px !important; }
+    #noel-section-divider .noel-charm svg { width: 17px !important; height: 17px !important; }
+    #noel-section-divider .noel-charm.noel-charm-hide-sm { display: none !important; }
+}
+
+/* 6. SHOWCASE PHIM CHIẾU RẠP MỚI (.rap-showcase) */
+.rap-showcase { position: relative; width: 100%; }
+
+.rap-hero {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #0f1115;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .30);
+}
+html.light-mode .rap-hero { background: #f5f0e6; box-shadow: 0 8px 22px rgba(150, 120, 70, .16); }
+
+.rap-hero-media {
+    display: block;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    text-decoration: none;
+}
+.rap-hero-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 28%;
+    display: block;
+    transition: opacity .3s ease, transform 6s ease;
+}
+.rap-hero-fade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to top, #0f1115 0%, rgba(15, 17, 21, .55) 8%, rgba(15, 17, 21, .14) 16%, transparent 28%);
+}
+html.light-mode .rap-hero-fade {
+    background: linear-gradient(to top, #f5f0e6 0%, rgba(245, 240, 230, .55) 8%, rgba(245, 240, 230, .14) 16%, transparent 28%);
+}
+.rap-hero-body { position: relative; z-index: 3; padding: 0 16px 18px; color: #1c1917; }
+html:not(.light-mode) .rap-hero-body { color: #f5f5f4; }
+.rap-hero-title { font-family: 'Nunito', 'Be Vietnam Pro', sans-serif; font-size: 21px; font-weight: 900; line-height: 1.3; margin: 0; }
+.rap-hero-title a { color: inherit; text-decoration: none; }
+.rap-hero-origin { font-family: 'Nunito', 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 800; color: #ea580c; margin-top: 6px; }
+html:not(.light-mode) .rap-hero-origin { color: #fbbf24; }
+.rap-hero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 14px; }
+.rap-chip {
+    font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 7px;
+    border: 1.5px solid rgba(28, 25, 23, .55);
+    color: inherit;
+    line-height: 1.4;
+}
+html:not(.light-mode) .rap-chip { border-color: rgba(245, 245, 244, .55); }
+.rap-chip.rap-chip-tmdb { border: none; padding: 0; gap: 0; overflow: hidden; background: none; border-radius: 7px; align-items: stretch; }
+.rap-chip.rap-chip-tmdb .tmdb-k { display: flex; align-items: center; background: linear-gradient(90deg, #0284c7, #22d3ee); color: #fff; font-weight: 900; padding: 4px 10px; border-radius: 7px 0 0 7px; }
+.rap-chip.rap-chip-tmdb .tmdb-v { display: flex; align-items: center; background: rgba(2, 10, 18, .72); color: #fff; font-weight: 900; padding: 4px 11px; border: 1.5px solid rgba(255, 255, 255, .38); border-left: none; border-radius: 0 7px 7px 0; }
+.rap-hero-genres { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+.rap-genre {
+    font-family: 'Nunito', 'Be Vietnam Pro', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 13px;
+    border-radius: 8px;
+    background: rgba(120, 113, 108, .16);
+    color: #57534e;
+}
+html:not(.light-mode) .rap-genre { background: rgba(255, 255, 255, .12); color: #e7e5e4; }
+.rap-hero-desc {
+    font-family: 'Be Vietnam Pro', 'Inter', sans-serif;
+    margin: 14px 0 0;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #44403c;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+html:not(.light-mode) .rap-hero-desc { color: rgba(245, 245, 244, .82); }
+.rap-hero-actions { display: none; align-items: center; gap: 12px; margin-top: 18px; }
+.rap-play {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: radial-gradient(circle at 32% 28%, #fde68a, #f59e0b 62%, #d97706);
+    box-shadow: 0 8px 22px rgba(245, 158, 11, .42);
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+.rap-play:hover { transform: scale(1.07); box-shadow: 0 12px 28px rgba(245, 158, 11, .55); }
+.rap-play svg { width: 22px; height: 22px; fill: #291a05; margin-left: 3px; }
+.rap-soft-btns {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .10);
+    border: 1px solid rgba(255, 255, 255, .18);
+}
+.rap-soft-btn {
+    width: 34px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    text-decoration: none;
+    opacity: .9;
+}
+.rap-soft-btn:hover { opacity: 1; }
+.rap-soft-btn svg { width: 17px; height: 17px; }
+.rap-soft-divider { width: 1px; height: 18px; background: rgba(255, 255, 255, .22); }
+.rap-hero.is-swapping .rap-hero-media img,
+.rap-hero.is-swapping .rap-hero-body { opacity: .25; }
+
+.rap-strip { display: none; }
+.rap-thumb {
+    flex: 0 0 auto;
+    width: 88px;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: .52;
+    transition: opacity 200ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    background: #14161b;
+}
+.rap-thumb img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.rap-thumb:hover { opacity: .85; }
+.rap-thumb.active { opacity: 1; transform: translateY(-6px) scale(1.05); box-shadow: 0 0 0 2px rgba(255, 255, 255, .92), 0 12px 24px rgba(0, 0, 0, .42); }
+.rap-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 12px; padding: 0 8px; }
+.rap-dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(120, 113, 108, .35); border: none; padding: 0; cursor: pointer; transition: all .25s ease; }
+html:not(.light-mode) .rap-dot:not(.active) { background: rgba(255, 255, 255, .22); }
+.rap-dot.active { width: 20px; background: #f59e0b; }
+
+.rap-hero-grain, .rap-hero-orbs { display: none; }
+.rap-hero-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(255, 255, 255, .5) .6px, transparent .85px);
+    background-size: 3px 3px;
+    opacity: .085;
+}
+.rap-hero-orbs { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.rap-hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(10px);
+    opacity: .34;
+    background: radial-gradient(circle at 35% 30%, rgba(253, 230, 138, .95), rgba(245, 158, 11, .34) 58%, transparent 74%);
+    animation: rapOrbFloat 15s ease-in-out infinite;
+}
+.rap-hero-orb:nth-child(1) { width: 54px; height: 54px; left: 52%; top: 18%; animation-duration: 16s; }
+.rap-hero-orb:nth-child(2) { width: 30px; height: 30px; left: 68%; top: 44%; animation-duration: 12s; animation-delay: -4s; }
+.rap-hero-orb:nth-child(3) { width: 22px; height: 22px; left: 40%; top: 66%; animation-duration: 19s; animation-delay: -8s; }
+.rap-hero-orb:nth-child(4) { width: 38px; height: 38px; left: 82%; top: 24%; animation-duration: 14s; animation-delay: -2s; }
+.rap-hero-orb:nth-child(5) { width: 16px; height: 16px; left: 62%; top: 74%; animation-duration: 11s; animation-delay: -6s; }
+
+@keyframes rapOrbFloat {
+    0%, 100% { transform: translate3d(0, 0, 0); opacity: .20; }
+    50%      { transform: translate3d(-22px, -30px, 0); opacity: .42; }
+}
+
+@media (min-width: 1024px) {
+    .rap-hero, html.light-mode .rap-hero {
+        height: 540px;
+        overflow: visible;
+        background: transparent;
+        box-shadow: none;
+        border-radius: 0;
+    }
+    .rap-showcase { padding-bottom: 52px; }
+    .rap-hero-media {
+        position: absolute;
+        inset: 0;
+        aspect-ratio: auto;
+        overflow: hidden;
+        border-radius: 22px;
+    }
+    .rap-hero-media img {
+        filter: brightness(.74) saturate(1.06) contrast(1.03);
+        object-position: center 34%;
+    }
+    .rap-hero-grain, .rap-hero-orbs { display: block; }
+    .rap-hero-fade,
+    html.light-mode .rap-hero-fade {
+        background:
+            linear-gradient(90deg, rgba(6, 8, 13, .95) 0%, rgba(6, 8, 13, .87) 28%, rgba(6, 8, 13, .56) 50%, rgba(6, 8, 13, .16) 72%, rgba(6, 8, 13, .04) 100%),
+            linear-gradient(to top, rgba(6, 8, 13, .82) 0%, rgba(6, 8, 13, .30) 32%, rgba(6, 8, 13, .06) 58%, transparent 80%);
+    }
+    .rap-hero-body {
+        position: absolute;
+        inset: 0;
+        left: 0;
+        width: min(52%, 680px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 46px 44px;
+        color: #fff;
+    }
+    .rap-hero-title {
+        font-size: 29px;
+        line-height: 1.22;
+        text-shadow: 0 2px 20px rgba(0, 0, 0, .6);
+    }
+    .rap-hero-origin { font-size: 15px; margin-top: 8px; text-shadow: 0 1px 14px rgba(0, 0, 0, .55); }
+    .rap-hero-meta { margin-top: 18px; gap: 10px; }
+    .rap-chip { font-size: 12px; padding: 4px 12px; border-color: rgba(255, 255, 255, .45); }
+    .rap-chip.rap-chip-tmdb .tmdb-k { background: #22b6de; }
+    .rap-chip.rap-chip-tmdb .tmdb-v { background: rgba(4, 12, 20, .82); border-color: rgba(255, 255, 255, .42); }
+    .rap-hero-genres { margin-top: 16px; gap: 10px; }
+    .rap-genre { padding: 6px 15px; background: rgba(255, 255, 255, .08); color: #e5e7eb; }
+    .rap-hero-desc {
+        margin-top: 18px;
+        font-size: 14px;
+        line-height: 1.75;
+        color: rgba(255, 255, 255, .88);
+        text-shadow: 0 1px 16px rgba(0, 0, 0, .5);
+    }
+    .rap-hero-actions { display: flex; gap: 16px; margin-top: 26px; align-items: center; }
+    .rap-play {
+        width: 52px;
+        height: 52px;
+        background: radial-gradient(circle at 34% 28%, #fff4cd 0%, #ffe49a 38%, #f8ce6d 70%, #efbc4e 100%);
+        box-shadow: 0 0 16px rgba(250, 208, 110, .26);
+    }
+    .rap-play:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(250, 208, 110, .34); }
+    .rap-play svg { width: 21px; height: 21px; fill: #1f2937; margin-left: 3px; }
+    .rap-play svg polygon { stroke: #1f2937; stroke-width: 3.2; stroke-linejoin: round; }
+    .rap-soft-btns { padding: 7px 14px; gap: 10px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18); }
+    .rap-soft-btn { width: 32px; height: 32px; }
+    .rap-soft-btn svg { width: 18px; height: 18px; }
+    .rap-soft-divider { height: 22px; background: rgba(255, 255, 255, .22); }
+    .rap-strip {
+        position: absolute;
+        z-index: 4;
+        left: 46px;
+        right: 46px;
+        bottom: -38px;
+        display: flex;
+        gap: 14px;
+        padding: 16px 0 4px;
+        justify-content: center;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .rap-strip::-webkit-scrollbar { display: none; }
+    .rap-thumb { width: 64px; border-radius: 10px; opacity: 1; box-shadow: none; }
+    .rap-strip .rap-thumb img { aspect-ratio: 10 / 16; }
+    .rap-thumb.active { box-shadow: 0 0 0 2px rgba(255, 255, 255, .95); }
+    .rap-dots { display: none; }
+
+    html.light-mode .rap-hero .rap-hero-title,
+    html.light-mode .rap-hero .rap-hero-title a { color: #fff !important; }
+    html.light-mode .rap-hero .rap-hero-origin { color: #fbbf24 !important; }
+    html.light-mode .rap-hero .rap-hero-desc { color: rgba(255, 255, 255, .88) !important; }
+    html.light-mode .rap-hero .rap-chip { color: #fff !important; border-color: rgba(255, 255, 255, .45) !important; }
+    html.light-mode .rap-hero .rap-chip-tmdb .tmdb-k { background: #22b6de !important; color: #fff !important; }
+    html.light-mode .rap-hero .rap-chip-tmdb .tmdb-v { background: rgba(4, 12, 20, .82) !important; color: #fff !important; border-color: rgba(255, 255, 255, .42) !important; }
+    html.light-mode .rap-hero .rap-genre { color: #e5e7eb !important; background: rgba(255, 255, 255, .10) !important; }
+    html.light-mode .rap-hero .rap-play svg { fill: #1f2937 !important; }
+}
+
+.rap-hero-skeleton .rap-hero-media { background: rgba(120, 113, 108, .12); }
+.rap-skel-line { height: 14px; border-radius: 6px; margin-top: 10px; background: rgba(255, 255, 255, 0.08); }
+.rap-skel-line.w60 { width: 60%; }
+.rap-skel-line.w35 { width: 35%; }
+.rap-skel-line.w85 { width: 85%; }
+
+/* 7. TỪ KHÓA XU HƯỚNG (.trending-keywords-section) */
+.trending-keywords-section {
+    margin-top: 48px;
+    margin-bottom: 8px;
+    width: 100%;
+}
+.trending-kw-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+.trending-kw-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin: 0;
+    white-space: nowrap;
+}
+.trending-kw-divider {
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    min-width: 20px;
+}
+.trending-kw-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9ca3af;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+.trending-kw-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.trending-kw-tag {
+    font-size: 12.5px;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-decoration: none;
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+    white-space: nowrap;
+    line-height: 1.4;
+}
+.trending-kw-tag:hover {
+    color: #fcd576;
+    border-color: rgba(252, 213, 118, 0.4);
+    background: rgba(252, 213, 118, 0.08);
+}
+.trending-kw-summary {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.55;
+}
+
+@media (max-width: 767px) {
+    .trending-keywords-section { margin-top: 28px; margin-bottom: 0; }
+    .trending-kw-header { margin-bottom: 10px; gap: 8px; flex-wrap: nowrap; }
+    .trending-kw-title { font-size: 13px; }
+    .trending-kw-divider { min-width: 8px; }
+    .trending-kw-badge { font-size: 10px; }
+    .trending-kw-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .trending-kw-tag {
+        font-size: 12px;
+        padding: 6px 8px;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+    }
+    .trending-kw-tag.kw-hide-mobile { display: none; }
+}
+
+html.light-mode .trending-kw-title { color: #1f2937; }
+html.light-mode .trending-kw-divider { background: rgba(0, 0, 0, 0.1); }
+html.light-mode .trending-kw-tag { color: #4b5563; background: rgba(0, 0, 0, 0.04); border-color: rgba(0, 0, 0, 0.1); }
+html.light-mode .trending-kw-tag:hover { color: #92400e; border-color: rgba(217, 119, 6, 0.4); background: rgba(217, 119, 6, 0.08); }
+html.light-mode .trending-kw-summary { color: #4b5563; }
+
+/* 8. Bỏ viền & nền đỏ bọc quanh mục Reels trên Navbar (Dark, Light, Scrolled, Hover) */
+html #sofa-header a.sofa-nav-item.reels-nav-pill,
+html #sofa-header.scrolled a.sofa-nav-item.reels-nav-pill,
+html.light-mode body.has-desktop-hero #sofa-header a.sofa-nav-item.reels-nav-pill:not(.sofa-login-rect-btn):not(.nav-auth-btn),
+html.light-mode #sofa-header a.sofa-nav-item.reels-nav-pill:not(.sofa-login-rect-btn):not(.nav-auth-btn),
+html #sofa-header a.sofa-nav-item.reels-nav-pill:hover,
+html.light-mode #sofa-header a.sofa-nav-item.reels-nav-pill:not(.sofa-login-rect-btn):not(.nav-auth-btn):hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 5px !important;
+    border-radius: 0 !important;
+}
+
+/* 9. Cố định vị trí cột trái & hàng nút Play/Thumbnail trên Desktop Hero (chống nhảy lên/xuống khi đổi phim) */
+@media (min-width: 1024px) {
+    #desktopHeroShowcase #heroContent {
+        justify-content: flex-end !important;
+        padding-top: 64px !important;
+        padding-bottom: 92px !important;
+    }
+
+    #desktopHeroShowcase .hero-main-row {
+        align-items: flex-end !important;
+    }
+
+    #desktopHeroShowcase .hero-info-col > div:first-child {
+        min-height: 116px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+    }
+
+    #desktopHeroShowcase #heroTitle {
+        line-height: 1.08 !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    #desktopHeroShowcase #heroTitleImg {
+        max-height: 92px !important;
+        max-width: 390px !important;
+        object-position: left bottom !important;
+    }
+
+    #desktopHeroShowcase #heroBadges {
+        min-height: 28px !important;
+    }
+
+    #desktopHeroShowcase #heroGenres {
+        min-height: 30px !important;
+    }
+
+    #desktopHeroShowcase #heroDescription {
+        line-height: 1.62 !important;
+        height: calc(1.62em * 3) !important;
+        min-height: calc(1.62em * 3) !important;
+        max-height: calc(1.62em * 3) !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 3 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+    }
+
+    #desktopHeroShowcase .hero-info-col > .pt-2 {
+        padding-top: 24px !important;
+        min-height: 88px !important;
+        align-items: center !important;
+    }
+}
+
+@media (min-width: 1024px) and (max-height: 760px) {
+    #desktopHeroShowcase #heroContent {
+        padding-bottom: 66px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #noel-section-divider .noel-charm,
+    #desktopHeroShowcase #heroPlayBtn .noel-play-wave-back,
+    #desktopHeroShowcase #heroPlayBtn .noel-play-wave-front,
+    #desktopHeroShowcase .noel-santa-leg,
+    .rap-hero-orb {
+        animation: none !important;
+    }
+}

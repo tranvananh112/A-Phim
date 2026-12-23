@@ -61,9 +61,9 @@
     <link rel="stylesheet" href="css/tailwind.min.css?v=13">
     <link rel="stylesheet" href="css/design-tokens.css?v=13">
     <link rel="stylesheet" href="css/movie-cards-v2.css?v=10003">
-    <link rel="stylesheet" href="css/light-mode.css?v=2132">
+    <link rel="stylesheet" href="css/light-mode.css?v=20261223b">
     <link rel="stylesheet" href="css/floating-dock.css?v=210">
-    <link rel="stylesheet" href="/css/bottom-nav.css?v=225">
+    <link rel="stylesheet" href="/css/bottom-nav.css?v=20261223e">
     <link rel="stylesheet" href="css/avatar-frames.css?v=15">
 
     <style>
@@ -808,12 +808,14 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/css/super-filter-panel.css?v=20261223">
 </head>
 
 <body class="bg-[#1f2331] text-white antialiased">
 
     <!-- Navigation Header (High-End Sofaflix Style Header) -->
-    <header id="sofa-header">
+    <link rel="stylesheet" href="/css/super-header-noel.css?v=20261223f">
+<header id="sofa-header">
     <div class="sofa-header-container">
         <!-- Left Section: Hamburger Icon + Logo Image + Desktop Nav Links -->
         <div class="sofa-header-left-group">
@@ -913,16 +915,24 @@
                     </div>
                 </div>
 
-                <!-- 4. Ngẫu Nhiên -->
+                <!-- 4. Reels & Review (TikTok Style — Sequential Letter Light Wave) -->
+                <a href="reels.html" class="sofa-nav-item reels-nav-pill" title="Xem video ngắn Reels & Review phim">
+                    <img src="images/icons8-flames-96.png" class="reels-flame-icon" width="16" height="16" alt="🔥">
+                    <span class="reels-shimmer-text">
+                        <span class="reels-char" style="--char-index:0">R</span><span class="reels-char" style="--char-index:1">e</span><span class="reels-char" style="--char-index:2">e</span><span class="reels-char" style="--char-index:3">l</span><span class="reels-char" style="--char-index:4">s</span>
+                    </span>
+                </a>
+
+                <!-- 5. Ngẫu Nhiên -->
                 <a href="danh-sach.html?list=phim-moi-cap-nhat" class="sofa-nav-item">Ngẫu Nhiên</a>
 
-                <!-- 5. Cộng đồng -->
+                <!-- 6. Cộng đồng -->
                 <a href="#" class="sofa-nav-item">Cộng đồng</a>
 
-                <!-- 6. Lịch chiếu -->
+                <!-- 7. Lịch chiếu -->
                 <a href="danh-sach.html?list=phim-bo" class="sofa-nav-item">Lịch chiếu</a>
 
-                <!-- 7. Song Ngữ -->
+                <!-- 8. Song Ngữ -->
                 <a href="danh-sach.html?list=phim-bo" class="sofa-nav-item">Song Ngữ</a>
             </nav>
         </div>
@@ -953,8 +963,8 @@
             <!-- Auth / Profile Container (Dynamically updated by user-ui.js when logged in) -->
             <div id="authContainer" style="display: inline-flex; align-items: center; gap: 10px;">
                 <a href="#" onclick="if(window.showAuthModal){ event.preventDefault(); showAuthModal('login'); }" class="sofa-icon-circle-btn" title="Thông báo" aria-label="Thông báo">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
                     </svg>
                 </a>
                 <a href="profile.html" onclick="if(window.showAuthModal){ event.preventDefault(); showAuthModal('login'); }" class="sofa-login-rect-btn">Đăng nhập</a>
@@ -1118,209 +1128,7 @@
             </div>
 
             <!-- Collapsible Filter Panel (Sofaflix Style with Floating Dropdowns & Responsive Criteria) -->
-            <div id="filterPanel" class="hidden mt-3 sm:mt-4 p-4 sm:p-6 rounded-2xl bg-[#181926] border border-white/10 sm:border-white/12 shadow-xl shadow-black/40 transition-all">
-                
-                <!-- Section 1: TIÊU CHÍ LỌC -->
-                <div>
-                    <h3 class="text-xs sm:text-sm font-extrabold text-gray-200 uppercase tracking-wider mb-4 sm:mb-5">TIÊU CHÍ LỌC</h3>
-                    <div class="filter-criteria-grid grid grid-cols-2 gap-2.5">
-                        
-                        <!-- 1. Chủ đề -->
-                        <div class="custom-dropdown-wrap relative" data-dropdown="filterTopic">
-                            <div onclick="toggleCustomDropdown(this)" class="custom-dropdown-trigger relative bg-[#141520] hover:bg-[#1b1c2b] border border-white/10 hover:border-white/20 rounded-xl px-3.5 py-2 sm:py-2.5 flex items-center justify-between transition-all cursor-pointer group min-h-[38px] select-none">
-                                <span class="text-xs sm:text-sm font-bold text-white whitespace-nowrap mr-2 select-none">Chủ đề</span>
-                                <div class="flex items-center gap-1.5 ml-auto flex-shrink-0 select-none">
-                                    <span id="label_filterTopic" class="filter-dropdown-val text-[11px] sm:text-xs font-semibold text-right whitespace-nowrap">Tất cả</span>
-                                    <svg width="9" height="9" class="dropdown-chevron filter-dropdown-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                                    </svg>
-                                </div>
-                                <select id="filterTopic" onchange="updateFilterLabel(this)" class="hidden">
-                                    <option value="">Tất cả</option>
-                                    <option value="hot">Phim Hot</option>
-                                    <option value="dexuat">Đề Xuất</option>
-                                    <option value="am-nhac">Âm Nhạc</option>
-                                    <option value="bi-an">Bí Ẩn</option>
-                                    <option value="chien-tranh">Chiến Tranh</option>
-                                    <option value="chinh-kich">Chính Kịch</option>
-                                    <option value="co-trang">Cổ Trang</option>
-                                    <option value="gay-can">Gây Cấn</option>
-                                    <option value="gia-dinh">Gia Đình</option>
-                                    <option value="hai-huoc">Hài Hước</option>
-                                    <option value="hanh-dong">Hành Động</option>
-                                    <option value="hinh-su">Hình Sự</option>
-                                    <option value="hoat-hinh">Hoạt Hình</option>
-                                    <option value="hoc-duong">Học Đường</option>
-                                    <option value="khoa-hoc">Khoa Học</option>
-                                    <option value="vien-tuong">Viễn Tưởng</option>
-                                    <option value="kinh-di">Kinh Dị</option>
-                                    <option value="phieu-luu">Phiêu Lưu</option>
-                                    <option value="tai-lieu">Tài Liệu</option>
-                                    <option value="tam-ly">Tâm Lý</option>
-                                    <option value="the-thao">Thể Thao</option>
-                                    <option value="tinh-cam">Tình Cảm</option>
-                                    <option value="tv-shows">TV Shows</option>
-                                    <option value="vo-thuat">Võ Thuật</option>
-                                </select>
-                            </div>
-                            <div class="custom-dropdown-menu hidden absolute top-[calc(100%+6px)] left-0 w-full min-w-[180px] bg-[#1e2030] border border-white/15 rounded-xl shadow-2xl z-50 py-1.5 max-h-48 sm:max-h-56 overflow-y-auto">
-                                <div onclick="selectCustomOption(this, '', 'Tất cả')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#fcd576] bg-[#2c3048] font-bold hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Tất cả</span></div>
-                                <div onclick="selectCustomOption(this, 'hot', 'Phim Hot')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Phim Hot</span></div>
-                                <div onclick="selectCustomOption(this, 'dexuat', 'Đề Xuất')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Đề Xuất</span></div>
-                                <div onclick="selectCustomOption(this, 'hanh-dong', 'Hành Động')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Hành Động</span></div>
-                                <div onclick="selectCustomOption(this, 'tinh-cam', 'Tình Cảm')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Tình Cảm</span></div>
-                                <div onclick="selectCustomOption(this, 'hai-huoc', 'Hài Hước')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Hài Hước</span></div>
-                                <div onclick="selectCustomOption(this, 'co-trang', 'Cổ Trang')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Cổ Trang</span></div>
-                            </div>
-                        </div>
-
-                        <!-- 2. Quốc gia -->
-                        <div class="custom-dropdown-wrap relative" data-dropdown="filterCountry">
-                            <div onclick="toggleCustomDropdown(this)" class="custom-dropdown-trigger relative bg-[#141520] hover:bg-[#1b1c2b] border border-white/10 hover:border-white/20 rounded-xl px-3.5 py-2 sm:py-2.5 flex items-center justify-between transition-all cursor-pointer group min-h-[38px] select-none">
-                                <span class="text-xs sm:text-sm font-bold text-white whitespace-nowrap mr-2 select-none">Quốc gia</span>
-                                <div class="flex items-center gap-1.5 ml-auto flex-shrink-0 select-none">
-                                    <span id="label_filterCountry" class="filter-dropdown-val text-[11px] sm:text-xs font-semibold text-right whitespace-nowrap">Tất cả</span>
-                                    <svg width="9" height="9" class="dropdown-chevron filter-dropdown-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                                    </svg>
-                                </div>
-                                <select id="filterCountry" onchange="updateFilterLabel(this)" class="hidden">
-                                    <option value="">Tất cả</option>
-                                    <option value="viet-nam">Việt Nam</option>
-                                    <option value="trung-quoc">Trung Quốc</option>
-                                    <option value="han-quoc">Hàn Quốc</option>
-                                    <option value="nhat-ban">Nhật Bản</option>
-                                    <option value="thai-lan">Thái Lan</option>
-                                    <option value="au-my">Âu Mỹ</option>
-                                    <option value="dai-loan">Đài Loan</option>
-                                    <option value="hong-kong">Hồng Kông</option>
-                                    <option value="an-do">Ấn Độ</option>
-                                    <option value="anh">Anh</option>
-                                    <option value="phap">Pháp</option>
-                                    <option value="canada">Canada</option>
-                                    <option value="duc">Đức</option>
-                                    <option value="tay-ban-nha">Tây Ban Nha</option>
-                                    <option value="tho-nhi-ky">Thổ Nhĩ Kỳ</option>
-                                    <option value="indonesia">Indonesia</option>
-                                </select>
-                            </div>
-                            <div class="custom-dropdown-menu hidden absolute top-[calc(100%+6px)] left-0 w-full min-w-[180px] bg-[#1e2030] border border-white/15 rounded-xl shadow-2xl z-50 py-1.5 max-h-48 sm:max-h-56 overflow-y-auto">
-                                <div onclick="selectCustomOption(this, '', 'Tất cả')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#fcd576] bg-[#2c3048] font-bold hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Tất cả</span></div>
-                                <div onclick="selectCustomOption(this, 'viet-nam', 'Việt Nam')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Việt Nam</span></div>
-                                <div onclick="selectCustomOption(this, 'trung-quoc', 'Trung Quốc')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Trung Quốc</span></div>
-                                <div onclick="selectCustomOption(this, 'han-quoc', 'Hàn Quốc')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Hàn Quốc</span></div>
-                                <div onclick="selectCustomOption(this, 'nhat-ban', 'Nhật Bản')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Nhật Bản</span></div>
-                                <div onclick="selectCustomOption(this, 'thai-lan', 'Thái Lan')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Thái Lan</span></div>
-                                <div onclick="selectCustomOption(this, 'au-my', 'Âu Mỹ')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Âu Mỹ</span></div>
-                            </div>
-                        </div>
-
-                        <!-- 3. Năm -->
-                        <div class="custom-dropdown-wrap relative" data-dropdown="filterYear">
-                            <div onclick="toggleCustomDropdown(this)" class="custom-dropdown-trigger relative bg-[#141520] hover:bg-[#1b1c2b] border border-white/10 hover:border-white/20 rounded-xl px-3.5 py-2 sm:py-2.5 flex items-center justify-between transition-all cursor-pointer group min-h-[38px] select-none">
-                                <span class="text-xs sm:text-sm font-bold text-white whitespace-nowrap mr-2 select-none">Năm</span>
-                                <div class="flex items-center gap-1.5 ml-auto flex-shrink-0 select-none">
-                                    <span id="label_filterYear" class="filter-dropdown-val text-[11px] sm:text-xs font-semibold text-right whitespace-nowrap">Tất cả</span>
-                                    <svg width="9" height="9" class="dropdown-chevron filter-dropdown-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                                    </svg>
-                                </div>
-                                <select id="filterYear" onchange="updateFilterLabel(this)" class="hidden">
-                                    <option value="">Tất cả</option>
-                                    <option value="2026">2026</option>
-                                    <option value="2025">2025</option>
-                                    <option value="2024">2024</option>
-                                    <option value="2023">2023</option>
-                                    <option value="2022">2022</option>
-                                    <option value="2021">2021</option>
-                                    <option value="2020">2020</option>
-                                </select>
-                            </div>
-                            <div class="custom-dropdown-menu hidden absolute top-[calc(100%+6px)] left-0 w-full min-w-[180px] bg-[#1e2030] border border-white/15 rounded-xl shadow-2xl z-50 py-1.5 max-h-48 sm:max-h-56 overflow-y-auto">
-                                <div onclick="selectCustomOption(this, '', 'Tất cả')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#fcd576] bg-[#2c3048] font-bold hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Tất cả</span></div>
-                                <div onclick="selectCustomOption(this, '2026', '2026')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>2026</span></div>
-                                <div onclick="selectCustomOption(this, '2025', '2025')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>2025</span></div>
-                                <div onclick="selectCustomOption(this, '2024', '2024')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>2024</span></div>
-                                <div onclick="selectCustomOption(this, '2023', '2023')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>2023</span></div>
-                            </div>
-                        </div>
-
-                        <!-- 4. Loại phim -->
-                        <div class="custom-dropdown-wrap relative" data-dropdown="filterList">
-                            <div onclick="toggleCustomDropdown(this)" class="custom-dropdown-trigger relative bg-[#141520] hover:bg-[#1b1c2b] border border-white/10 hover:border-white/20 rounded-xl px-3.5 py-2 sm:py-2.5 flex items-center justify-between transition-all cursor-pointer group min-h-[38px] select-none">
-                                <span class="text-xs sm:text-sm font-bold text-white whitespace-nowrap mr-2 select-none">Loại phim</span>
-                                <div class="flex items-center gap-1.5 ml-auto flex-shrink-0 select-none">
-                                    <span id="label_filterList" class="filter-dropdown-val text-[11px] sm:text-xs font-semibold text-right whitespace-nowrap">Tất cả</span>
-                                    <svg width="9" height="9" class="dropdown-chevron filter-dropdown-chevron transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                                    </svg>
-                                </div>
-                                <select id="filterList" onchange="updateFilterLabel(this)" class="hidden">
-                                    <option value="">Tất cả</option>
-                                    <option value="phim-bo">Phim Bộ</option>
-                                    <option value="phim-le">Phim Lẻ</option>
-                                    <option value="hoat-hinh">Hoạt Hình</option>
-                                    <option value="tv-shows">TV Shows</option>
-                                    <option value="phim-chieu-rap">Phim Chiếu Rạp</option>
-                                </select>
-                            </div>
-                            <div class="custom-dropdown-menu hidden absolute top-[calc(100%+6px)] left-0 w-full min-w-[180px] bg-[#1e2030] border border-white/15 rounded-xl shadow-2xl z-50 py-1.5 max-h-48 sm:max-h-56 overflow-y-auto">
-                                <div onclick="selectCustomOption(this, '', 'Tất cả')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#fcd576] bg-[#2c3048] font-bold hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Tất cả</span></div>
-                                <div onclick="selectCustomOption(this, 'phim-bo', 'Phim Bộ')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Phim Bộ</span></div>
-                                <div onclick="selectCustomOption(this, 'phim-le', 'Phim Lẻ')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Phim Lẻ</span></div>
-                                <div onclick="selectCustomOption(this, 'hoat-hinh', 'Hoạt Hình')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>Hoạt Hình</span></div>
-                                <div onclick="selectCustomOption(this, 'tv-shows', 'TV Shows')" class="dropdown-option px-3.5 py-2 text-xs sm:text-sm font-semibold text-gray-200 hover:bg-[#2c3048] hover:text-[#fcd576] cursor-pointer transition-colors flex items-center justify-between"><span>TV Shows</span></div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Section 2: DANH SÁCH A-Z -->
-                <div class="mt-5 pt-1">
-                    <h3 class="text-xs sm:text-sm font-extrabold text-gray-300 uppercase tracking-wider block" style="margin-bottom: 14px !important;">DANH SÁCH A-Z</h3>
-                    <div id="azFilterWrap" class="az-filter-wrap flex flex-wrap gap-1.5">
-                        <button type="button" data-az="" onclick="selectAZFilter(this, '')" class="filter-az-btn active-filter-btn">All</button>
-                        <button type="button" data-az="#" onclick="selectAZFilter(this, '#')" class="filter-az-btn inactive-filter-btn">#</button>
-                        <button type="button" data-az="A" onclick="selectAZFilter(this, 'A')" class="filter-az-btn inactive-filter-btn">A</button>
-                        <button type="button" data-az="B" onclick="selectAZFilter(this, 'B')" class="filter-az-btn inactive-filter-btn">B</button>
-                        <button type="button" data-az="C" onclick="selectAZFilter(this, 'C')" class="filter-az-btn inactive-filter-btn">C</button>
-                        <button type="button" data-az="D" onclick="selectAZFilter(this, 'D')" class="filter-az-btn inactive-filter-btn">D</button>
-                        <button type="button" data-az="E" onclick="selectAZFilter(this, 'E')" class="filter-az-btn inactive-filter-btn">E</button>
-                        <button type="button" data-az="F" onclick="selectAZFilter(this, 'F')" class="filter-az-btn inactive-filter-btn">F</button>
-                        <button type="button" data-az="G" onclick="selectAZFilter(this, 'G')" class="filter-az-btn inactive-filter-btn">G</button>
-                        <button type="button" data-az="H" onclick="selectAZFilter(this, 'H')" class="filter-az-btn inactive-filter-btn">H</button>
-                        <button type="button" data-az="I" onclick="selectAZFilter(this, 'I')" class="filter-az-btn inactive-filter-btn">I</button>
-                        <button type="button" data-az="J" onclick="selectAZFilter(this, 'J')" class="filter-az-btn inactive-filter-btn">J</button>
-                        <button type="button" data-az="K" onclick="selectAZFilter(this, 'K')" class="filter-az-btn inactive-filter-btn">K</button>
-                        <button type="button" data-az="L" onclick="selectAZFilter(this, 'L')" class="filter-az-btn inactive-filter-btn">L</button>
-                        <button type="button" data-az="M" onclick="selectAZFilter(this, 'M')" class="filter-az-btn inactive-filter-btn">M</button>
-                        <button type="button" data-az="N" onclick="selectAZFilter(this, 'N')" class="filter-az-btn inactive-filter-btn">N</button>
-                        <button type="button" data-az="O" onclick="selectAZFilter(this, 'O')" class="filter-az-btn inactive-filter-btn">O</button>
-                        <button type="button" data-az="P" onclick="selectAZFilter(this, 'P')" class="filter-az-btn inactive-filter-btn">P</button>
-                        <button type="button" data-az="Q" onclick="selectAZFilter(this, 'Q')" class="filter-az-btn inactive-filter-btn">Q</button>
-                        <button type="button" data-az="R" onclick="selectAZFilter(this, 'R')" class="filter-az-btn inactive-filter-btn">R</button>
-                        <button type="button" data-az="S" onclick="selectAZFilter(this, 'S')" class="filter-az-btn inactive-filter-btn">S</button>
-                        <button type="button" data-az="T" onclick="selectAZFilter(this, 'T')" class="filter-az-btn inactive-filter-btn">T</button>
-                        <button type="button" data-az="U" onclick="selectAZFilter(this, 'U')" class="filter-az-btn inactive-filter-btn">U</button>
-                        <button type="button" data-az="V" onclick="selectAZFilter(this, 'V')" class="filter-az-btn inactive-filter-btn">V</button>
-                        <button type="button" data-az="W" onclick="selectAZFilter(this, 'W')" class="filter-az-btn inactive-filter-btn">W</button>
-                        <button type="button" data-az="X" onclick="selectAZFilter(this, 'X')" class="filter-az-btn inactive-filter-btn">X</button>
-                        <button type="button" data-az="Y" onclick="selectAZFilter(this, 'Y')" class="filter-az-btn inactive-filter-btn">Y</button>
-                        <button type="button" data-az="Z" onclick="selectAZFilter(this, 'Z')" class="filter-az-btn inactive-filter-btn">Z</button>
-                    </div>
-                </div>
-
-                <!-- Section 3: Action Footer Buttons -->
-                <div class="mt-6 pt-2 flex items-center gap-3">
-                    <button type="button" onclick="applyFilterPanel()" class="px-7 py-2.5 rounded-xl bg-[#fcd576] hover:bg-[#fce08b] text-black font-extrabold text-xs sm:text-sm transition-all cursor-pointer shadow-lg shadow-[#fcd576]/10">
-                        Tìm Kiếm
-                    </button>
-                    <button type="button" onclick="resetFilterPanel()" class="px-6 py-2.5 rounded-xl bg-[#222432] hover:bg-[#2c2f42] border border-white/5 text-gray-300 font-bold text-xs sm:text-sm transition-all cursor-pointer">
-                        Xóa
-                    </button>
-                </div>
-            </div>
+            <div id="filterPanel" class="hidden mt-3 sm:mt-4 p-4 sm:p-6 rounded-2xl bg-[#181926] border border-white/10 sm:border-white/12 shadow-xl shadow-black/40 transition-all"></div>
         </div>
 
         <!-- Movie Grid Container (8 Columns Grid) -->
@@ -1442,11 +1250,11 @@
 
     <!-- Scripts -->
     <script src="js/config.js?v=15"></script>
-    <script src="js/aphim-core-api.js?v=10002"></script>
+    <script src="js/aphim-core-api.js?v=20261223"></script>
     <script src="js/floating-dock.js?v=206" defer></script>
     <script src="js/user-ui.js?v=37" defer></script>
 
-    <!-- Drawer, Header & Filter Interaction Script -->
+    <!-- Drawer, Header & Super Filter Interaction Script -->
     <script>
         function toggleMobileHeaderMenu() {
             const drawer = document.getElementById('sofa-mobile-drawer');
@@ -1470,178 +1278,70 @@
             const overlay = document.getElementById('sofa-mobile-search-overlay');
             if (overlay) overlay.classList.remove('open');
         }
-
-        // Custom Dropdown for Filter Panel
-        window.toggleCustomDropdown = function(triggerEl) {
-            const wrap = triggerEl.closest('.custom-dropdown-wrap');
-            if (!wrap) return;
-            const menu = wrap.querySelector('.custom-dropdown-menu');
-            const chevron = wrap.querySelector('.dropdown-chevron');
-            const isOpened = !menu.classList.contains('hidden');
-            
-            document.querySelectorAll('.custom-dropdown-menu').forEach(m => m.classList.add('hidden'));
-            document.querySelectorAll('.dropdown-chevron').forEach(c => c.style.transform = 'rotate(0deg)');
-            
-            if (!isOpened) {
-                menu.classList.remove('hidden');
-                if (chevron) chevron.style.transform = 'rotate(180deg)';
-            }
-        };
-
-        window.selectCustomOption = function(optionEl, val, labelText) {
-            const wrap = optionEl.closest('.custom-dropdown-wrap');
-            if (!wrap) return;
-            const select = wrap.querySelector('select');
-            if (select) {
-                select.value = val;
-                select.dispatchEvent(new Event('change'));
-            }
-            const labelSpan = wrap.querySelector('[id^="label_"]');
-            if (labelSpan) labelSpan.innerText = labelText;
-            
-            wrap.querySelectorAll('.dropdown-option').forEach(opt => {
-                opt.classList.remove('bg-[#2c3048]', 'text-[#fcd576]', 'font-bold');
-                opt.classList.add('text-gray-200');
-            });
-            optionEl.classList.add('bg-[#2c3048]', 'text-[#fcd576]', 'font-bold');
-            optionEl.classList.remove('text-gray-200');
-            
-            const menu = wrap.querySelector('.custom-dropdown-menu');
-            const chevron = wrap.querySelector('.dropdown-chevron');
-            if (menu) menu.classList.add('hidden');
-            if (chevron) chevron.style.transform = 'rotate(0deg)';
-        };
-
-        document.addEventListener('click', function(e) {
-            if (!e.target.closest('.custom-dropdown-wrap')) {
-                document.querySelectorAll('.custom-dropdown-menu').forEach(m => m.classList.add('hidden'));
-                document.querySelectorAll('.dropdown-chevron').forEach(c => c.style.transform = 'rotate(0deg)');
-            }
-        });
-
-        window.updateFilterLabel = function(selectEl) {
-            if (!selectEl) return;
-            const lbl = document.getElementById('label_' + selectEl.id);
-            if (lbl && selectEl.selectedIndex >= 0) {
-                lbl.innerText = selectEl.options[selectEl.selectedIndex].text;
-            }
-        };
-
-        window.selectAZFilter = function(btn, val) {
-            document.querySelectorAll('.filter-az-btn').forEach(b => {
-                b.classList.remove('active-filter-btn');
-                b.classList.add('inactive-filter-btn');
-            });
-            btn.classList.remove('inactive-filter-btn');
-            btn.classList.add('active-filter-btn');
-            window.selectedAZ = val;
-        };
-
-        window.resetFilterPanel = function() {
-            ['filterTopic', 'filterCountry', 'filterYear', 'filterList'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) {
-                    el.value = '';
-                    window.updateFilterLabel(el);
-                }
-            });
-            const firstAZ = document.querySelector('.filter-az-btn');
-            if (firstAZ) window.selectAZFilter(firstAZ, '');
-        };
     </script>
+    <script src="/js/super-filter-panel.js?v=20261223c"></script>
 
-    <!-- Multi-Source API & Universal Card Script -->
+    <!-- Multi-Source API & Combined Filter Engine -->
     <script>
     (function() {
-        const categoryMap = {
-            'hanh-dong': 'Phim Hành Động',
-            'tinh-cam': 'Phim Tình Cảm',
-            'hai-huoc': 'Phim Hài Hước',
-            'co-trang': 'Phim Cổ Trang',
-            'tam-ly': 'Phim Tâm Lý',
-            'hinh-su': 'Phim Hình Sự',
-            'chien-tranh': 'Phim Chiến Tranh',
-            'the-thao': 'Phim Thể Thao',
-            'vo-thuat': 'Phim Võ Thuật',
-            'vien-tuong': 'Phim Viễn Tưởng',
-            'phieu-luu': 'Phim Phiêu Lưu',
-            'khoa-hoc': 'Phim Khoa Học',
-            'kinh-di': 'Phim Kinh Dị',
-            'am-nhac': 'Phim Âm Nhạc',
-            'than-thoai': 'Phim Thần Thoại',
-            'tai-lieu': 'Phim Tài Liệu',
-            'gia-dinh': 'Phim Gia Đình',
-            'chinh-kich': 'Phim Chính Kịch',
-            'bi-an': 'Phim Bí Ẩn',
-            'hoc-duong': 'Phim Học Đường'
-        };
-
-        const urlParams = new URLSearchParams(window.location.search);
-        let categorySlug = urlParams.get('category') || 'hanh-dong';
-        let currentPage = parseInt(urlParams.get('page')) || 1;
+        const IS_SEARCH = false;
+        const DEFAULT_TITLE = "Thể Loại Phim";
+        const state = window.APhimFilter.getStateFromUrl();
+        let currentPage = state.page || 1;
         let totalPages = 1;
 
         const titleEl = document.getElementById('pageTitle');
+        const computedTitle = window.APhimFilter.buildPageTitle(state, DEFAULT_TITLE);
         if (titleEl) {
-            titleEl.textContent = categoryMap[categorySlug] || (categorySlug ? 'Phim ' + categorySlug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : 'Thể Loại Phim');
+            titleEl.textContent = computedTitle;
         }
-        document.title = (categoryMap[categorySlug] || 'Thể Loại Phim') + ' - A Phim';
+        document.title = computedTitle + ' - A Phim';
 
-        window.toggleFilterPanel = function() {
-            const panel = document.getElementById('filterPanel');
-            if (panel) panel.classList.toggle('hidden');
-        };
-
-        window.applyFilterPanel = function() {
-            const selectedCountry = document.getElementById('filterCountry')?.value;
-            const selectedList = document.getElementById('filterList')?.value;
-
-            if (selectedCountry) {
-                window.location.href = 'phim-theo-quoc-gia.html?country=' + selectedCountry;
-            } else if (selectedList) {
-                window.location.href = 'danh-sach.html?list=' + selectedList;
-            } else {
-                window.location.reload();
-            }
-        };
+        if (state.keyword) {
+            const desktopSearchInput = document.querySelector('.sofa-desktop-search-input');
+            if (desktopSearchInput) desktopSearchInput.value = state.keyword;
+            const mobileSearchInput = document.querySelector('.sofa-mobile-search-input-field');
+            if (mobileSearchInput) mobileSearchInput.value = state.keyword;
+        }
 
         async function loadMovies(page) {
             currentPage = page;
             const gridEl = document.getElementById('movieGrid');
+            if (!gridEl) return;
+
+            if (IS_SEARCH && !state.keyword && !window.APhimFilter.hasActiveFilters(state)) {
+                gridEl.innerHTML = '<div class="col-span-full text-center py-20 text-gray-400 font-medium text-base">Vui lòng nhập từ khóa hoặc chọn tiêu chí trong Bộ lọc để tìm phim.</div>';
+                return;
+            }
+
             gridEl.innerHTML = `
                 <div class="col-span-full py-16 flex flex-col items-center justify-center text-gray-400">
                     <div class="w-10 h-10 border-4 border-[#ff9900] border-t-transparent rounded-full animate-spin"></div>
-                    <span class="mt-3 text-sm font-medium text-gray-300">Đang tải thể loại phim...</span>
+                    <span class="mt-3 text-sm font-medium text-gray-300">Đang tải danh sách phim...</span>
                 </div>
             `;
 
             try {
-                const res = await window.APhimCore.fetchMovieGridData('category', categorySlug, page);
-                totalPages = res.totalPages || 50;
+                const res = await window.APhimFilter.fetchFilteredMovies(state, page);
+                totalPages = res.totalPages || 1;
 
                 if (!res.items || !res.items.length) {
-                    gridEl.innerHTML = '<div class="col-span-full text-center py-20 text-gray-400 font-medium text-base">Không tìm thấy phim trong thể loại này.</div>';
+                    const emptyHint = state.az || state.status === 'completed' || state.status === 'ongoing' || state.year === 'truoc-2010'
+                        ? 'Không tìm thấy phim khớp tiêu chí ở nhóm trang này. Hãy thử nhấn Trang sau hoặc bấm Xóa để mở rộng bộ lọc.'
+                        : 'Không tìm thấy phim phù hợp với tiêu chí đã chọn.';
+                    gridEl.innerHTML = '<div class="col-span-full text-center py-20 text-gray-400 font-medium text-base px-4">' + emptyHint + '</div>';
+                    updatePaginationUI(page, totalPages);
                     return;
                 }
 
-                gridEl.innerHTML = res.items.map(movie => window.APhimCore.createGridCardHTML(movie)).join('');
+                gridEl.innerHTML = res.items.map(movie => window.APhimCore ? window.APhimCore.createGridCardHTML(movie) : '').join('');
+                if (window.APhimCore && typeof window.APhimCore.initLazyObserver === 'function') {
+                    window.APhimCore.initLazyObserver();
+                }
                 updatePaginationUI(page, totalPages);
             } catch (err) {
-                console.warn('API error:', err);
-                try {
-                    const fallbackRes = await fetch(`https://phimapi.com/v1/api/the-loai/${categorySlug}?page=${page}`);
-                    if (fallbackRes.ok) {
-                        const fallbackData = await fallbackRes.json();
-                        const items = fallbackData.data?.items || fallbackData.items || [];
-                        totalPages = fallbackData.data?.params?.pagination?.totalPages || 50;
-                        if (items.length) {
-                            gridEl.innerHTML = items.map(movie => window.APhimCore ? window.APhimCore.createGridCardHTML(movie) : '').join('');
-                            updatePaginationUI(page, totalPages);
-                            return;
-                        }
-                    }
-                } catch(e) {}
-                gridEl.innerHTML = '<div class="col-span-full text-center py-16 text-red-400 font-medium">Có lỗi khi kết nối thể loại phim. Vui lòng thử lại sau.</div>';
+                console.warn('Filter API error:', err);
+                gridEl.innerHTML = '<div class="col-span-full text-center py-16 text-red-400 font-medium">Có lỗi khi kết nối dữ liệu phim. Vui lòng thử lại sau.</div>';
             }
         }
 
@@ -1658,11 +1358,9 @@
                 pageInput.max = total;
             }
             if (totalPagesText) totalPagesText.textContent = total;
-
             if (prevBtn) prevBtn.disabled = page <= 1;
             if (nextBtn) nextBtn.disabled = page >= total;
 
-            // Top Quick Pagination sync
             const topCur = document.getElementById('topCurrentPage');
             const topTot = document.getElementById('topTotalPages');
             const topPrev = document.getElementById('topPrevPageBtn');
@@ -1685,7 +1383,7 @@
         };
 
         window.jumpToPage = function(val) {
-            let p = parseInt(val) || 1;
+            let p = parseInt(val, 10) || 1;
             if (p < 1) p = 1;
             if (p > totalPages) p = totalPages;
             const newUrl = new URL(window.location.href);
@@ -1703,7 +1401,7 @@
     })();
     </script>
     <!-- ====== APhim Bottom Navigation ====== -->
-    <script src="/js/bottom-nav.js?v=225" defer></script>
+    <script src="/js/bottom-nav.js?v=20261223e" defer></script>
     <!-- ====== APhim Catfish Banner + Popup ====== -->
     <link rel="stylesheet" href="/css/catfish-banner.css?v=44">
     <script src="/js/catfish-banner.js?v=50" defer></script>

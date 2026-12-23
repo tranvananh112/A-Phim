@@ -136,7 +136,7 @@
     {
         "lang": "Vietsub Full",
         "name": "Avengers: Ngày Tận Thế",
-        "slug": "avengers-ngay-tan-the",
+        "slug": "biet-doi-sieu-anh-hung-5-ngay-tan-the",
         "year": "2026",
         "type": "single",
         "imdb": 9.8,
