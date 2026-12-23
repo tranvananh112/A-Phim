@@ -132,13 +132,13 @@
     100%         { opacity: 0; }
 }
 
-/* Seamless Safe-Area Bottom Apron (iOS / Gesture Navigation Bar) */
+/* Seamless Safe-Area Bottom Apron (covers iOS 26 Safari Liquid Glass floating bar & gesture nav) */
 #bottom-nav-dock .bn-safe-apron {
     position: absolute;
     top: 60px;
     left: -1px;
     right: -1px;
-    bottom: -2px;
+    bottom: -100px;
     z-index: 1;
     pointer-events: none;
     background: #0d111b;

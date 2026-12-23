@@ -939,14 +939,35 @@ html.light-mode #main-player-box .player-ctrl-bar-toggles-row button:hover span.
         max-width: 19.5px !important;
     }
     html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item span,
+    html.light-mode #main-player-box .player-ctrl-bar-toggles-row button span.badge-status-on,
+    html.light-mode #main-player-box .player-ctrl-bar-toggles-row button span.badge-status-off,
+    html.light-mode #main-player-box .player-ctrl-bar-toggles-row button span.server-count-badge,
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item span.badge-status-on,
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item span.badge-status-off,
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item span.server-count-badge,
     html.light-mode #main-player-box .player-ctrl-bar .badge-status-on,
     html.light-mode #main-player-box .player-ctrl-bar .badge-status-off,
     html.light-mode #main-player-box .player-ctrl-bar .server-count-badge,
+    #main-player-box .player-ctrl-bar-toggles-row button span.badge-status-on,
+    #main-player-box .player-ctrl-bar-toggles-row button span.badge-status-off,
+    #main-player-box .player-ctrl-bar-toggles-row button span.server-count-badge,
+    #main-player-box .player-ctrl-bar .player-ctrl-item span.badge-status-on,
+    #main-player-box .player-ctrl-bar .player-ctrl-item span.badge-status-off,
+    #main-player-box .player-ctrl-bar .player-ctrl-item span.server-count-badge,
     #main-player-box .player-ctrl-bar .player-ctrl-item span,
     #main-player-box .player-ctrl-bar .badge-status-on,
     #main-player-box .player-ctrl-bar .badge-status-off,
-    #main-player-box .player-ctrl-bar .server-count-badge {
+    #main-player-box .player-ctrl-bar .server-count-badge,
+    #badgeAutoNext,
+    #badgeAutoSkip,
+    #badgeCinema,
+    #badgeServerCount {
         display: none !important;
+    }
+    html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item span.badge-status-on::before,
+    #main-player-box .player-ctrl-bar .badge-status-on::before {
+        display: none !important;
+        content: none !important;
     }
     html.light-mode #main-player-box .player-ctrl-bar .player-ctrl-item.is-active,
     #main-player-box .player-ctrl-bar .player-ctrl-item.is-active {
