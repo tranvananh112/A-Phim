@@ -1,12 +1,11 @@
 /**
- * APhim — Ad Management System: Catfish Bottom, Top Bar, Popup 2 Ô, Under Video
- * Version: 8.1 | 2026-12-21
+ * APhim — Ad Management System: Catfish Bottom, Top Bar, Popup 5 Ô, Under Video
+ * Version: 8.2 | 2026-12-23
  *
- * Đã gỡ toàn bộ banner SC88, F8BET, 78WIN — chỉ giữ HI88 (book1421), QQ88 (booking473) & cụm Catfish đáy (VSBet, ColaTV, ColaScore):
- * 1. Top Bar: 2 banner dài 1090x66 (1 HI88 + 1 QQ88)
- * 2. Catfish Bottom: Hàng 1 gồm 2 banner dài 1090x66 (1 HI88 + 1 QQ88) + Hàng 2 gồm 3 banner (VSBet, ColaTV, ColaScore)
- * 3. Popup: 2 banner vuông 1:1 (1 HI88 + 1 QQ88) — Desktop & Mobile 2 ô ngang cân đối bo sát
- * 4. Under Video (watch.html & movie-detail.html): 2 banner ngang (1 HI88 + 1 QQ88)
+ * 1. Top Bar: Hàng 1 gồm MB66 + 78w (giữ đúng tỷ lệ 728x90) + Hàng 2 gồm HI88 + QQ88 (1090x66)
+ * 2. Catfish Bottom: Hàng 1 gồm HI88 + QQ88 (1090x66) + Hàng 2 gồm 78w, C168, VSBet, ColaTV, ColaScore (giữ đúng tỷ lệ 728x90)
+ * 3. Popup (4 ô): MB66 | C168 | HI88 | QQ88 — Desktop 4 ngang, Mobile 2 trên + 2 dưới bằng nhau bo sát
+ * 4. Under Video (watch.html & movie-detail.html): 2 banner ngang (HI88 | QQ88)
  */
 
 (function () {
@@ -26,15 +25,25 @@
     var QQ88_IMG_1090_FB   = '/quangcao/q88/E-QQ88-1090x66.gif';
     var QQ88_IMG_SQ        = '/quangcao/q88/gif-R-500x500-qq88-noel.webp?v=20261219b';
     var QQ88_IMG_SQ_FB     = '/quangcao/q88/gif-R-500x500-qq88-noel.gif?v=20261219b';
+    var MB66_URL           = 'https://bit.ly/qtqctong2c240';
+    var MB66_IMG_SQ        = '/quangcao/MB/300x300.webp?v=20261223';
+    var MB66_IMG_SQ_FB     = '/quangcao/MB/300x300.gif?v=20261223';
+    var MB66_IMG_WIDE      = '/quangcao/MB/728x90.webp?v=20261223';
+    var MB66_IMG_WIDE_FB   = '/quangcao/MB/728x90.gif?v=20261223';
+    var C168_URL           = 'https://c168n.biz/booking145';
+    var C168_IMG_SQ        = '/quangcao/C1/300x300.webp?v=20261223';
+    var C168_IMG_SQ_FB     = '/quangcao/C1/300x300.gif?v=20261223';
+    var C168_IMG_WIDE      = '/quangcao/C1/728x90.webp?v=20261223';
+    var C168_IMG_WIDE_FB   = '/quangcao/C1/728x90.gif?v=20261223';
 
     /* ─────────────────────────────────────────────────────────
        CONFIG (WebP động tối ưu kèm fallback GIF tự động)
     ───────────────────────────────────────────────────────── */
     var CONFIG = {
-        // 1. CATFISH ĐÁY: Hàng trên 2 banner dài 1090x66 (1 HI88 + 1 QQ88) + Hàng dưới 3 cũ (VSBet + ColaTV + ColaScore)
+        // 1. CATFISH ĐÁY: Hàng trên 2 banner dài 1090x66 (HI88 + QQ88) + Hàng dưới 78w + C168 + VSBet + ColaTV + ColaScore
         catfish: {
             enabled: true,
-            sessionKey: 'aphim_catfish_closed_v12',
+            sessionKey: 'aphim_catfish_closed_v14',
             stake: null,
             extraBanners: [
                 {
@@ -53,6 +62,18 @@
                 }
             ],
             banners: [
+                {
+                    img: '/quangcao/78w/728x90.webp?v=20261214',
+                    fallbackImg: '/quangcao/78w/728x90.gif?v=20261214',
+                    url: 'https://bit.ly/78win106',
+                    label: '78w — Nạp Rút Cực Nhanh'
+                },
+                {
+                    img: C168_IMG_WIDE,
+                    fallbackImg: C168_IMG_WIDE_FB,
+                    url: C168_URL,
+                    label: 'C168 — Ưu Đãi Siêu Khủng'
+                },
                 {
                     img: '/quangcao/catfish/vsbet.webp',
                     fallbackImg: '/quangcao/catfish/vsbet.gif',
@@ -74,13 +95,25 @@
             ]
         },
 
-        // 2. POPUP: 2 banner vuông 1:1 (HI88 + QQ88)
+        // 2. 4 POPUP: MB66 | C168 | HI88 | QQ88 (đã bỏ 78w khỏi popup)
         popup: {
             enabled: true,
             showAfterMs: 120,
-            sessionKey: 'aphim_popup_session_v4',
+            sessionKey: 'aphim_popup_session_v6',
             excludePaths: ['/admin'],
             banners: [
+                {
+                    img: MB66_IMG_SQ,
+                    fallbackImg: MB66_IMG_SQ_FB,
+                    url: MB66_URL,
+                    label: 'MB66 — Thưởng Nạp Siêu Hấp Dẫn'
+                },
+                {
+                    img: C168_IMG_SQ,
+                    fallbackImg: C168_IMG_SQ_FB,
+                    url: C168_URL,
+                    label: 'C168 — Ưu Đãi Siêu Khủng'
+                },
                 {
                     img: HI88_IMG_SQ,
                     fallbackImg: HI88_IMG_SQ_FB,
@@ -98,12 +131,25 @@
             ]
         },
 
-        // 3. TOP BAR: 2 banner dài 1090x66 (1 HI88 + 1 QQ88)
+        // 3. TOP BAR: Hàng trên MB66 + 78w | Hàng dưới 2 banner dài 1090x66 (HI88 + QQ88)
         catfishTop: {
             enabled: true,
-            sessionKey: 'aphim_top_closed_v10',
+            sessionKey: 'aphim_top_closed_v11',
             excludePaths: ['/admin'],
-            banners: [],
+            banners: [
+                {
+                    img: MB66_IMG_WIDE,
+                    fallbackImg: MB66_IMG_WIDE_FB,
+                    url: MB66_URL,
+                    label: 'MB66 — Thưởng Nạp Siêu Hấp Dẫn'
+                },
+                {
+                    img: '/quangcao/78w/728x90.webp?v=20261214',
+                    fallbackImg: '/quangcao/78w/728x90.gif?v=20261214',
+                    url: 'https://bit.ly/78win106',
+                    label: '78w — Nạp Rút Cực Nhanh'
+                }
+            ],
             extraBanners: [
                 {
                     img: HI88_IMG_1090,
@@ -122,7 +168,7 @@
             ]
         },
 
-        // 4. UNDER VIDEO: 2 banner đối tác (1 HI88 + 1 QQ88)
+        // 4. UNDER VIDEO: 2 banner đối tác (HI88 | QQ88)
         underAds: {
             enabled: true,
             intervalMs: 1400,
@@ -305,7 +351,7 @@
             '<div class="catfish-inner">' +
                 stakeHTML +
                 extraHTML +
-                '<div class="catfish-row-single">' +
+                '<div class="catfish-row-single cols-' + banners.length + '">' +
                     itemsHTML +
                 '</div>' +
             '</div>' +
@@ -365,7 +411,7 @@
                         renderMedia(b) +
                     '</a>';
             }
-            topRowHTML = '<div class="catfish-top-row">' + itemsHTML + '</div>';
+            topRowHTML = '<div class="catfish-top-row cols-' + banners.length + '">' + itemsHTML + '</div>';
         }
 
         var extraHTML = '';
@@ -441,8 +487,9 @@
 
         var row1HTML = '';
         var row2HTML = '';
+        var splitAt = banners.length === 4 ? 2 : 3;
         for (var i = 0; i < banners.length; i++) {
-            if (i < 3) row1HTML += buildBox(banners[i]);
+            if (i < splitAt) row1HTML += buildBox(banners[i]);
             else row2HTML += buildBox(banners[i]);
         }
 
@@ -450,7 +497,9 @@
             '<div class="aph-popup-group is-row-top"><div class="aph-popup-group-inner">' + row1HTML + '</div></div>' +
             (row2HTML ? '<div class="aph-popup-group is-row-bot"><div class="aph-popup-group-inner">' + row2HTML + '</div></div>' : '');
 
-        var modeClass = banners.length <= 2 ? 'aph-popup-dual-mode' : 'aph-popup-triple-mode';
+        var modeClass = banners.length <= 2
+            ? 'aph-popup-dual-mode'
+            : (banners.length === 4 ? 'aph-popup-quad-mode' : 'aph-popup-triple-mode');
 
         var overlay = document.createElement('div');
         overlay.id = 'aphim-popup-overlay';

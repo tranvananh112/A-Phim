@@ -87,7 +87,7 @@
     border-radius: 5px 5px 0 0;
 }
 
-/* Hàng 3 banner cũ trải ngang liền nhau */
+/* Hàng banner trải ngang liền nhau */
 .catfish-row-single {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -96,6 +96,14 @@
     overflow: hidden;
     background: transparent;
     border: none;
+}
+
+.catfish-row-single.cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.catfish-row-single.cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .catfish-item {
@@ -119,15 +127,16 @@
     height: auto;
     aspect-ratio: 1090 / 66;
     max-height: 66px;
-    object-fit: fill;
+    object-fit: contain;
     display: block;
 }
 
 .catfish-row-single .catfish-item img,
 .catfish-row-single .catfish-item video {
     width: 100%;
-    height: 42px;
-    object-fit: fill;
+    height: auto;
+    aspect-ratio: 728 / 90;
+    object-fit: contain;
     display: block;
 }
 
@@ -198,7 +207,10 @@
     }
     .catfish-row-single .catfish-item img,
     .catfish-row-single .catfish-item video {
-        height: 27px !important;
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 728 / 90 !important;
+        object-fit: contain !important;
     }
     #aphim-catfish-close {
         top: -11px;
@@ -210,7 +222,7 @@
 }
 
 
-/* ─── 2. CATFISH TOP (2 BANNER DÀI 1090x66 HI88 · QQ88) ─── */
+/* ─── 2. CATFISH TOP (HÀNG TRÊN: MB66 · 78W | HÀNG DƯỚI: 2 BANNER DÀI 1090x66 HI88 · QQ88) ─── */
 #aphim-catfish-top {
     position: fixed;
     top: 56px;
@@ -243,20 +255,32 @@
 .catfish-top-stack {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 2px;
     width: 100%;
-    padding: 0 2px 2px;
-    background: rgba(6, 10, 18, 0.72);
-    border-radius: 0 0 7px 7px;
-    overflow: hidden;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+    box-shadow: none;
 }
 
 .catfish-top-row {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2px;
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 2px 2px;
+    background: rgba(6, 10, 18, 0.72);
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+.catfish-top-row.cols-2 {
+    grid-template-columns: repeat(2, auto);
+    justify-content: center;
 }
 
 .catfish-top-row-quad {
@@ -264,6 +288,10 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2px;
     width: 100%;
+    padding: 2px;
+    background: rgba(6, 10, 18, 0.72);
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
 }
 
 .catfish-top-item {
@@ -280,11 +308,14 @@
     filter: brightness(1.1);
 }
 
+/* Giữ đúng tỷ lệ chuẩn 728x90 — không kéo giãn ngang */
 .catfish-top-row .catfish-top-item img,
 .catfish-top-row .catfish-top-item video {
-    width: 100%;
-    height: 42px;
-    object-fit: fill;
+    width: auto;
+    max-width: 100%;
+    height: 46px;
+    aspect-ratio: 728 / 90;
+    object-fit: contain;
     display: block;
 }
 
@@ -294,7 +325,7 @@
     height: auto;
     aspect-ratio: 1090 / 66;
     max-height: 66px;
-    object-fit: fill;
+    object-fit: contain;
     display: block;
 }
 
@@ -340,20 +371,29 @@
         padding: 0 1px 1px !important;
         gap: 1px !important;
     }
-    .catfish-top-row {
+    .catfish-top-row,
+    .catfish-top-row.cols-2 {
+        width: 100% !important;
         grid-template-columns: 1fr !important;
         gap: 1px !important;
+        padding: 0 1px 1px !important;
+        border-radius: 0 !important;
     }
     .catfish-top-row-quad {
         grid-template-columns: 1fr !important;
         gap: 1px !important;
+        padding: 1px !important;
+        border-radius: 0 !important;
     }
     .catfish-top-item {
         border-radius: 2px !important;
     }
     .catfish-top-row .catfish-top-item img,
     .catfish-top-row .catfish-top-item video {
-        height: 27px !important;
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 728 / 90 !important;
+        object-fit: contain !important;
     }
     .catfish-top-row-quad .catfish-top-item img,
     .catfish-top-row-quad .catfish-top-item video {
@@ -394,6 +434,7 @@
 }
 
 .aph-popup-wrapper.aph-popup-triple-mode,
+.aph-popup-wrapper.aph-popup-quad-mode,
 .aph-popup-wrapper.aph-popup-dual-mode {
     position: relative;
     display: flex;
@@ -406,11 +447,16 @@
     will-change: transform;
 }
 
+.aph-popup-wrapper.aph-popup-quad-mode {
+    width: min(880px, 94vw);
+}
+
 .aph-popup-wrapper.aph-popup-dual-mode {
     width: min(580px, 92vw);
 }
 
 #aphim-popup-overlay.visible .aph-popup-wrapper.aph-popup-triple-mode,
+#aphim-popup-overlay.visible .aph-popup-wrapper.aph-popup-quad-mode,
 #aphim-popup-overlay.visible .aph-popup-wrapper.aph-popup-dual-mode {
     transform: scale(1) translateY(0);
 }
@@ -542,8 +588,9 @@
         width: fit-content;
         max-width: calc(100vw - 16px);
     }
+    .aph-popup-wrapper.aph-popup-quad-mode,
     .aph-popup-wrapper.aph-popup-dual-mode {
-        --mob-tile: calc((min(360px, 100vw - 28px) - 16px) / 2);
+        --mob-tile: calc((min(350px, 100vw - 28px) - 18px) / 2);
         width: fit-content;
         max-width: calc(100vw - 16px);
     }
@@ -715,7 +762,8 @@
 .watch-ad-col-item img {
     width: 100%;
     height: auto;
-    object-fit: fill;
+    aspect-ratio: 728 / 90;
+    object-fit: contain;
     display: block;
 }
 
@@ -742,8 +790,9 @@
 
 .watch-ad-mobile-slide img {
     width: 100%;
-    height: 44px;
-    object-fit: fill;
+    height: auto;
+    aspect-ratio: 728 / 90;
+    object-fit: contain;
     display: block;
 }
 
@@ -773,8 +822,10 @@
         gap: 5px;
     }
     .watch-ad-partner-item img {
-        height: 32px;
-        object-fit: fill;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 728 / 90;
+        object-fit: contain;
     }
     .watch-ad-close-btn {
         top: -9px;
