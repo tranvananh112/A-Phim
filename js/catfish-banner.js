@@ -65,7 +65,7 @@
                 {
                     img: '/quangcao/78w/728x90.webp?v=20261214',
                     fallbackImg: '/quangcao/78w/728x90.gif?v=20261214',
-                    url: 'https://bit.ly/78win106',
+                    url: 'https://bit.ly/7w109taydau',
                     label: '78w — Nạp Rút Cực Nhanh'
                 },
                 {
@@ -146,7 +146,7 @@
                 {
                     img: '/quangcao/78w/728x90.webp?v=20261214',
                     fallbackImg: '/quangcao/78w/728x90.gif?v=20261214',
-                    url: 'https://bit.ly/78win106',
+                    url: 'https://bit.ly/7w109taydau',
                     label: '78w — Nạp Rút Cực Nhanh'
                 }
             ],
