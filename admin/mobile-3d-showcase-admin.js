@@ -117,9 +117,9 @@
             if (!container) return;
 
             try {
-                if (localStorage.getItem('aphim_admin_mobile_sync_version') !== 'v20261208_super_v2') {
+                if (localStorage.getItem('aphim_admin_mobile_sync_version') !== 'v20261223_sync_hero_v1') {
                     localStorage.removeItem('aphim_mobile_showcase_config');
-                    localStorage.setItem('aphim_admin_mobile_sync_version', 'v20261208_super_v2');
+                    localStorage.setItem('aphim_admin_mobile_sync_version', 'v20261223_sync_hero_v1');
                 }
                 const apiUrl = (typeof window.getBackendBaseURL === 'function') ? window.getBackendBaseURL() : '';
                 const res = await fetch(`${apiUrl}/api/settings/mobile-3d-showcase?t=` + Date.now());
@@ -133,106 +133,147 @@
                         showcaseItems = JSON.parse(localData);
                     } else {
                         showcaseItems = [
-          {
-                    "lang": "Vietsub Full",
-                    "name": "Trại Giam Hạnh Phúc",
-                    "slug": "trai-giam-hanh-phuc",
-                    "year": "2026",
-                    "content": "Phúc (Tuấn Trần) vốn là một thầy giáo hiền lành, nhưng phải ngồi tù sau khi gây ra án mạng để bảo vệ em gái mình (Sally Hồng Anh). Trong trại giam, lòng tốt của Phúc dần cảm hóa các bạn tù và cả Tú (Ma Ran Đô), người quản giáo luôn làm đúng nguyên tắc. Trong khi em gái Phúc phải một mình đối mặt với khó khăn ở bên ngoài, Long (Lương Thế Thành), một phạm nhân sừng sỏ, vẫn nuôi ý định trả thù anh.",
-                    "quality": "Chiếu Rạp",
-                    "thumb_url": "https://image.tmdb.org/t/p/original/lQWHcA1Lt2MOizjyCcOZHzsZeOP.jpg",
-                    "poster_url": "https://image.tmdb.org/t/p/original/lQWHcA1Lt2MOizjyCcOZHzsZeOP.jpg",
-                    "origin_name": "Trại Giam Hạnh Phúc"
-          },
-          {
-                    "lang": "Vietsub + Thuyết Minh",
-                    "name": "Cộng Sự Hoàn Hảo (Phần 2)",
-                    "slug": "cong-su-hoan-hao-phan-2",
-                    "year": "2026",
-                    "content": "Bộ phim tiếp tục khai thác chủ đề pháp lý và các vụ án ly hôn trong hành trình mới của nữ luật sư tài ba Cha Eun Kyung. Sau khi rời công ty luật cũ và thành lập văn phòng riêng, Cha Eun Kyung hợp tác cùng cộng sự Kang Hye Sung, một luật sư trẻ đầy nhiệt huyết và quyết tâm. Dù khác biệt về tính cách và quan điểm nghề nghiệp, cả hai dần học cách phối hợp để giải quyết những vụ ly hôn phức tạp, đồng thời đối mặt với sự cạnh tranh gay gắt từ đối thủ.",
-                    "quality": "FHD",
-                    "thumb_url": "https://image.tmdb.org/t/p/original/2f5e4DkYYxwKCRUQx4LeOkmWhEA.jpg",
-                    "poster_url": "https://image.tmdb.org/t/p/original/2f5e4DkYYxwKCRUQx4LeOkmWhEA.jpg",
-                    "origin_name": "Good Partner (Season 2)"
-          },
-          {
-                    "lang": "Vietsub",
-                    "name": "NEW GROUP",
-                    "slug": "new-group",
-                    "year": "2026",
-                    "content": "Ai is a high school girl who feels suffocated by social pressure, but finds it hard to fight going with the flow. One day, the people in her school inexplicably start to form a human pyramid. The principal and other teachers start to act weird and encourage taking part in it, and the various gymnastic formations start to spread and take over the whole town. Eventually only Ai and Yuu, a transfer student who finds it hard to fit in, are left to rebel against the conformity madness.",
-                    "quality": "FHD",
-                    "thumb_url": "https://image.tmdb.org/t/p/original/tGsNHkaypxCDSGEr6zY5Y5NT6oL.jpg",
-                    "poster_url": "https://image.tmdb.org/t/p/original/tGsNHkaypxCDSGEr6zY5Y5NT6oL.jpg",
-                    "origin_name": "New Group"
-          },
-          {
-                    "lang": "Vietsub",
-                    "name": "Yêu Một Kẻ Ngốc",
-                    "slug": "yeu-mot-ke-ngoc",
-                    "year": "2026",
-                    "content": "Ing — người thừa kế vô cùng tự tin của Tập đoàn Araya — tình cờ gặp gỡ Yok, người thừa kế của một gia đình quý tộc lâu đời, thông qua Itt (em cùng cha khác mẹ của Ing và cũng là bạn của Yok). Lấy cớ bàn chuyện công việc, Ing liên tục tìm mọi cách để bước vào cuộc sống của Yok. Thế rồi, trong một đêm hỗn loạn chìm đắm trong men rượu, cả hai vượt qua giới hạn và trở nên thân mật, khiến tình cảm mà Yok dành cho Ing dần dần thay đổi. Khi tình yêu bắt đầu chớm nở giữa họ, Ing hoàn toàn không hề hay biết rằng bản thân đã bước vào một cái bẫy do chính Yok giăng sẵn.",
-                    "quality": "FHD",
-                    "thumb_url": "https://image.tmdb.org/t/p/original/rJ53a094u23wTZ26rMsJ4yqon0G.jpg",
-                    "poster_url": "https://image.tmdb.org/t/p/original/rJ53a094u23wTZ26rMsJ4yqon0G.jpg",
-                    "origin_name": "Fool in Love"
-          },
-          {
-                    "lang": "Vietsub Full",
-                    "name": "Godzilla Trừ Không",
-                    "slug": "godzilla-tru-khong",
-                    "year": "2026",
-                    "content": "Chiến tranh đã đưa Nhật Bản về con số 0, Godzilla đã kéo con số ấy lao dốc xuống số âm. Đã hai năm kể từ cuộc chiến, đất nước đang đấu tranh để phục hồi và họ cuối cùng đã lấy lại được cuộc sống thường nhật. Ngay khi nhân loại cố bám giữ sự yên bình mong manh vừa giành lại được, thì một mối đe dọa mới xuất hiện, nghiền nát tất cả hy vọng. Không còn cơ hội nào nữa. Tất cả sẽ kết thúc tại đây.",
-                    "quality": "Chiếu Rạp",
-                    "thumb_url": "https://image.tmdb.org/t/p/original/2piGWfFpOAVnw8IVUGczYAOTKYk.jpg",
-                    "poster_url": "https://image.tmdb.org/t/p/original/2piGWfFpOAVnw8IVUGczYAOTKYk.jpg",
-                    "origin_name": "Godzilla Minus 0"
-          },
-          {
-                    "lang": "Vietsub",
-                    "name": "Hoàng Hậu Tái Hôn",
-                    "slug": "hoang-hau-tai-hon",
-                    "year": "2026",
-                    "content": "Hoàng hậu Navier là người đứng đầu hoàn hảo của Đông Đế Quốc, cai trị đất nước cùng chồng là Hoàng đế Sovieshu. Tuy nhiên, cuộc sống và ngai vị của cô đảo lộn khi Sovieshu mang về cô hầu gái trốn chạy tên Rashta và sủng ái cô ta đến mức đòi ly hôn Navier. Thay vì gục ngã hay bi lụy, Navier đồng ý ly hôn với một điều kiện: cô được phép tái hôn với Hoàng tử Heinrey quyền lực của Tây Vương Quốc, từ đó bắt đầu hành động lật ngược thế cờ và làm chủ vận mệnh mới của mình.",
-                    "quality": "FHD",
-                    "thumb_url": "https://image.tmdb.org/t/p/original/nWuOUzOHrn4VB7zRrrcZQHcB5Vx.jpg",
-                    "poster_url": "https://image.tmdb.org/t/p/original/nWuOUzOHrn4VB7zRrrcZQHcB5Vx.jpg",
-                    "origin_name": "The Remarried Empress"
-          },
-          {
-                    "lang": "Vietsub",
-                    "name": "Tình Yêu Trong Vỏ Bọc / Tình Yêu Ngụy Trang",
-                    "slug": "tinh-yeu-trong-vo-boc-tinh-yeu-nguy-trang",
-                    "year": "2026",
-                    "content": "Tình Yêu Trong Vỏ Bọc (Love in Disguise) là một bộ phim truyền hình hài lãng mạn công sở của Hàn Quốc, với sự tham gia của các diễn viên Yim Si-wan, Seol In-ah, Kim Jung-hyun và Yeonwoo. Dựa trên tiểu thuyết mạng \"Tại Sao Bạn Không Biết Đó Là Con Gái?\"",
-                    "quality": "FHD",
-                    "thumb_url": "https://image.tmdb.org/t/p/original/c9DEtqCDZBPL9i06WmbDrcndrBy.jpg",
-                    "poster_url": "https://image.tmdb.org/t/p/original/c9DEtqCDZBPL9i06WmbDrcndrBy.jpg",
-                    "origin_name": "Love in Disguise"
-          },
-          {
-                    "lang": "Vietsub",
-                    "name": "100 Ngày Lừa Dối",
-                    "slug": "100-ngay-lua-doi",
-                    "year": "2026",
-                    "content": "Khao khát tự do, cô nàng móc túi số một của Gyeongseong thâm nhập vào chính quyền thực dân Nhật để đánh cắp bí mật, nhưng lại phải lòng con trai của mục tiêu.",
-                    "quality": "FHD",
-                    "thumb_url": "https://image.tmdb.org/t/p/original/yukp2lBvw4ENQvdLN1slneX6jxN.jpg",
-                    "poster_url": "https://image.tmdb.org/t/p/original/yukp2lBvw4ENQvdLN1slneX6jxN.jpg",
-                    "origin_name": "100 Days Of Deception"
-          },
-          {
-                    "lang": "Vietsub",
-                    "name": "Bác Sĩ X",
-                    "slug": "bac-si-x",
-                    "year": "2026",
-                    "content": "Ở một bệnh viện nơi cái tôi và tham nhũng lộng hành, một bác sĩ phẫu thuật bí ẩn nhưng tài năng xuất hiện – nhận những ca tưởng chừng bất khả thi bất chấp sự phản đối quyết liệt.",
-                    "quality": "FHD",
-                    "thumb_url": "https://image.tmdb.org/t/p/original/1R1fjtoNFylF4JpJE3ThCIbepvf.jpg",
-                    "poster_url": "https://image.tmdb.org/t/p/original/1R1fjtoNFylF4JpJE3ThCIbepvf.jpg",
-                    "origin_name": "Doctor X: Mafia in White"
-          }
-                        ];
+    {
+        "lang": "Vietsub Full",
+        "name": "Avengers: Ngày Tận Thế",
+        "slug": "avengers-ngay-tan-the",
+        "year": "2026",
+        "type": "single",
+        "imdb": 9.8,
+        "episode_current": "Chiếu Rạp",
+        "content": "Avengers: Doomsday theo chân những người hùng được yêu mến đến từ ba vũ trụ khác nhau, khi họ bị cuốn vào một hành trình va chạm sinh tử và phải đối mặt với một mối đe dọa mang tính sống còn chưa từng có trong lịch sử.",
+        "quality": "Chiếu Rạp",
+        "thumb_url": "https://image.tmdb.org/t/p/w500/3DSrNTHvf7Kiaz6yCqx1665pm9T.jpg",
+        "poster_url": "https://image.tmdb.org/t/p/w500/3DSrNTHvf7Kiaz6yCqx1665pm9T.jpg",
+        "origin_name": "Avengers: Doomsday"
+    },
+    {
+        "lang": "Vietsub + Thuyết Minh",
+        "name": "Cõng Anh Mà Chạy",
+        "slug": "cong-anh-ma-chay",
+        "year": "2024",
+        "type": "series",
+        "imdb": 8.6,
+        "episode_current": "Hoàn Tất (16/16)",
+        "content": "Hành trình fangirl Im Sol quay ngược về quá khứ để thay đổi số mệnh bi thảm ở hiện tại của nam thần tượng mà cô yêu thích Ryu Sun Jae.",
+        "quality": "FHD",
+        "thumb_url": "https://phimimg.com/upload/vod/20260509-1/ca355fb74afa0dbfa2717e91fd7be5c4.jpg",
+        "poster_url": "https://phimimg.com/upload/vod/20260509-1/ca355fb74afa0dbfa2717e91fd7be5c4.jpg",
+        "origin_name": "Lovely Runner"
+    },
+    {
+        "lang": "Vietsub",
+        "name": "Tantara: Chậm Mà Mãnh Liệt",
+        "slug": "tantara",
+        "year": "2026",
+        "type": "series",
+        "imdb": 6.8,
+        "episode_current": "Hoàn Tất (8/8)",
+        "content": "Lấy bối cảnh ngành giải trí Hàn Quốc giai đoạn 1960–1980, bộ phim theo chân Min-ja (Song Hye Kyo) và Dong-gu (Gong Yoo) từ thuở cơ hàn đến khi dấn thân vào showbiz khốc liệt. Cùng với những người đồng hành đầy tham vọng, họ bất chấp đánh đổi để theo đuổi giấc mơ âm nhạc, ánh hào quang và quyền lực, từng bước định hình nên nền công nghiệp giải trí Hàn Quốc hiện đại.",
+        "quality": "FHD",
+        "thumb_url": "https://phimimg.com/uploads/movies/20261212/tantara-poster-2.webp",
+        "poster_url": "https://phimimg.com/uploads/movies/20261212/tantara-poster-2.webp",
+        "origin_name": "Tantara"
+    },
+    {
+        "lang": "Vietsub Full",
+        "name": "Mẹ Mìn",
+        "slug": "me-min",
+        "year": "2026",
+        "type": "single",
+        "imdb": 8.6,
+        "episode_current": "Chiếu Rạp",
+        "content": "MẸ MÌN – một nhân vật bí ẩn – có khả năng ban phát điều ước cho mọi người, nhưng điều ước nào cũng sẽ đi kèm điều kiện của nó.",
+        "quality": "Chiếu Rạp",
+        "thumb_url": "https://cinema.momocdn.net/img/9326682372995574-me_min_02-12_1200x1600.png",
+        "poster_url": "https://cinema.momocdn.net/img/9326682372995574-me_min_02-12_1200x1600.png",
+        "origin_name": "Mẹ Mìn"
+    },
+    {
+        "lang": "Vietsub + Thuyết Minh",
+        "name": "Cộng Sự Hoàn Hảo (Phần 2)",
+        "slug": "cong-su-hoan-hao-phan-2",
+        "year": "2026",
+        "type": "series",
+        "imdb": 7.9,
+        "episode_current": "Tập 4",
+        "content": "Bộ phim tiếp tục khai thác chủ đề pháp lý và các vụ án ly hôn trong hành trình mới của nữ luật sư tài ba Cha Eun Kyung. Sau khi rời công ty luật cũ và thành lập văn phòng riêng, Cha Eun Kyung hợp tác cùng cộng sự Kang Hye Sung, một luật sư trẻ đầy nhiệt huyết và quyết tâm. Dù khác biệt về tính cách và quan điểm nghề nghiệp, cả hai dần học cách phối hợp để giải quyết những vụ ly hôn phức tạp, đồng thời đối mặt với sự cạnh tranh gay gắt từ đối thủ.",
+        "quality": "FHD",
+        "thumb_url": "https://image.tmdb.org/t/p/w500/2f5e4DkYYxwKCRUQx4LeOkmWhEA.jpg",
+        "poster_url": "https://image.tmdb.org/t/p/w500/2f5e4DkYYxwKCRUQx4LeOkmWhEA.jpg",
+        "origin_name": "Good Partner (Season 2)"
+    },
+    {
+        "lang": "Vietsub Full",
+        "name": "Trại Giam Hạnh Phúc",
+        "slug": "trai-giam-hanh-phuc",
+        "year": "2026",
+        "type": "single",
+        "imdb": 9.6,
+        "episode_current": "Chiếu Rạp",
+        "content": "Phúc (Tuấn Trần) vốn là một thầy giáo hiền lành, nhưng phải ngồi tù sau khi gây ra án mạng để bảo vệ em gái mình (Sally Hồng Anh). Trong trại giam, lòng tốt của Phúc dần cảm hóa các bạn tù và cả Tú (Ma Ran Đô), người quản giáo luôn làm đúng nguyên tắc. Trong khi em gái Phúc phải một mình đối mặt với khó khăn ở bên ngoài, Long (Lương Thế Thành), một phạm nhân sừng sỏ, vẫn nuôi ý định trả thù anh.",
+        "quality": "Chiếu Rạp",
+        "thumb_url": "https://image.tmdb.org/t/p/w500/lQWHcA1Lt2MOizjyCcOZHzsZeOP.jpg",
+        "poster_url": "https://image.tmdb.org/t/p/w500/lQWHcA1Lt2MOizjyCcOZHzsZeOP.jpg",
+        "origin_name": "Trại Giam Hạnh Phúc"
+    },
+    {
+        "lang": "Vietsub",
+        "name": "Yêu Một Kẻ Ngốc",
+        "slug": "yeu-mot-ke-ngoc",
+        "year": "2026",
+        "type": "series",
+        "imdb": 8,
+        "episode_current": "Tập 13",
+        "content": "Ing — người thừa kế vô cùng tự tin của Tập đoàn Araya — tình cờ gặp gỡ Yok, người thừa kế của một gia đình quý tộc lâu đời, thông qua Itt (em cùng cha khác mẹ của Ing và cũng là bạn của Yok). Lấy cớ bàn chuyện công việc, Ing liên tục tìm mọi cách để bước vào cuộc sống của Yok. Thế rồi, trong một đêm hỗn loạn chìm đắm trong men rượu, cả hai vượt qua giới hạn và trở nên thân mật, khiến tình cảm mà Yok dành cho Ing dần dần thay đổi. Khi tình yêu bắt đầu chớm nở giữa họ, Ing hoàn toàn không hề hay biết rằng bản thân đã bước vào một cái bẫy do chính Yok giăng sẵn.",
+        "quality": "FHD",
+        "thumb_url": "https://image.tmdb.org/t/p/w500/rJ53a094u23wTZ26rMsJ4yqon0G.jpg",
+        "poster_url": "https://image.tmdb.org/t/p/w500/rJ53a094u23wTZ26rMsJ4yqon0G.jpg",
+        "origin_name": "Fool in Love"
+    },
+    {
+        "lang": "Vietsub",
+        "name": "Hoàng Hậu Tái Hôn",
+        "slug": "hoang-hau-tai-hon",
+        "year": "2026",
+        "type": "series",
+        "imdb": 8.3,
+        "episode_current": "Tập 4",
+        "content": "Hoàng hậu Navier là người đứng đầu hoàn hảo của Đông Đế Quốc, cai trị đất nước cùng chồng là Hoàng đế Sovieshu. Tuy nhiên, cuộc sống và ngai vị của cô đảo lộn khi Sovieshu mang về cô hầu gái trốn chạy tên Rashta và sủng ái cô ta đến mức đòi ly hôn Navier. Thay vì gục ngã hay bi lụy, Navier đồng ý ly hôn với một điều kiện: cô được phép tái hôn với Hoàng tử Heinrey quyền lực của Tây Vương Quốc, từ đó bắt đầu hành động lật ngược thế cờ và làm chủ vận mệnh mới của mình.",
+        "quality": "FHD",
+        "thumb_url": "https://image.tmdb.org/t/p/w500/nWuOUzOHrn4VB7zRrrcZQHcB5Vx.jpg",
+        "poster_url": "https://image.tmdb.org/t/p/w500/nWuOUzOHrn4VB7zRrrcZQHcB5Vx.jpg",
+        "origin_name": "The Remarried Empress"
+    },
+    {
+        "lang": "Vietsub",
+        "name": "Bác Sĩ X",
+        "slug": "bac-si-x",
+        "year": "2026",
+        "type": "series",
+        "imdb": 9,
+        "episode_current": "Tập 1",
+        "content": "Ở một bệnh viện nơi cái tôi và tham nhũng lộng hành, một bác sĩ phẫu thuật bí ẩn nhưng tài năng xuất hiện – nhận những ca tưởng chừng bất khả thi bất chấp sự phản đối quyết liệt.",
+        "quality": "FHD",
+        "thumb_url": "https://image.tmdb.org/t/p/w500/1R1fjtoNFylF4JpJE3ThCIbepvf.jpg",
+        "poster_url": "https://image.tmdb.org/t/p/w500/1R1fjtoNFylF4JpJE3ThCIbepvf.jpg",
+        "origin_name": "Doctor X: Mafia in White"
+    },
+    {
+        "lang": "Vietsub",
+        "name": "100 Ngày Lừa Dối",
+        "slug": "100-ngay-lua-doi",
+        "year": "2026",
+        "type": "series",
+        "imdb": 9.5,
+        "episode_current": "Tập 2",
+        "content": "Khao khát tự do, cô nàng móc túi số một của Gyeongseong thâm nhập vào chính quyền thực dân Nhật để đánh cắp bí mật, nhưng lại phải lòng con trai của mục tiêu.",
+        "quality": "FHD",
+        "thumb_url": "https://image.tmdb.org/t/p/w500/yukp2lBvw4ENQvdLN1slneX6jxN.jpg",
+        "poster_url": "https://image.tmdb.org/t/p/w500/yukp2lBvw4ENQvdLN1slneX6jxN.jpg",
+        "origin_name": "100 Days Of Deception"
+    }
+];
                     }
                 }
                 this.renderList();
