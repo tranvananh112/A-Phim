@@ -13,28 +13,30 @@
 
     var HI88_URL = 'https://shortlink.linkroyal.workers.dev/book1421';
     var QQ88_URL = 'https://shortlink.linkroyal.workers.dev/booking473';
-    var HI88_IMG_WIDE      = '/quangcao/hi88/R-Hi88-giff--SN-bk-728x90.webp';
-    var HI88_IMG_1090      = '/quangcao/hi88/R-Hi88--giff-SN-bk-1090x66.webp';
-    var HI88_IMG_1090_FB   = '/quangcao/hi88/R-Hi88--giff-SN-bk-1090x66.gif';
-    var HI88_IMG_1090_2    = '/quangcao/hi88/B-1090-66-hi88sn-3nd.webp';
-    var HI88_IMG_1090_2_FB = '/quangcao/hi88/B-1090-66-hi88sn-3nd.gif';
-    var HI88_IMG_SQ        = '/quangcao/hi88/y-gif-500x500-noel.webp?v=20261219';
-    var HI88_IMG_SQ_FB     = '/quangcao/hi88/y-gif-500x500-noel.gif?v=20261219';
-    var QQ88_IMG_WIDE      = '/quangcao/q88/E-QQ88-728x90.webp';
-    var QQ88_IMG_1090      = '/quangcao/q88/E-QQ88-1090x66.webp';
-    var QQ88_IMG_1090_FB   = '/quangcao/q88/E-QQ88-1090x66.gif';
-    var QQ88_IMG_SQ        = '/quangcao/q88/gif-R-500x500-qq88-noel.webp?v=20261219b';
-    var QQ88_IMG_SQ_FB     = '/quangcao/q88/gif-R-500x500-qq88-noel.gif?v=20261219b';
+    var HI88_IMG_WIDE      = '/quangcao/hi88/y-gif-728x90-tet.webp?v=20261227';
+    var HI88_IMG_WIDE_FB   = '/quangcao/hi88/y-gif-728x90-tet.gif?v=20261227';
+    var HI88_IMG_1090      = '/quangcao/hi88/y-gif-1090x66-tet.webp?v=20261227b';
+    var HI88_IMG_1090_FB   = '/quangcao/hi88/y-gif-1090x66-tet.gif?v=20261227b';
+    var HI88_IMG_1090_2    = '/quangcao/hi88/y-gif-1090x66-tet.webp?v=20261227b';
+    var HI88_IMG_1090_2_FB = '/quangcao/hi88/y-gif-1090x66-tet.gif?v=20261227b';
+    var HI88_IMG_SQ        = '/quangcao/hi88/y-gif-500x500-tet.webp?v=20261227';
+    var HI88_IMG_SQ_FB     = '/quangcao/hi88/y-gif-500x500-tet.gif?v=20261227';
+    var QQ88_IMG_WIDE      = '/quangcao/q88/gif-R-728x90-qq88-tet.webp?v=20261227';
+    var QQ88_IMG_WIDE_FB   = '/quangcao/q88/gif-R-728x90-qq88-tet.gif?v=20261227';
+    var QQ88_IMG_1090      = '/quangcao/q88/gif-R-1090x66-qq88-tet.webp?v=20261227b';
+    var QQ88_IMG_1090_FB   = '/quangcao/q88/gif-R-1090x66-qq88-tet.gif?v=20261227b';
+    var QQ88_IMG_SQ        = '/quangcao/q88/gif-R-500x500-qq88-tet.webp?v=20261227';
+    var QQ88_IMG_SQ_FB     = '/quangcao/q88/gif-R-500x500-qq88-tet.gif?v=20261227';
     var MB66_URL           = 'https://bit.ly/qtqctong2c240';
     var MB66_IMG_SQ        = '/quangcao/MB/300x300.webp?v=20261223';
     var MB66_IMG_SQ_FB     = '/quangcao/MB/300x300.gif?v=20261223';
     var MB66_IMG_WIDE      = '/quangcao/MB/728x90.webp?v=20261223';
     var MB66_IMG_WIDE_FB   = '/quangcao/MB/728x90.gif?v=20261223';
     var C168_URL           = 'https://c168n.biz/booking145';
-    var C168_IMG_SQ        = '/quangcao/C1/300x300.webp?v=20261223';
-    var C168_IMG_SQ_FB     = '/quangcao/C1/300x300.gif?v=20261223';
-    var C168_IMG_WIDE      = '/quangcao/C1/728x90.webp?v=20261223';
-    var C168_IMG_WIDE_FB   = '/quangcao/C1/728x90.gif?v=20261223';
+    var C168_IMG_SQ        = '/quangcao/C1/300x300.webp?v=20261227';
+    var C168_IMG_SQ_FB     = '/quangcao/C1/300x300.gif?v=20261227';
+    var C168_IMG_WIDE      = '/quangcao/C1/728x90.webp?v=20261227';
+    var C168_IMG_WIDE_FB   = '/quangcao/C1/728x90.gif?v=20261227';
 
     /* ─────────────────────────────────────────────────────────
        CONFIG (WebP động tối ưu kèm fallback GIF tự động)
@@ -43,7 +45,7 @@
         // 1. CATFISH ĐÁY: Hàng trên 2 banner dài 1090x66 (HI88 + QQ88) + Hàng dưới 78w + C168 + VSBet + ColaTV + ColaScore
         catfish: {
             enabled: true,
-            sessionKey: 'aphim_catfish_closed_v14',
+            sessionKey: 'aphim_catfish_closed_v16',
             stake: null,
             extraBanners: [
                 {
@@ -99,7 +101,7 @@
         popup: {
             enabled: true,
             showAfterMs: 120,
-            sessionKey: 'aphim_popup_session_v6',
+            sessionKey: 'aphim_popup_session_v7',
             excludePaths: ['/admin'],
             banners: [
                 {
@@ -134,7 +136,7 @@
         // 3. TOP BAR: Hàng trên MB66 + 78w | Hàng dưới 2 banner dài 1090x66 (HI88 + QQ88)
         catfishTop: {
             enabled: true,
-            sessionKey: 'aphim_top_closed_v11',
+            sessionKey: 'aphim_top_closed_v12',
             excludePaths: ['/admin'],
             banners: [
                 {
@@ -176,12 +178,14 @@
             partnerBanners: [
                 {
                     img: HI88_IMG_WIDE,
+                    fallbackImg: HI88_IMG_WIDE_FB,
                     url: HI88_URL,
                     booking: 'book1421',
                     label: 'HI88 — Nhà Cái Uy Tín Hàng Đầu'
                 },
                 {
                     img: QQ88_IMG_WIDE,
+                    fallbackImg: QQ88_IMG_WIDE_FB,
                     url: QQ88_URL,
                     booking: 'booking473',
                     label: 'QQ88 — Giải Trí Đỉnh Cao'
