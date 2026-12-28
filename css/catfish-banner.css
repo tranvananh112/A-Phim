@@ -8,16 +8,14 @@
     to { opacity: 1; }
 }
 
-/* ─── 1. CATFISH BOTTOM (HÀNG TRÊN: 2 BANNER DÀI 1090x66 HI88 · QQ88 | HÀNG DƯỚI: 3 CŨ VSBET · COLATV · COLASCORE) ─── */
+/* ─── 1. CATFISH BOTTOM (HÀNG 1: 5 BANNER FULL MÀN HÌNH VSBET · COLATV · COLASCORE · 78W · C168 | HÀNG 2: HI88 · QQ88 1090x66) ─── */
 #aphim-catfish {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    margin-left: auto;
-    margin-right: auto;
-    width: min(1320px, 98vw);
-    max-width: 98vw;
+    width: 100%;
+    max-width: 100%;
     z-index: 9997;
     background: transparent;
     border: none;
@@ -33,15 +31,17 @@
 .catfish-inner {
     display: flex;
     flex-direction: column;
+    align-items: center;
     gap: 2px;
     width: 100%;
     position: relative;
-    background: rgba(6, 10, 18, 0.72);
-    padding: 2px 2px 0;
+    background: transparent;
+    padding: 0;
     border: none;
-    border-radius: 7px 7px 0 0;
-    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.55);
-    overflow: hidden;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    box-sizing: border-box;
 }
 
 /* Hàng Stake phía trên (dự phòng) */
@@ -77,25 +77,35 @@
     display: block;
 }
 
-/* Hàng 2 banner dài 1090x66 (1 HI88 + 1 QQ88 — kiểu 2 banner chập 1) */
+/* Hàng 2 banner dài 1090x66 (1 HI88 + 1 QQ88 — giữ kích thước chuẩn, căn giữa bên dưới) */
 .catfish-row-quad {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2px;
-    width: 100%;
+    width: min(1320px, 98vw);
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 2px 2px 0;
+    background: rgba(6, 10, 18, 0.72);
+    box-sizing: border-box;
     overflow: hidden;
-    border-radius: 5px 5px 0 0;
+    border-radius: 0;
+    box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.45);
 }
 
-/* Hàng banner trải ngang liền nhau */
+/* Hàng banner trải ngang liền nhau — full màn hình cho hàng 5 banner bự & dài */
 .catfish-row-single {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2px;
     width: 100%;
+    padding: 2px 2px 0;
+    box-sizing: border-box;
     overflow: hidden;
-    background: transparent;
+    background: rgba(6, 10, 18, 0.72);
     border: none;
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.55);
 }
 
 .catfish-row-single.cols-4 {
@@ -183,15 +193,28 @@
         border-radius: 0 !important;
         padding: 1px 1px 0 !important;
         gap: 1px !important;
+        background: rgba(6, 10, 18, 0.72) !important;
     }
     .catfish-row-quad {
+        order: -1;
+        width: 100% !important;
         grid-template-columns: 1fr !important;
         gap: 1px !important;
+        padding: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
         border-radius: 0 !important;
     }
-    .catfish-row-single {
+    .catfish-row-single,
+    .catfish-row-single.cols-4,
+    .catfish-row-single.cols-5 {
+        display: grid !important;
+        width: 100% !important;
         grid-template-columns: 1fr !important;
         gap: 1px !important;
+        padding: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
         border-radius: 0 !important;
     }
     .catfish-item {

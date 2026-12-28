@@ -3,7 +3,7 @@
  * Version: 8.2 | 2026-12-23
  *
  * 1. Top Bar: Hàng 1 gồm MB66 + 78w (giữ đúng tỷ lệ 728x90) + Hàng 2 gồm HI88 + QQ88 (1090x66)
- * 2. Catfish Bottom: Hàng 1 gồm HI88 + QQ88 (1090x66) + Hàng 2 gồm 78w, C168, VSBet, ColaTV, ColaScore (giữ đúng tỷ lệ 728x90)
+ * 2. Catfish Bottom: Hàng 1 gồm đủ 5 banner full ngang màn hình (VSBet | ColaTV | ColaScore | 78w | C168) + Hàng 2 gồm HI88 + QQ88 (1090x66 căn giữa)
  * 3. Popup (4 ô): MB66 | C168 | HI88 | QQ88 — Desktop 4 ngang, Mobile 2 trên + 2 dưới bằng nhau bo sát
  * 4. Under Video (watch.html & movie-detail.html): 2 banner ngang (HI88 | QQ88)
  */
@@ -42,10 +42,10 @@
        CONFIG (WebP động tối ưu kèm fallback GIF tự động)
     ───────────────────────────────────────────────────────── */
     var CONFIG = {
-        // 1. CATFISH ĐÁY: Hàng trên 2 banner dài 1090x66 (HI88 + QQ88) + Hàng dưới 78w + C168 + VSBet + ColaTV + ColaScore
+        // 1. CATFISH ĐÁY: Hàng 1 (5 banner full ngang bự & dài): VSBet + ColaTV + ColaScore + 78w + C168 | Hàng 2: HI88 + QQ88 (1090x66 căn giữa)
         catfish: {
             enabled: true,
-            sessionKey: 'aphim_catfish_closed_v16',
+            sessionKey: 'aphim_catfish_closed_v21',
             stake: null,
             extraBanners: [
                 {
@@ -65,18 +65,6 @@
             ],
             banners: [
                 {
-                    img: '/quangcao/78w/728x90.webp?v=20261214',
-                    fallbackImg: '/quangcao/78w/728x90.gif?v=20261214',
-                    url: 'https://bit.ly/7w109taydau',
-                    label: '78w — Nạp Rút Cực Nhanh'
-                },
-                {
-                    img: C168_IMG_WIDE,
-                    fallbackImg: C168_IMG_WIDE_FB,
-                    url: C168_URL,
-                    label: 'C168 — Ưu Đãi Siêu Khủng'
-                },
-                {
                     img: '/quangcao/catfish/vsbet.webp',
                     fallbackImg: '/quangcao/catfish/vsbet.gif',
                     url: 'http://178.128.49.112/vsthethao.html',
@@ -93,6 +81,18 @@
                     fallbackImg: '/quangcao/catfish/colascore.gif',
                     url: 'http://178.128.49.112/colaball.html',
                     label: 'ColaScore — Xem TTBĐ Full HD'
+                },
+                {
+                    img: '/quangcao/78w/728x90.webp?v=20261214',
+                    fallbackImg: '/quangcao/78w/728x90.gif?v=20261214',
+                    url: 'https://bit.ly/7w109taydau',
+                    label: '78w — Nạp Rút Cực Nhanh'
+                },
+                {
+                    img: C168_IMG_WIDE,
+                    fallbackImg: C168_IMG_WIDE_FB,
+                    url: C168_URL,
+                    label: 'C168 — Ưu Đãi Siêu Khủng'
                 }
             ]
         },
@@ -341,6 +341,8 @@
                 '</a>';
         }
 
+        var rowHTML = banners.length ? '<div class="catfish-row-single cols-' + banners.length + '">' + itemsHTML + '</div>' : '';
+
         var stakeHTML = '';
         if (stake) {
             stakeHTML =
@@ -354,10 +356,8 @@
         bar.innerHTML =
             '<div class="catfish-inner">' +
                 stakeHTML +
+                rowHTML +
                 extraHTML +
-                '<div class="catfish-row-single cols-' + banners.length + '">' +
-                    itemsHTML +
-                '</div>' +
             '</div>' +
             '<button id="aphim-catfish-close" title="Đóng quảng cáo" aria-label="Đóng">&#10005;</button>';
 
