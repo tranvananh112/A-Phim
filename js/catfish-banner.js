@@ -45,7 +45,7 @@
         // 1. CATFISH ĐÁY: Hàng 1 (5 banner full ngang bự & dài): VSBet + ColaTV + ColaScore + 78w + C168 | Hàng 2: HI88 + QQ88 (1090x66 căn giữa)
         catfish: {
             enabled: true,
-            sessionKey: 'aphim_catfish_closed_v21',
+            sessionKey: 'aphim_catfish_closed_v22',
             stake: null,
             extraBanners: [
                 {
@@ -83,8 +83,8 @@
                     label: 'ColaScore — Xem TTBĐ Full HD'
                 },
                 {
-                    img: '/quangcao/78w/728x90.webp?v=20261214',
-                    fallbackImg: '/quangcao/78w/728x90.gif?v=20261214',
+                    img: '/quangcao/78w/78win_banner_gif_729x90.webp?v=20261230',
+                    fallbackImg: '/quangcao/78w/78win_banner_gif_729x90.gif?v=20261230',
                     url: 'https://bit.ly/7w109taydau',
                     label: '78w — Nạp Rút Cực Nhanh'
                 },
@@ -136,7 +136,7 @@
         // 3. TOP BAR: Hàng trên MB66 + 78w | Hàng dưới 2 banner dài 1090x66 (HI88 + QQ88)
         catfishTop: {
             enabled: true,
-            sessionKey: 'aphim_top_closed_v12',
+            sessionKey: 'aphim_top_closed_v13',
             excludePaths: ['/admin'],
             banners: [
                 {
@@ -146,8 +146,8 @@
                     label: 'MB66 — Thưởng Nạp Siêu Hấp Dẫn'
                 },
                 {
-                    img: '/quangcao/78w/728x90.webp?v=20261214',
-                    fallbackImg: '/quangcao/78w/728x90.gif?v=20261214',
+                    img: '/quangcao/78w/78win_banner_gif_729x90.webp?v=20261230',
+                    fallbackImg: '/quangcao/78w/78win_banner_gif_729x90.gif?v=20261230',
                     url: 'https://bit.ly/7w109taydau',
                     label: '78w — Nạp Rút Cực Nhanh'
                 }
